@@ -1,0 +1,34 @@
+name: GuRobot read-only version contract test
+
+on:
+  push:
+    branches:
+      - android-modernization
+    paths:
+      - .github/workflows/gurobot-api-version-contract.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: POST app version endpoint with recovered request shape
+        shell: bash
+        run: |
+          set +e
+          curl --silent --show-error --max-time 20 --connect-timeout 8 \
+            --dump-header /tmp/headers.txt --output /tmp/body.txt \
+            --write-out '\nHTTP_STATUS=%{http_code}\nREMOTE_IP=%{remote_ip}\nTLS_VERIFY=%{ssl_verify_result}\nTOTAL_SECONDS=%{time_total}\n' \
+            --request POST \
+            --header "Accept: application/json" \
+            --header "Content-Type: application/json" \
+            --data '{"user_id":"connectivity_probe_nonexistent","uuid":"connectivity_probe_nonexistent","app_version":"1.0.1","extra":{}}' \
+            "https://api.en.gurobot.cn/web_api/v1/device/app/version?version=1.0.1&regionCode=en-US"
+          echo "CURL_EXIT=$?"
+          sed -n '1,16p' /tmp/headers.txt 2>/dev/null
+          head -c 1600 /tmp/body.txt 2>/dev/null
+          echo
