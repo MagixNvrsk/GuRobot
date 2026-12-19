@@ -220,3 +220,10 @@ The observed `encoder_to_pcm` configuration is `[128, 32000, 1, 13, 0, 0]`. The 
 **Security warning:** the original JNI/native entry point logs SSID and password. The modern app must not do this. Its diagnostics must never store credentials, encoded credential records, or complete sensitive request payloads.
 
 See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md) for instruction-level evidence and remaining unknowns.
+
+
+## Tone generation details (ARMv7, 32-kHz wrapper path)
+
+The encoder consumes the RS-coded byte stream as 4-bit symbols, starting with the low nibble of the first byte and advancing four bits per symbol. Each nibble selects one of 16 frequencies in the bank indexed by encoder mode. The wrapper configures mode 1, which selects the second 16-frequency bank (8662–11500 Hz in the recovered table). At 32 kHz the output block is 4096 bytes = 2048 signed 16-bit samples, giving **64 ms per tone**. The Reed–Solomon encoder is called before the byte stream is converted into tone symbols.
+
+This timing and bank selection are static-disassembly findings; the exact sync/end framing and physical receiver compatibility still need hardware validation. See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
