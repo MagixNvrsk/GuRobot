@@ -28,3 +28,20 @@
 - The implementation accepts UTF-8 JSON packets with a non-empty `uuid`; it does not yet send a probe/broadcast because the original request format has not been recovered.
 - Build/CI and physical-device packet validation are still required. Discovery is not authentication; account/API binding must confirm the device.
 
+
+
+## Wi-Fi onboarding implementation (in progress)
+
+- Added `GuRobotWifiModule.kt` and `GuRobotWifiPackage.kt`, registered in the modern React Native host.
+- Added Android Wi-Fi scan permissions and a TypeScript service that requests runtime location permission before scanning.
+- Added a Wi-Fi scan panel to the Device tab. It lists SSID, BSSID, frequency, signal level and security capabilities.
+- The scanner uses Android's scan-results broadcast and falls back to cached results when the OS throttles a scan.
+- Added `SOUND_PROVISIONING.md`: recovered evidence shows the original app uses `YxgTools.initSound(ssid, password, callback)` and `libsound.so` to generate an acoustic Wi-Fi provisioning WAV. The actual codec is not yet reconstructed.
+- UDP bridge now preserves the legacy raw `YxgReceiveUdpData` string event and also emits a modern enriched device event containing sender IP/port.
+
+### Remaining onboarding work
+
+- Add SSID selection and password entry.
+- Recover/reimplement the acoustic encoder and playback path; validate with a physical device.
+- Verify Android Wi-Fi scan permission and location-services behavior across supported OS versions.
+- Confirm UDP announcement format and the full authenticated binding API contract.
