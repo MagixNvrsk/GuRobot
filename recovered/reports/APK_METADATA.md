@@ -4,8 +4,8 @@
 - Version code: `6`
 - Version name: `1.0.1`
 - Build flavor: `yunxigu_gurobot`
-- minSdk (Apktool metadata): `not recovered`
-- targetSdk (Apktool metadata): `not recovered`
+- minSdk (Apktool metadata): `16`
+- targetSdk (Apktool metadata): `26`
 - Note: the decoded manifest has no explicit `uses-sdk` element; values above come from Apktool's decoded APK metadata.
 - Application class: `com.gurobot.MainApplication`
 
