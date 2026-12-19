@@ -9,6 +9,8 @@ on:
       - ".github/workflows/build-modern.yml"
       - "modern/App.tsx"
       - "modern/src/**"
+      - "modern/__tests__/**"
+      - "modern/tsconfig.json"
       - "modern/package.json"
       - "modern/android/**"
 
