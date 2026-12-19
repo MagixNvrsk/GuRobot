@@ -47,6 +47,15 @@ mkdir -p "$(dirname "$OUT")"
         --start-address=0x3660 --stop-address=0x3816 "$lib" || true
       echo '~~~'
       echo
+      echo "### Fixed-point angle-scaling helper called by the PCM loop"
+      echo
+      echo '~~~asm'
+      # encoder_getpcm calls this local helper at 0x39dc to scale phase and
+      # block-position numerators. It is not an exported ELF symbol.
+      llvm-objdump "$target" -d --demangle --no-show-raw-insn \\
+        --start-address=0x39dc --stop-address=0x3b20 "$lib" || true
+      echo '~~~'
+      echo
     fi
     echo
     echo "### Relevant embedded strings (file offsets)"
