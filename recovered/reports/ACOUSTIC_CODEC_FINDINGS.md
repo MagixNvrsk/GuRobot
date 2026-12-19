@@ -399,3 +399,16 @@ This section is the current authority where earlier paragraphs in this report co
 The coefficient-stage bias additions are directly visible at `0x3836–0x3838` and `0x384C–0x3850`. The earlier intermediate products use separate carry/shift reconstruction sequences. Therefore a port that applies a generic rounded Q15 multiply at every stage is not justified by this listing.
 
 **What remains unresolved.** Although the helper boundary, coefficients, carry lifetimes, and output clamp are established, the complete algebraic meaning of each intermediate pair has not yet been independently verified by an instruction-level emulator. More importantly, the repository does not contain a golden PCM fixture produced by the original `libsound.so`. Do not describe the current TypeScript angle reducer or Q15 utility functions as a bit-exact sine/PCM implementation. Keep the provisioning path disconnected until an emulator reproduces the complete instruction sequence and its output is compared sample-for-sample against native PCM from the original library.
+
+### Cross-ABI cross-check — x86 encoder_getpcm contains a different angle-reduction implementation
+
+A review of the separately labelled `## ABI: x86` section in `recovered/reports/SOUND_LIBRARY_DISASSEMBLY.md` finds the reciprocal constant `0xA2F96525` inside x86 `encoder_getpcm` (for example at `0x4FF3` and `0x5088`). This does **not** contradict the ARM correction: the ARMv5/ARMv7 Thumb helper at `0x3790` calls signed division through `0x63F4 -> 0x3A44`, while the x86 implementation uses a reciprocal multiply and quotient correction inline. The reciprocal is therefore a real cross-ABI implementation detail, but it must not be attributed to the ARM helper or copied into `acousticSineRange.ts`.
+
+The x86 sample loop provides an independent structural cross-check of the polynomial and envelope:
+
+- The angle is folded around the same constants `0x32440`, `0x19220`, `0xC911`, and `0xFFFF36F0`.
+- The polynomial uses the same signed coefficient `0xFFFFEAAC` and positive coefficient `0x111`, with explicit `0x4000` bias additions and 64-bit `IMUL`/`MUL`/`SHLD` reconstruction.
+- The final sign selection and signed-16-bit clamp use the same bounds `0xFFFF8000` and `0x7FFF`.
+- The x86 loop then multiplies by `0x3AE1`, subtracts from `0x451F`, and applies the resulting envelope to the tone sample before storing a 16-bit output.
+
+This is useful independent evidence that the recovered coefficients, fold constants, saturation, and raised-cosine-like envelope are not artifacts of the ARM disassembler. It also shows why the quotient implementation must be kept ABI-specific: x86's reciprocal sequence and ARM's signed-division sequence may be mathematically equivalent while having different edge rounding for some inputs. No PCM fixture is available to settle sample-level equivalence, so the x86 listing is a cross-check, not a golden output.
