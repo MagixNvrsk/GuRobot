@@ -50,3 +50,31 @@ device model and firmware support this protocol and are in provisioning mode.
 
 Do not invent an acoustic packet format. A generated WAV file that merely
 contains audible tones is not equivalent to a compatible provisioning signal.
+
+
+## Native library symbol analysis
+
+The ELF dynamic symbol table is not fully stripped. The JNI entry point
+`Java_com_gurobot_AudioSound_initSound` is present, along with internal
+symbols that expose a useful processing pipeline:
+
+- `encodessid` and `encodessid1` — SSID/password encoding stages;
+- `encoder_create`, `encoder_setinput`, `encoder_getpcm`,
+  `encoder_getoutsize`, `encoder_to_pcm`, `encoder_destroy`;
+- `pcmToWav`, `combine_pcm`, `amplifyPCMData`;
+- `checkSum8`;
+- `init_rs_char`, `encode_rs_char`, `decode_rs_char` — Reed–Solomon
+  error-correction routines;
+- `kiss_fft_alloc`, `kiss_fft_stride`, `kiss_fft` — FFT implementation;
+- configuration symbols `sync_word`, `freq_point`, `freq_lag`,
+  `freq_delta`, `freq_cutoff`, and `filter_type`.
+
+This strongly suggests a frequency-based acoustic modem with framing,
+checksumming and error correction. These names reveal the structure but not
+the exact wire format, frequency table, timing, sample rate or bit ordering.
+Those parameters still need disassembly and physical-device validation.
+
+The JNI entry point was confirmed in the extracted `armeabi`,
+`armeabi-v7a`, `x86` and `mips` variants. The APK does not include
+`arm64-v8a` or `x86_64` variants, so the old binaries cannot be the
+multi-ABI implementation strategy for the modern app.
