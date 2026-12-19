@@ -202,7 +202,7 @@ The constants are `-0x1554` (−5460) and `0x0111` (273), which approximate the 
 
 The angle-reduction path uses a reciprocal-based quotient estimate, subtracts whole turns using `0x32440`, folds the result into the central half-turn, then reflects angles outside ±π/2 and tracks the sign separately. The exact quotient and intermediate rounding should be transcribed instruction-for-instruction in a port; the polynomial coefficients alone are not sufficient for bit identity.
 
-The outer envelope equation is now understood, and the sine approximation's polynomial has been identified. **The complete PCM generator is not yet bit-compatible**: the integer angle-scaling helper and all intermediate signed 64-bit rounding/truncation steps still need an executable reference implementation and sample-for-sample validation against PCM emitted by the original native library.
+The outer envelope equation is now understood, and the sine approximation's polynomial has been identified. **The complete PCM generator is not yet bit-compatible**: the angle-scaling and outer Q15 window/multiply stages now have isolated TypeScript reference implementations, but the sine/quadrant helper still needs an instruction-faithful port and all stages need sample-for-sample validation against PCM emitted by the original native library.
 
 ### Compatibility implications
 
@@ -226,3 +226,16 @@ The two call sites in the synthesis loop now identify the exact operands:
 The 64-bit products are formed with `UMULL` plus `MLA` sign correction before the division call. `sampleIndex` is the loop counter; `phaseAccumulator` starts at zero and is incremented by the selected frequency once per sample. For the observed configuration, the divisor in the second expression is 32000 and the block contains 2048 samples.
 
 This resolves the integer angle-scaling operation at the call sites, including the signed 64-bit division semantics. It does **not** by itself prove a bit-identical TypeScript/Java/Kotlin implementation: the division helper, sine helper, signed shifts, multiply-accumulate rounding and final sample conversion must still be ported and checked against a PCM fixture emitted by the original native library. Do not enable credential transmission or acoustic provisioning based on static disassembly alone.
+
+### Executable Q15 outer PCM stages
+
+The outer sample-combination stages from `0x36D0–0x36F0` are now represented in `modern/src/services/acousticPcmMath.ts`:
+
+- `multiplyQ15Rounded(a,b)` mirrors the native `SMLAL` accumulator initialized with `0x4000`, followed by arithmetic shift right by 15. The implementation uses `Math.floor((a*b + 0x4000) / 32768)` so negative intermediate values follow arithmetic-shift rounding rather than truncation toward zero.
+- `calculateAcousticWindowScaleQ15(cosineQ15)` computes `0x451F - roundQ15(cosineQ15 * 0x3AE1)`.
+- `applyAcousticWindowQ15(toneQ15, windowScaleQ15)` applies the final Q15 multiply with the same rounding bias.
+- `saturateAcousticPcm16(sample)` clamps to `[-32768,32767]` before PCM storage.
+
+Deterministic tests cover positive and negative multiply rounding, the edge/centre window coefficients, final multiply, saturation, and invalid input domains. The code remains isolated from UI, audio I/O, and provisioning. These tests validate the reconstructed arithmetic stage, not end-to-end waveform compatibility.
+
+CI was also updated so changes under `modern/__tests__/**` and `modern/tsconfig.json` trigger the Android build/test workflow; previously the path filter omitted test-only changes.
