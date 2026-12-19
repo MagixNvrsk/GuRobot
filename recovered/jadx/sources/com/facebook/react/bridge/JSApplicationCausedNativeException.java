@@ -1,0 +1,14 @@
+package com.facebook.react.bridge;
+
+import javax.annotation.Nullable;
+
+/* JADX INFO: loaded from: classes.dex */
+public class JSApplicationCausedNativeException extends RuntimeException {
+    public JSApplicationCausedNativeException(String detailMessage) {
+        super(detailMessage);
+    }
+
+    public JSApplicationCausedNativeException(@Nullable String detailMessage, @Nullable Throwable throwable) {
+        super(detailMessage, throwable);
+    }
+}

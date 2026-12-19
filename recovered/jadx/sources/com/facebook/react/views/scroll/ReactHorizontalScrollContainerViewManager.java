@@ -1,0 +1,21 @@
+package com.facebook.react.views.scroll;
+
+import com.facebook.react.module.annotations.ReactModule;
+import com.facebook.react.uimanager.ThemedReactContext;
+import com.facebook.react.uimanager.ViewGroupManager;
+
+/* JADX INFO: loaded from: classes.dex */
+@ReactModule(name = ReactHorizontalScrollContainerViewManager.REACT_CLASS)
+public class ReactHorizontalScrollContainerViewManager extends ViewGroupManager<ReactHorizontalScrollContainerView> {
+    protected static final String REACT_CLASS = "AndroidHorizontalScrollContentView";
+
+    @Override // com.facebook.react.uimanager.ViewManager, com.facebook.react.bridge.NativeModule
+    public String getName() {
+        return REACT_CLASS;
+    }
+
+    @Override // com.facebook.react.uimanager.ViewManager
+    public ReactHorizontalScrollContainerView createViewInstance(ThemedReactContext context) {
+        return new ReactHorizontalScrollContainerView(context);
+    }
+}

@@ -1,0 +1,28 @@
+package javax.annotation;
+
+import java.lang.annotation.Documented;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.util.regex.Pattern;
+import javax.annotation.meta.TypeQualifier;
+import javax.annotation.meta.TypeQualifierValidator;
+import javax.annotation.meta.When;
+
+/* JADX INFO: loaded from: classes.dex */
+@TypeQualifier(applicableTo = String.class)
+@Documented
+@Retention(RetentionPolicy.RUNTIME)
+public @interface MatchesPattern {
+    int flags() default 0;
+
+    @RegEx
+    String value();
+
+    public static class Checker implements TypeQualifierValidator<MatchesPattern> {
+        @Override // javax.annotation.meta.TypeQualifierValidator
+        public When forConstantValue(MatchesPattern annotation, Object value) {
+            Pattern p = Pattern.compile(annotation.value(), annotation.flags());
+            return p.matcher((String) value).matches() ? When.ALWAYS : When.NEVER;
+        }
+    }
+}
