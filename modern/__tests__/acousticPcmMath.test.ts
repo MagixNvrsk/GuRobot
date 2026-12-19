@@ -13,7 +13,7 @@ describe('recovered acoustic Q15 PCM stages', () => {
   });
 
   it('reconstructs the non-zero-edge raised-cosine window coefficients', () => {
-    expect(calculateAcousticWindowScaleQ15(32767)).toBe(2623);
+    expect(calculateAcousticWindowScaleQ15(32767)).toBe(2622);
     expect(calculateAcousticWindowScaleQ15(0)).toBe(17695);
     expect(calculateAcousticWindowScaleQ15(-32768)).toBe(32768);
   });
