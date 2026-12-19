@@ -131,3 +131,26 @@ The four format strings occur contiguously in both recovered ARM read-only data 
 The state-machine branch at the start of ARMv7 encoder_getpcm is separate from the nibble-to-frequency path. While the encoder state flag is zero, it selects freq_point[mode] directly and emits a complete PCM tone block. The constructor initializes the repeat counter to zero and the repeat limit to one; the getpcm comparison is against repeat_limit * 2, so this initial block is emitted twice before the state switches to normal 4-bit symbol processing.
 
 For the observed mode 1, the selected entry is freq_point[1] = 2213 Hz (the second entry of the first frequency bank). At 64 ms per block, this is a **two-tone fixed-frequency lead-in of approximately 128 ms**, followed by the data symbols drawn from the mode-1 bank (8662–11500 Hz). This is consistent with a synchronization/preamble function, but the receiver-side meaning is not proven. The exported sync_word object (0x0F0F) is present in the library; this trace does not yet prove that the two lead-in tones encode that word.
+
+
+## PCM synthesis call contract — ARM/Thumb call-site trace
+
+A further pass over the ARM `armeabi` implementation narrows down the PCM generator interface, without claiming to have recovered its internal waveform formula.
+
+At the two call sites in `encoder_getpcm`:
+
+- `r0` is the destination PCM buffer (the caller's output pointer).
+- `r1` is the selected tone frequency. In the preamble branch this is loaded directly from `freq_point[mode]`; in the data branch it is loaded from `freq_point[mode * 16 + symbol]`.
+- `r2` is the number of samples for this block. It is derived from the configured output byte count divided by two, because the output is signed 16-bit PCM. For the observed 4096-byte block this is 2048 samples.
+- `r3` is the configured sample rate, loaded from the encoder state field at offset `+0x0c`; the wrapper config sets it to 32000 Hz.
+
+The call target at ARM address `0x36dc` is not exported as a separate symbol and the generated report labels it as an offset inside `encoder_getpcm`. The available disassembly shows a substantial fixed-point/integer implementation, but the current report does not provide a reliable, complete instruction-level reconstruction of that routine. In particular, it is not yet safe to assert whether it uses a lookup table, a phase accumulator, a polynomial approximation, or another oscillator formulation, nor to state its phase initialization, amplitude envelope, or block-boundary continuity.
+
+Consequently the defensible output of this pass is the **four-argument synthesis contract and its exact observed values**, not a substitute waveform implementation. A candidate TypeScript/Java/Kotlin oscillator must not be connected to provisioning until it is compared sample-for-sample against PCM emitted by the original native library for known frequencies and sample-rate settings. Such a comparison also needs to check whether phase is continuous across calls and whether clipping/saturation occurs.
+
+### Evidence boundary
+
+- The ARM call-site register setup at `0x363a–0x3652` (fixed-tone branch) and `0x3682–0x36a2` (symbol branch) supports the argument mapping above.
+- The 32-kHz wrapper configuration and 4096-byte output block are established in the earlier sections of this report.
+- The optional Reed–Solomon branch is separate and disabled for the observed wrapper configuration; its large helper path must not be mistaken for normal tone generation.
+- The native routine's exact sample formula remains **unresolved**. No frequency-only sine approximation is being represented as bit-compatible.
