@@ -121,3 +121,6 @@ Matching these formats to the argument registers/stack slots at the sprintf call
 The native init_sound path calls encodessid, so this is the relevant serializer for the observed WAV-generation flow. encodessid1 contains the same four-format pattern as an alternate entry point.
 
 This reconstructs the byte-level record layout from format strings and call-site arguments. It still does not prove how the robot receiver interprets the type/count nibbles, checksum failures, timing gaps, or end-of-message behavior. A software encoder can now be implemented against this inferred format, but it must be validated against a physical robot before being treated as compatible.
+
+
+The four format strings occur contiguously in both recovered ARM read-only data sections: at file offset 0x6830 in armeabi and 0x56c0 in armeabi-v7a. The updated analysis workflow records these offsets and the section bytes in SOUND_LIBRARY_DISASSEMBLY.md.
