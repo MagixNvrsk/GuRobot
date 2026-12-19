@@ -307,3 +307,25 @@ This is ordinary signed division and remainder normalization, not reciprocal mul
 The isolated TypeScript module `modern/src/services/acousticSineRange.ts` was corrected to mirror this control flow. The unsupported reciprocal constant and address attribution to `0x3706` were removed. Tests now include both signed 32-bit extremes and the asymmetric quadrant thresholds. These tests validate the recovered range-reduction stage only; they do not establish polynomial or PCM bit identity.
 
 **Important boundary:** the helper at `0x3790` calls the low-64-bit multiply helper repeatedly. Its operand construction, carry propagation, polynomial evaluation, and final sign/saturation path still need a separate exact transcription. No acoustic provisioning is enabled.
+
+
+### Polynomial body at 0x3790 — coefficient and output-path recovery
+
+The complete Thumb listing in the Build #80 disassembly artifact exposes the polynomial constants in the literal pool:
+
+- `0x00000111` = 273, used as the positive Q15 coefficient (approximately `+1/120`).
+- `0xFFFFEAAC` = -5460, used as the negative Q15 coefficient (approximately `-1/6`).
+- `0x00004000` is added before the two coefficient multiplies are shifted right by 15, establishing a round-to-nearest-style Q15 coefficient multiply at those stages.
+- `0xFFFF8000` and `0x00007FFF` are the final signed-16-bit saturation bounds.
+
+The instruction/data flow is consistent with the fifth-order sine approximation in Q15:
+
+`sin(x) ≈ x + x³ × (-5460 / 32768 + x² × (273 / 32768))`
+
+which is the fixed-point form of `x - x³/6 + x⁵/120`. The angle is first reduced to the principal interval, then reflected around the ±π/2 thresholds with a separate sign flag. The polynomial result is conditionally negated and clamped to signed 16-bit range before return.
+
+This identifies the mathematical polynomial and its two coefficients, but it does **not** yet certify bit-exact output. The implementation contains a chain of 64-bit low-word multiplies and explicit carry propagation; the carry-in at the first multiply and every intermediate truncation must be reproduced instruction-for-instruction. In particular, do not infer that every multiply uses the same rounding rule merely because the coefficient multiplies add `0x4000`.
+
+### CI correction
+
+Build #82 exposed one JavaScript-only edge case in the new range-reducer tests: negative division by a positive period produced `-0`, while the native integer quotient is simply zero. The reducer now canonicalizes a zero quotient to positive `0`. The failed run's other checks passed: localization (67 matching RU/EN top-level keys) and five of six test suites. A fresh CI run is required to validate this correction.
