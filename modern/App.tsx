@@ -40,7 +40,7 @@ export default function App() {
   const t = getTranslations(language);
 
   useEffect(() => {
-    const errorUtils = (global as any).ErrorUtils;
+    const errorUtils = (globalThis as any).ErrorUtils;
     const previousHandler = errorUtils?.getGlobalHandler?.();
     if (errorUtils?.setGlobalHandler) {
       errorUtils.setGlobalHandler((error: Error, isFatal?: boolean) => {
