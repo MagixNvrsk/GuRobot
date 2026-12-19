@@ -10,7 +10,6 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import androidx.core.content.ContextCompat
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
@@ -32,10 +31,8 @@ class GuRobotWifiModule(
 
   @ReactMethod
   fun scanNetworks(promise: Promise) {
-    if (ContextCompat.checkSelfPermission(
-        appContext,
-        Manifest.permission.ACCESS_FINE_LOCATION,
-      ) != PackageManager.PERMISSION_GRANTED
+    if (appContext.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) !=
+      PackageManager.PERMISSION_GRANTED
     ) {
       promise.reject("E_WIFI_PERMISSION", "Location permission is required to scan nearby Wi-Fi networks")
       return
