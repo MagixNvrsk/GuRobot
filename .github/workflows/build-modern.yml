@@ -95,9 +95,9 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleStandaloneDebug --no-daemon --stacktrace
           shopt -s nullglob
-          apks=(app/build/outputs/apk/debug/*.apk)
+          apks=(app/build/outputs/apk/standaloneDebug/*.apk)
           if [ ${#apks[@]} -eq 0 ]; then
             echo "No debug APKs were produced" >&2
             exit 1
@@ -115,6 +115,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GuRobot-modern-debug
-          path: modern/android/app/build/outputs/apk/debug/*.apk
+          path: modern/android/app/build/outputs/apk/standaloneDebug/*.apk
           if-no-files-found: error
           retention-days: 30
