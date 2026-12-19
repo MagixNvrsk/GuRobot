@@ -94,4 +94,4 @@ The React Native host registers standard modules for device information, i18n, f
 
 Detailed architecture and modernization plan: [RECONSTRUCTION_NOTES.md](RECONSTRUCTION_NOTES.md).
 
-This is static recovery only. No Gradle project has been reconstructed or built yet, and no modern-device runtime test has been completed.
+Static recovery is complete and a fresh React Native 0.89.1 Gradle project scaffold now exists under `modern/` (minSdk 24, targetSdk 36, app ID `com.gurobot`). The initial UI is only a route-inventory shell; the first CI debug build is being validated. No modern-device runtime test has been completed.
