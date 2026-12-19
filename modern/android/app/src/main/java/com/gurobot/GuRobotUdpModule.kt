@@ -75,6 +75,7 @@ class GuRobotUdpModule(
         running.set(false)
         socket?.close()
         socket = null
+        releaseMulticastLock()
         promise.reject("E_UDP_START", error.message, error)
       }
     }
