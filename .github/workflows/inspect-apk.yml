@@ -1,0 +1,51 @@
+name: Inspect legacy APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - android-modernization
+    paths:
+      - ".github/workflows/inspect-apk.yml"
+      - "GuRobot_1.0.1_APKPure.apk"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: sdkmanager "build-tools;36.0.0"
+
+      - name: Inspect APK metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="GuRobot_1.0.1_APKPure.apk"
+          AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          mkdir -p apk-inspection
+          test -f "$APK"
+          sha256sum "$APK" | tee apk-inspection/sha256.txt
+          "$AAPT" version | tee apk-inspection/aapt-version.txt
+          "$AAPT" dump badging "$APK" | tee apk-inspection/badging.txt
+          "$AAPT" dump permissions "$APK" | tee apk-inspection/permissions.txt
+          "$AAPT" dump xmltree "$APK" AndroidManifest.xml | tee apk-inspection/manifest-tree.txt
+          unzip -l "$APK" > apk-inspection/archive-list.txt
+          unzip -Z1 "$APK" | grep -E '^(lib/|classes[0-9]*\.dex$|AndroidManifest\.xml$|resources\.arsc$)' \
+            > apk-inspection/native-and-runtime-files.txt || true
+
+      - name: Upload inspection report
+        uses: actions/upload-artifact@v4
+        with:
+          name: gurobot-apk-inspection
+          path: apk-inspection/
+          if-no-files-found: error
+          retention-days: 14
