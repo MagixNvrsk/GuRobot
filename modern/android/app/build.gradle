@@ -19,7 +19,7 @@ react {
 
     /* Variants */
     // Bundle JavaScript into debug APKs too: these APKs must run without Metro.
-    debuggableVariants = []
+    debuggableVariants = ["debug"]
     //   The list of variants to that are debuggable. For those we're going to
     //   skip the bundling of the JS bundle and the assets. Default is "debug", "debugOptimized".
     //   If you add flavors like lite, prod, etc. you'll have to list your debuggableVariants.
@@ -108,6 +108,15 @@ android {
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
+        }
+        // Standalone test APK: signed with the debug key, but not debuggable,
+        // so React Native loads the packaged bundle instead of requiring Metro.
+        standaloneDebug {
+            initWith debug
+            debuggable false
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ["debug"]
+            versionNameSuffix "-standalone"
         }
         release {
             // Release signing is intentionally not configured yet.
