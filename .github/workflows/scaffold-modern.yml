@@ -1,0 +1,206 @@
+name: Create modern GuRobot project scaffold
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - android-modernization
+    paths:
+      - ".github/workflows/scaffold-modern.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gurobot-modern-scaffold-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout modernization branch
+        uses: actions/checkout@v4
+        with:
+          ref: android-modernization
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Generate React Native 0.89.1 Android project
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f modern/package.json ] && [ -f modern/android/gradlew ]; then
+            echo "Modern project already exists; refusing to overwrite it."
+            exit 0
+          fi
+          npx --yes @react-native-community/cli@21.1.2 init GuRobotModern \
+            --version 0.89.1 \
+            --directory modern \
+            --skip-install \
+            --skip-git-init \
+            --pm npm \
+            --package-name com.gurobot \
+            --title GuRobot
+
+      - name: Create recovered application shell
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p modern/src/navigation modern/src/screens modern/src/services modern/src/native modern/src/theme
+          cat > modern/App.tsx <<'EOF'
+          import React, {useState} from 'react';
+          import {
+            Pressable,
+            ScrollView,
+            StatusBar,
+            StyleSheet,
+            Text,
+            View,
+          } from 'react-native';
+
+          type TabName = 'Home' | 'Voicemail' | 'Device';
+
+          const screens: Record<TabName, string[]> = {
+            Home: ['AlbumGroup', 'AlbumDetail', 'StoryPlayer', 'CollectAudio'],
+            Voicemail: ['DialogRecord', 'InviteMember', 'MsgNofification'],
+            Device: [
+              'DeviceInfo',
+              'ChooseWiFi',
+              'WifiSettings',
+              'ApBindDevice',
+              'VoiceCodeBind',
+              'SoundBind',
+              'OtaUpgrade',
+              'FamilyCircle',
+              'AlarmClock',
+              'ChildrenLock',
+              'EmailAuth',
+              'MultipleLanguage',
+              'RegionSelect',
+              'DeviceSetting',
+              'EditProfile',
+            ],
+          };
+
+          export default function App() {
+            const [tab, setTab] = useState<TabName>('Home');
+
+            return (
+              <View style={styles.root}>
+                <StatusBar barStyle="dark-content" backgroundColor="#F4F6FA" />
+                <View style={styles.header}>
+                  <Text style={styles.eyebrow}>RECOVERED APPLICATION</Text>
+                  <Text style={styles.title}>GuRobot</Text>
+                  <Text style={styles.subtitle}>Modern Android reconstruction · RN 0.89.1</Text>
+                </View>
+
+                <View style={styles.tabs}>
+                  {(['Home', 'Voicemail', 'Device'] as TabName[]).map(item => (
+                    <Pressable
+                      key={item}
+                      onPress={() => setTab(item)}
+                      style={[styles.tab, tab === item && styles.tabActive]}>
+                      <Text style={[styles.tabText, tab === item && styles.tabTextActive]}>
+                        {item}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
+
+                <ScrollView contentContainerStyle={styles.content}>
+                  <Text style={styles.sectionTitle}>{tab}</Text>
+                  <Text style={styles.description}>
+                    Recovered route inventory. Screen behavior and backend integration are being
+                    rebuilt from the original APK.
+                  </Text>
+                  {screens[tab].map((screen, index) => (
+                    <View key={screen} style={styles.screenRow}>
+                      <View style={styles.number}>
+                        <Text style={styles.numberText}>{String(index + 1).padStart(2, '0')}</Text>
+                      </View>
+                      <Text style={styles.screenName}>{screen}</Text>
+                      <Text style={styles.status}>PENDING</Text>
+                    </View>
+                  ))}
+                </ScrollView>
+
+                <View style={styles.footer}>
+                  <Text style={styles.footerText}>Original APK: 1.0.1 · Package: com.gurobot</Text>
+                </View>
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            root: {flex: 1, backgroundColor: '#F4F6FA'},
+            header: {paddingHorizontal: 24, paddingTop: 28, paddingBottom: 20},
+            eyebrow: {fontSize: 11, letterSpacing: 1.6, fontWeight: '700', color: '#66758A'},
+            title: {fontSize: 32, fontWeight: '800', color: '#17243A', marginTop: 8},
+            subtitle: {fontSize: 13, color: '#66758A', marginTop: 5},
+            tabs: {flexDirection: 'row', marginHorizontal: 20, padding: 5, borderRadius: 14, backgroundColor: '#E8EDF5'},
+            tab: {flex: 1, alignItems: 'center', paddingVertical: 11, borderRadius: 10},
+            tabActive: {backgroundColor: '#FFFFFF'},
+            tabText: {fontSize: 14, fontWeight: '600', color: '#66758A'},
+            tabTextActive: {color: '#1C4E9A'},
+            content: {padding: 20, paddingBottom: 32},
+            sectionTitle: {fontSize: 21, fontWeight: '700', color: '#17243A', marginBottom: 6},
+            description: {fontSize: 13, lineHeight: 19, color: '#66758A', marginBottom: 18},
+            screenRow: {flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', borderRadius: 12, padding: 13, marginBottom: 9},
+            number: {width: 34, height: 34, borderRadius: 9, backgroundColor: '#EEF3FB', alignItems: 'center', justifyContent: 'center'},
+            numberText: {fontSize: 11, fontWeight: '700', color: '#3768A8'},
+            screenName: {flex: 1, marginLeft: 12, fontSize: 14, fontWeight: '600', color: '#25344A'},
+            status: {fontSize: 9, fontWeight: '700', letterSpacing: 0.5, color: '#8B96A6'},
+            footer: {padding: 14, alignItems: 'center', borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#DDE3EC'},
+            footerText: {fontSize: 11, color: '#8390A2'},
+          });
+          EOF
+
+          cat > modern/RECONSTRUCTION_STATUS.md <<'EOF'
+          # Modern GuRobot project
+
+          - Package name: com.gurobot (preserved from the APK).
+          - React Native: 0.89.1.
+          - Android target SDK: 37 (from the current React Native template).
+          - Original APK baseline: 1.0.1, minSdk 16, targetSdk 26.
+          - The initial UI is only a navigation/route inventory shell. It is not a feature-complete restoration.
+          - Recovered JavaScript bundle, API endpoints, MQTT message IDs, and native bridge contracts are documented one directory above in APP_RECONSTRUCTION_MAP.md.
+
+          ## Porting priorities
+
+          1. Rebuild API authentication without the static token embedded in the old bundle.
+          2. Implement secure HTTP transport with certificate validation.
+          3. Rebuild Wi-Fi discovery and device binding.
+          4. Rebuild UDP discovery on port 12476 with lifecycle-safe socket management.
+          5. Replace the old sound-provisioning JNI library with a 64-bit implementation.
+          6. Restore media, voicemail, family, alarms, child-lock and OTA flows.
+          EOF
+
+          for dir in navigation screens services native theme; do
+            cat > "modern/src/$dir/README.md" <<EOF
+          # $dir
+
+          Recovered GuRobot functionality will be implemented here. See ../RECONSTRUCTION_STATUS.md and the repository-level APP_RECONSTRUCTION_MAP.md.
+          EOF
+          done
+
+      - name: Commit modern project scaffold
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modern/
+          if git diff --cached --quiet; then
+            echo "No scaffold changes to commit."
+            exit 0
+          fi
+          git commit -m "Create modern React Native GuRobot scaffold"
+          git fetch origin android-modernization
+          git rebase origin/android-modernization
+          git push origin HEAD:android-modernization
