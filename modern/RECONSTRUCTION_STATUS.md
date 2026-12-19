@@ -16,3 +16,15 @@
 5. Replace the old sound-provisioning JNI library with a 64-bit implementation.
 6. Restore media, voicemail, family, alarms, child-lock and OTA flows.
 - The debug build uses the generated Android debug key. It cannot update the APKPure-installed app in place because the signing identity differs; uninstall the old app before installing this debug build. A production release requires the original signing key or a new, securely managed release key.
+
+
+## UDP discovery implementation (in progress)
+
+- Added the Android native UDP listener in `GuRobotUdpModule.kt`.
+- Registered it through `GuRobotUdpPackage` in `MainApplication`.
+- Added the TypeScript service `src/services/udpDiscovery.ts`.
+- Added a discovery panel to the Device tab. It listens on UDP/12476, displays UUID/address pairs and de-duplicates repeated announcements by UUID.
+- Documented the recovered contract and security boundaries in the repository-level `UDP_DISCOVERY.md`.
+- The implementation accepts UTF-8 JSON packets with a non-empty `uuid`; it does not yet send a probe/broadcast because the original request format has not been recovered.
+- Build/CI and physical-device packet validation are still required. Discovery is not authentication; account/API binding must confirm the device.
+
