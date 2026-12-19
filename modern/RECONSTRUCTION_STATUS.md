@@ -59,3 +59,9 @@
 - Updated `.github/workflows/build-modern.yml` to watch `modern/src/**` as well as native Android files.
 - Added a TypeScript validation step before Gradle assembly.
 - A new workflow run is queued for the current implementation; successful compilation has not yet been confirmed.
+
+
+- Combined onboarding specification: see `DEVICE_ONBOARDING_FLOW.md`.
+- Acoustic provisioning evidence and reverse-engineering tasks: see `SOUND_PROVISIONING.md`.
+- UDP listener now acquires/releases an Android Wi-Fi multicast lock while active and declares `CHANGE_WIFI_MULTICAST_STATE`.
+- The legacy raw UDP event remains available; the modern UI consumes a second enriched event with sender address and port.
