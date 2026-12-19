@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Script version: 1.1 - include the acoustic encoder pipeline.
+# Script version: 1.2 - include the acoustic encoder pipeline.
 
 OUT="recovered/reports/SOUND_LIBRARY_DISASSEMBLY.md"
 mkdir -p "$(dirname "$OUT")"
