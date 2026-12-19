@@ -45,24 +45,15 @@ export function subscribeToUdpDiscovery(
   }
 
   const deviceSubscription = emitter.addListener(
-    GUROBOT_DISCOVERY_EVENT,
-    (payload: string) => {
-      try {
-        const parsed = JSON.parse(payload) as Record<string, unknown>;
-        const uuid = typeof parsed.uuid === 'string' ? parsed.uuid.trim() : '';
-        if (!uuid) return;
-        // The legacy Android bridge emitted the raw JSON string. Preserve that
-        // contract and add the sender address supplied by the modern native module
-        // in a later protocol-compatible envelope when it is available.
-        onDevice({
-          uuid,
-          address: typeof parsed.address === 'string' ? parsed.address : '',
-          port: typeof parsed.port === 'number' ? parsed.port : 0,
-          data: payload,
-          receivedAt: Date.now(),
-        });
-      } catch {
-        // Ignore non-JSON discovery datagrams.
+    'GuRobotUdpDevice',
+    (event: DiscoveredDevice) => {
+      if (
+        event &&
+        typeof event.uuid === 'string' &&
+        event.uuid.trim().length > 0 &&
+        typeof event.address === 'string'
+      ) {
+        onDevice(event);
       }
     },
   );
