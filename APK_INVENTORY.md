@@ -64,3 +64,34 @@ The partial `armeabi` set contains `libicu_common.so`, `libimagepipeline.so`, an
 ## Limitations
 
 This report does not claim the APK runs on Android 14, 15, or 16. No emulator/device launch, network/API exercise, signing validation, or functional test has yet been performed.
+
+## Decompilation results (2026-12-19)
+
+A reproducible workflow now decodes the APK using Apktool and JADX. The recovered files are preserved under `recovered/` on branch `android-modernization`.
+
+- Package: `com.gurobot`
+- Version: `1.0.1`, version code `6`
+- Build flavor: `yunxigu_gurobot`
+- Application class: `com.gurobot.MainApplication`
+- Launcher activity: `com.gurobot.MainActivity`
+- React Native root component: `gurobot`
+- Platform build metadata: Android API/build platform 26, name 8.0.0.
+- The decoded manifest has no `uses-sdk` element, so minSdk/targetSdk cannot be read from it. Platform build version is not a substitute for targetSdk.
+- JADX produced 2,689 Java source files.
+- Apktool decoded the Android manifest, resources and assets. The application JavaScript bundle is `assets/index.android.bundle` (1,934,240 bytes).
+
+The React Native host registers standard modules for device information, i18n, filesystem, network information, audio/sound, vector icons, gradients, blur, splash screen, and exception handling. It also registers custom packages for settings, UDP, utilities, HTTP and Wi-Fi scanning.
+
+### Important findings
+
+- The custom HTTP client uses a trust manager whose certificate-validation methods are empty. This disables TLS certificate validation and must not be copied into a reconstructed app.
+- Wi-Fi scanning relies on legacy `WifiManager.startScan()` and scan-result broadcasts.
+- UDP uses a manually managed thread and `DatagramSocket`.
+- Sound provisioning calls JNI `AudioSound.initSound()` from the bundled `libsound.so`.
+- The app uses legacy Firebase Instance ID / messaging services.
+- Storage and APK installation flows use pre-scoped-storage and legacy VIEW-intent patterns.
+- No arm64-v8a or x86_64 native libraries exist in the original APK.
+
+Detailed architecture and modernization plan: [RECONSTRUCTION_NOTES.md](RECONSTRUCTION_NOTES.md).
+
+This is static recovery only. No Gradle project has been reconstructed or built yet, and no modern-device runtime test has been completed.
