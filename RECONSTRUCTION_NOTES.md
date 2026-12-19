@@ -61,7 +61,7 @@ The application is not a simple WebView. The JavaScript bundle drives the UI and
 
 ## JavaScript reconstruction findings
 
-- The bundled React runtime reports React `16.4.1`, which strongly suggests a React Native `0.56.x`-era application; exact RN patch version remains unconfirmed.
+- The bundle embeds `reactNativeVersion = { major: 0, minor: 56, patch: 0 }`, confirming React Native `0.56.0`; the bundled React runtime reports `16.4.1`.
 - Readable bundle and screen/API map: [APP_RECONSTRUCTION_MAP.md](APP_RECONSTRUCTION_MAP.md).
 - The main tabs are Home, Voicemail and Device. The bundle registers screens for albums/stories, Wi-Fi setup, device binding, sound/voice binding, OTA upgrades, family sharing, voice recordings, alarms, child lock, language and region selection, and messaging.
 - The API surface and MQTT message identifiers have been enumerated from the bundle. This is enough to start building service-contract tests, but payload schemas/topics still require full call-site tracing and backend verification.
