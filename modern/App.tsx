@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {
+  NativeModules,
   Pressable,
   ScrollView,
   StatusBar,
@@ -34,7 +35,36 @@ const screens: Record<TabName, string[]> = {
 export default function App() {
   const [tab, setTab] = useState<TabName>('Home');
   const [language, setLanguage] = useState<AppLanguage>('ru');
+  const [languageLoaded, setLanguageLoaded] = useState(false);
   const t = getTranslations(language);
+
+  useEffect(() => {
+    let mounted = true;
+    const preferences = NativeModules.GuRobotPreferences;
+    if (!preferences?.getLanguage) {
+      setLanguageLoaded(true);
+      return () => { mounted = false; };
+    }
+    preferences.getLanguage()
+      .then((stored: string) => {
+        if (mounted && (stored === 'ru' || stored === 'en')) {
+          setLanguage(stored);
+        }
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        if (mounted) setLanguageLoaded(true);
+      });
+    return () => { mounted = false; };
+  }, []);
+
+  const changeLanguage = (next: AppLanguage) => {
+    setLanguage(next);
+    const preferences = NativeModules.GuRobotPreferences;
+    if (preferences?.setLanguage) {
+      preferences.setLanguage(next).catch(() => undefined);
+    }
+  };
 
   const tabLabels: Record<TabName, string> = {
     Home: t.tabHome,
@@ -55,14 +85,14 @@ export default function App() {
             <Pressable
               accessibilityRole="button"
               accessibilityState={{selected: language === 'ru'}}
-              onPress={() => setLanguage('ru')}
+              onPress={() => changeLanguage('ru')}
               style={[styles.languageOption, language === 'ru' && styles.languageOptionActive]}>
               <Text style={[styles.languageText, language === 'ru' && styles.languageTextActive]}>RU</Text>
             </Pressable>
             <Pressable
               accessibilityRole="button"
               accessibilityState={{selected: language === 'en'}}
-              onPress={() => setLanguage('en')}
+              onPress={() => changeLanguage('en')}
               style={[styles.languageOption, language === 'en' && styles.languageOptionActive]}>
               <Text style={[styles.languageText, language === 'en' && styles.languageTextActive]}>EN</Text>
             </Pressable>
