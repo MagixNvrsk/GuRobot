@@ -8,7 +8,7 @@ This is the new maintainable project generated from the recovered APK baseline.
 - React Native: 0.89.1
 - React: 19.3.0
 - minSdk: 24
-- compileSdk / targetSdk: 37
+- compileSdk / targetSdk: 36 (Android 16 stable)
 - Version code/name: 7 / 1.1.0
 - JavaScript engine: Hermes
 - Native architecture: New Architecture enabled
