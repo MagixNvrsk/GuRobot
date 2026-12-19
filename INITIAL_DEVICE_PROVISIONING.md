@@ -61,7 +61,7 @@ The recovered app uses several different identity concepts:
 
 - **UUID** — the primary device identifier used by LAN discovery, the `/device/bind/by_uuid` API, MQTT and persisted account state.
 - **5-digit voice code** — a temporary/user-entered binding code sent as the `code` field to `/device/bind`; the cloud returns the UUID.
-- **Printed serial number** — the app has a localized “Serial Number” label, but the currently traced call sites do not prove that the printed serial is the UUID or that it must be typed manually.
+- **Serial Number field in the app** — the Device Info screen labels a row “Serial Number” but fills its value from the screen's `uuid` state. Therefore the value displayed by the original app under “Serial Number” is the UUID. Whether a physical sticker/box serial is the same value is not established.
 
 For the hotspot route, the local HTTP response is treated directly as a UUID. For the acoustic route, UDP JSON supplies `uuid`. For voice-code binding, the cloud response supplies `data.uuid`. In all three cases, the modern app should treat the backend/device UUID as canonical and not assume that a box label, MAC address, serial number and UUID are interchangeable.
 
