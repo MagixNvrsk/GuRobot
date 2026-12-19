@@ -89,7 +89,7 @@ jobs:
           import re
           build_config = Path("recovered/jadx/sources/com/gurobot/BuildConfig.java").read_text(encoding="utf-8")
           def build_value(name):
-              match = re.search(rf"^\s*{name}:\s*'([^']+)'", apktool_meta, re.MULTILINE)
+              match = re.search(rf"public static final (?:String|int) {name} = (.*?);", build_config)
               return match.group(1).strip().strip('"') if match else "not recovered"
           lines = [
               "# Decompiled APK metadata",
