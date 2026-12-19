@@ -55,11 +55,11 @@ The partial `armeabi` set contains `libicu_common.so`, `libimagepipeline.so`, an
 
 ## Next technical steps
 
-1. Run the repository workflow `.github/workflows/inspect-apk.yml` to obtain AAPT's decoded badging, permission list, and manifest tree.
-2. Use the resulting package/version/SDK/component metadata to identify the original app and search for a legitimate source distribution.
-3. Identify the exact React Native and native-module versions from DEX metadata and dependency/resource fingerprints.
-4. Only then choose between restoring the original project and a documented clean-room reconstruction.
-5. Build and test ARM64 and supported 32-bit variants on Android 14–16. Verify app behavior, not just installation.
+1. Inspect the formatted JavaScript bundle and recover screen/navigation/business-flow structure.
+2. Establish the exact React Native and third-party package versions; the native package registrations are known, but their original Gradle/npm versions are not yet confirmed.
+3. Reconstruct a Gradle project and modern implementations of custom native modules.
+4. Replace/rebuild native dependencies for arm64-v8a and x86_64.
+5. Build and test on supported current Android versions, then compare core workflows against the original APK.
 
 ## Limitations
 
