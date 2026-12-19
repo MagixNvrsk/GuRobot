@@ -180,3 +180,77 @@ The original `uploadVoice` helper builds a `FormData` body with a file part name
 - The original wrapper sends POST JSON for the contracts above; voice upload is multipart with identity in headers.
 - A function name is not a guarantee of correct legacy behavior. In particular, inspect the original `unbindDevice` response mapping and profile-edit callback before porting them verbatim.
 - These schemas are client-side recovered contracts. They do not establish that the current server accepts the request, that the account is authorized, or that a real robot will react.
+
+
+## Media, search, favourites and download contracts
+
+These bodies were traced from the original media API modules. They are client-side request contracts; response object fields still require representative successful server responses.
+
+### Albums
+
+| Path | Version | JSON body |
+|---|---|---|
+| `/mobile/album/grouplist` | v2 | `{}` |
+| `/mobile/album/list` | v2 | `{category_id, latest_id, page_size}` |
+| `/mobile/album/detail` | v1 | `{album_id}` |
+| `/mobile/album/search` | v2 | `{words, latest_id, page_size:20}` |
+| `/mobile/group/album/list` | v2 | `{region_album_group_id, last_id}` |
+
+### Audio
+
+| Path | Version | JSON body |
+|---|---|---|
+| `/mobile/audio/list` | v1 | `{uuid, album_id, latest_id, page_size, total_count}` |
+| `/mobile/audio/detail` | v1 | `{audio_id}` |
+| `/mobile/audio/search` | v2 | `{words, latest_id, page_size:20}` |
+| `/mobile/audio/play/record` | v1 | `{uuid, app_version, album_id, audio_id}` |
+
+The playback-record helper converts `album_id` and `audio_id` to integers using bitwise integer coercion before posting. The app also calls this after sending the MQTT play command.
+
+### Favourites / collections
+
+| Path | Version | JSON body |
+|---|---|---|
+| `/collect/audio/add` | v1 | `{uuid, category_id, audio_id}` |
+| `/collect/audio/remove` | v1 | `{uuid, category_id, audio_id}` |
+| `/collect/audio/list` | v1 | `{uuid, category_id, latest_id}` |
+| `/collect/audio/count` | v1 | `{uuid}` |
+| `/collect/album/add` | v1 | `{uuid, category_id, album_id}` |
+| `/collect/album/remove` | v1 | `{uuid, category_id, album_id}` |
+| `/mobile/audio/collect/remove/list` | v2 | `{uuid, checked, category_id, audio_id_list}` |
+
+For bulk removal, the app maps selected audio objects to their `id` values and sends that array as `audio_id_list`. The `uuid` comes from the locally stored account/device profile.
+
+### Device audio download
+
+| Path | Version | JSON body |
+|---|---|---|
+| `/device/audio/download/add` | v1 | `{uuid, category_id, audio_id}` |
+| `/device/audio/download/status` | v1 | `{uuid, category_id, audio_id}` |
+
+These endpoints are separate from the MQTT notification `setDownloadAudios` (ID 36865), which sends a category notification to the robot. The API request queues/queries download state; MQTT notifies the device. Exact sequencing and response status values should be traced further before implementing offline downloads.
+
+## Message list contract
+
+The original `getMessages(last_id)` helper posts to `/mobile/message/list` (v2) with:
+
+```json
+{
+  "user_id": "<current signed-in user id>",
+  "last_id": "<pagination cursor>",
+  "limit": 20
+}
+```
+
+This is distinct from `/mobile/chat/voice/list`, which uses UUID, voice cursor, page size and user ID.
+
+## Remaining response-schema work
+
+The current recovered evidence is substantially stronger for request bodies than for response bodies. For media APIs, capture sanitized success responses from a controlled account and document:
+- album/category fields and pagination cursor semantics;
+- audio item ID, URL, duration, album/category references and download flags;
+- collection count/list response shape;
+- download status transitions and terminal error states;
+- message pagination and voice-message metadata.
+
+Do not fabricate these response schemas from UI variable names.
