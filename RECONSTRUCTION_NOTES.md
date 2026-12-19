@@ -59,6 +59,14 @@ The application is not a simple WebView. The JavaScript bundle drives the UI and
 8. **Credentials/configuration:** Firebase/Google service identifiers and an API key are embedded in decoded resources, as is common in APKs. Do not copy these values into new source files or logs. Verify ownership and restrictions, rotate/restrict exposed keys where appropriate, and use app-specific Firebase configuration.
 9. **Manifest compatibility:** the decoded manifest has no explicit uses-sdk declaration, but Apktool metadata records minSdk 16 and targetSdk 26. The modernization build must raise targetSdk after API compatibility work.
 
+## JavaScript reconstruction findings
+
+- The bundled React runtime reports React `16.4.1`, which strongly suggests a React Native `0.56.x`-era application; exact RN patch version remains unconfirmed.
+- Readable bundle and screen/API map: [APP_RECONSTRUCTION_MAP.md](APP_RECONSTRUCTION_MAP.md).
+- The main tabs are Home, Voicemail and Device. The bundle registers screens for albums/stories, Wi-Fi setup, device binding, sound/voice binding, OTA upgrades, family sharing, voice recordings, alarms, child lock, language and region selection, and messaging.
+- The API surface and MQTT message identifiers have been enumerated from the bundle. This is enough to start building service-contract tests, but payload schemas/topics still require full call-site tracing and backend verification.
+- The bundle contains a static API access token. It is not reproduced in the notes or new code; treat it as exposed and rotate/revoke it before rebuilding.
+
 ## Reconstruction strategy
 
 1. Preserve `recovered/apktool` and `recovered/jadx` as forensic outputs; do not edit them as if they were original source.
