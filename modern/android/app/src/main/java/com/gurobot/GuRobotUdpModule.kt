@@ -28,6 +28,7 @@ class GuRobotUdpModule(
   @Volatile private var socket: DatagramSocket? = null
   @Volatile private var receiverThread: Thread? = null
   @Volatile private var listenerCount = 0
+  @Volatile private var multicastLock: android.net.wifi.WifiManager.MulticastLock? = null
 
   override fun getName(): String = "GuRobotUdp"
 
@@ -57,6 +58,12 @@ class GuRobotUdpModule(
         udp.reuseAddress = true
         udp.bind(InetSocketAddress(port))
         udp.soTimeout = 1000
+        val wifiManager = appContext.applicationContext
+          .getSystemService(android.content.Context.WIFI_SERVICE) as? android.net.wifi.WifiManager
+        multicastLock = wifiManager?.createMulticastLock("GuRobotUdpDiscovery")?.apply {
+          setReferenceCounted(false)
+          acquire()
+        }
         socket = udp
         running.set(true)
         receiverThread = Thread({ receiveLoop(udp) }, "GuRobot-UDP-$port").apply {
@@ -123,6 +130,7 @@ class GuRobotUdpModule(
     } finally {
       running.set(false)
       if (socket === udp) socket = null
+      releaseMulticastLock()
     }
   }
 
@@ -136,12 +144,23 @@ class GuRobotUdpModule(
       .emit("GuRobotUdpError", event)
   }
 
+  private fun releaseMulticastLock() {
+    multicastLock?.let { lock ->
+      try {
+        if (lock.isHeld) lock.release()
+      } catch (_: RuntimeException) {
+      }
+    }
+    multicastLock = null
+  }
+
   private fun stopInternal() {
     running.set(false)
     socket?.close()
     socket = null
     receiverThread?.interrupt()
     receiverThread = null
+    releaseMulticastLock()
   }
 
   override fun invalidate() {
