@@ -122,11 +122,11 @@ function WifiScanPanel({t}: {t: Translations}) {
     setLoading(true);
     setError('');
     try {
-      const result = await scanWifiNetworks();
+      const result = await scanWifiNetworks(t);
       setNetworks(result.networks);
       setScanUpdated(result.updated);
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : t.scanError);
+      setError(reason instanceof Error && reason.message === 'PERMISSION_DENIED' ? t.permissionDenied : t.scanError);
     } finally {
       setLoading(false);
     }
@@ -175,7 +175,7 @@ function DeviceDiscoveryPanel({t}: {t: Translations}) {
           return Array.from(next.values()).sort((a, b) => b.receivedAt - a.receivedAt);
         });
       },
-      message => setError(message),
+      () => setError(t.discoveryError),
     );
     return () => {
       subscription.remove();
@@ -194,7 +194,7 @@ function DeviceDiscoveryPanel({t}: {t: Translations}) {
         setActive(true);
       }
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : t.discoveryError);
+      setError(t.discoveryError);
       setActive(false);
     }
   };
