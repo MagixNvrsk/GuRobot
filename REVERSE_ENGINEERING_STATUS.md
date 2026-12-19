@@ -120,3 +120,10 @@ This is still client-side evidence only. Broker CONNECT, subscription, physical 
 ## HTTP API call-site trace update (2026-12-19)
 
 Additional request schemas are now recorded in [API_ENDPOINTS.md](API_ENDPOINTS.md): device reminders and AI voice list, family circle/invite/remove, push token registration, chat voice list, album/audio browse/search/detail, favourites/collections, playback history and device audio download. The media endpoint inventory now distinguishes API v1 and v2 per call site. These are recovered request contracts; successful response schemas and current backend behavior remain partially unknown.
+
+
+## Acoustic codec trace update (2026-12-19, second pass)
+
+A further review of the ARMv7 Thumb listing established that `checkSum8` is an additive modulo-256 byte sum, and confirmed a 30-byte internal destination-record stride in `encodessid`/`encodessid1`. The encoder state constructor allocates 0x4C bytes and branches on a mode field; `encoder_to_pcm` drains encoded output into PCM buffers. These findings are recorded in [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md) and [SOUND_PROVISIONING.md](SOUND_PROVISIONING.md).
+
+These are static-analysis findings only. The 30-byte stride is **not** claimed to be an over-the-air frame size, and credential serialization, Reed–Solomon parameters, preamble, symbol duration and hardware compatibility remain unresolved. Acoustic transmission is not implemented in the modern app.
