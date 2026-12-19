@@ -52,7 +52,7 @@ mkdir -p "$(dirname "$OUT")"
       echo '~~~asm'
       # encoder_getpcm calls this local helper at 0x39dc to scale phase and
       # block-position numerators. It is not an exported ELF symbol.
-      llvm-objdump "$target" -d --demangle --no-show-raw-insn \\
+      llvm-objdump "$target" -d --demangle --no-show-raw-insn \
         --start-address=0x39dc --stop-address=0x3b20 "$lib" || true
       echo '~~~'
       echo
