@@ -96,11 +96,25 @@ jobs:
           set -euo pipefail
           chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/debug/*.apk)
+          if [ ${#apks[@]} -eq 0 ]; then
+            echo "No debug APKs were produced" >&2
+            exit 1
+          fi
+          for apk in "${apks[@]}"; do
+            echo "Checking bundled JavaScript in ${apk}"
+            if ! unzip -l "${apk}" | grep -q "assets/index.android.bundle"; then
+              echo "Missing assets/index.android.bundle in ${apk}" >&2
+              exit 1
+            fi
+            ls -lh "${apk}"
+          done
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: GuRobot-modern-debug
-          path: modern/android/app/build/outputs/apk/debug/app-debug.apk
+          path: modern/android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 30
