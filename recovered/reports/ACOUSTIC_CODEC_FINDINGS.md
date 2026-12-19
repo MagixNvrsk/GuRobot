@@ -190,7 +190,19 @@ Here `roundQ15(x)` follows the native multiply-accumulate sequence: add `0x4000`
 
 The constants show the intended window shape. `0x451f` is about 0.5405 in Q15 and `0x3ae1` is about 0.4600. Thus the multiplier is approximately `0.5405 - 0.4600*cos(2πn/(N-1))`: it is around 0.0805 at the block edges and reaches approximately 1.0 at the centre. This is a raised-cosine-like amplitude window with a non-zero edge floor, not a simple fade to zero.
 
-The helper at `0x3706` still needs a bit-exact port of its range reduction, quadrant folding, polynomial coefficients and rounding. The position-angle division helper at `0x39dc` also needs to be represented with the same integer semantics. The outer envelope equation is now understood, but **the complete PCM generator is not yet bit-compatible** until those helpers are ported and the output is compared sample-for-sample against the original native library.
+The polynomial portion of the helper at `0x3706` is now identifiable from its fixed-point multiply-accumulate constants. After reducing the angle to the interval around zero, it evaluates the odd fifth-order approximation:
+
+```text
+sinQ15(x) ≈ x
+          - roundQ15(x^3 * 5460)
+          + roundQ15(x^5 * 273)
+```
+
+The constants are `-0x1554` (−5460) and `0x0111` (273), which approximate the Taylor coefficients `−1/6` and `1/120` in Q15. The instruction sequence builds the cubic and fifth-power terms with 64-bit integer multiplies, adds the Q15 rounding bias `0x4000`, applies the sign selected by quadrant folding, and clamps to the signed 16-bit range. This explains the fixed-point sine path without relying on a floating-point `sin()` implementation.
+
+The angle-reduction path uses a reciprocal-based quotient estimate, subtracts whole turns using `0x32440`, folds the result into the central half-turn, then reflects angles outside ±π/2 and tracks the sign separately. The exact quotient and intermediate rounding should be transcribed instruction-for-instruction in a port; the polynomial coefficients alone are not sufficient for bit identity.
+
+The outer envelope equation is now understood, and the sine approximation's polynomial has been identified. **The complete PCM generator is not yet bit-compatible**: the integer angle-scaling helper and all intermediate signed 64-bit rounding/truncation steps still need an executable reference implementation and sample-for-sample validation against PCM emitted by the original native library.
 
 ### Compatibility implications
 
