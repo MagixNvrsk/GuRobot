@@ -378,3 +378,24 @@ The carry-producing/consuming sequence in the polynomial body is:
 The trace distinguishes two kinds of rounding reconstruction. The coefficient multiplies explicitly add the Q15 bias `0x4000` to the low word and propagate its carry into the high word (the pairs around `0x3836–0x3838` and `0x384C–0x3850`), then reconstruct a signed arithmetic shift by 15 from the two result words. The earlier cubic/quadratic products use their own cross-word shifts and carry-in points; they are not equivalent to simply applying a standalone rounded Q15 multiply to each factor.
 
 This table is a flag-flow map, not yet a full algebraic transcription of every register pair. It should be used as a checklist when writing an instruction-faithful emulator. The source artifact is the Build #83 uploaded file `GuRobot-ARM-acoustic-disassembly-build83.zip`; the relevant Thumb window is `armeabi-acoustic-helper-window.txt`. No native PCM golden fixture is included in this artifact, so bit-exactness remains unproven.
+
+### Build #83 — consolidated correction and register-pair audit
+
+This section is the current authority where earlier paragraphs in this report conflict with it.
+
+**Superseded statements:** the earlier subsection titled “ARMv7 PCM oscillator — fixed-point sine path partially recovered” incorrectly attributes the helper to `0x3706` and describes reciprocal-based range reduction. The later Build #80/Build #83 corrections establish that `0x3706` is inside the sample loop and the sine helper begins at Thumb address `0x3790`. That helper uses signed 32-bit division through veneer `0x63F4` (target `0x3A44`), not the reciprocal constant `0xA2F96525`. Any historical mention of that reciprocal or of `0x3706` as the helper entry is retained only as an audit trail and must not be used as implementation guidance.
+
+**Confirmed helper call contract.** The veneer `0x6594` reaches the ARM helper at `0x4A0C`. It returns the low 64 bits of the unsigned product of the two 64-bit register pairs: input A=`(r1:r0)`, input B=`(r3:r2)`, output `(r1:r0)=(A*B) mod 2^64`. Its `UMULL`, `MUL`, `MLA`, `MOV`, and `ADD` instructions do not update CPSR flags. Consequently, caller carry survives both the veneer and helper call.
+
+**Register-pair reconstruction checkpoints.** The following are instruction-level facts from `0x37E4–0x3878`; they are not yet a complete algebraic polynomial transcription:
+
+- `0x37E4–0x37EC` constructs a two-word shifted representation from the signed input angle. The carry set by `LSLS r0,r1,#17` at `0x37EC` survives the first multiply call and is consumed by `ADCS r4,r5` at `0x37FE`.
+- `0x3800` derives a sign word from the intermediate high word and sets carry; that carry survives the next multiply and is consumed at `0x3810`.
+- `0x3816–0x3828` forms another low/high product and reconstructs a signed shift by 15. The carry consumed at `0x3826` is set by `LSLS r0,r1,#17` at `0x3822`, not by the multiply helper.
+- `0x382A–0x383E` multiplies the reconstructed intermediate by the positive literal `0x111`, adds `0x4000` to the 64-bit result, propagates carry into the high word, and reconstructs an arithmetic right shift by 15.
+- `0x3840–0x3856` multiplies the other intermediate by signed coefficient `0xFFFFEAAC`, then performs the same explicit 64-bit bias addition and shift reconstruction.
+- `0x3858–0x3876` combines the original angle and both coefficient terms, conditionally negates, and clamps to `[-32768,32767]`.
+
+The coefficient-stage bias additions are directly visible at `0x3836–0x3838` and `0x384C–0x3850`. The earlier intermediate products use separate carry/shift reconstruction sequences. Therefore a port that applies a generic rounded Q15 multiply at every stage is not justified by this listing.
+
+**What remains unresolved.** Although the helper boundary, coefficients, carry lifetimes, and output clamp are established, the complete algebraic meaning of each intermediate pair has not yet been independently verified by an instruction-level emulator. More importantly, the repository does not contain a golden PCM fixture produced by the original `libsound.so`. Do not describe the current TypeScript angle reducer or Q15 utility functions as a bit-exact sine/PCM implementation. Keep the provisioning path disconnected until an emulator reproduces the complete instruction sequence and its output is compared sample-for-sample against native PCM from the original library.
