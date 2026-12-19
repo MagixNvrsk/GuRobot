@@ -68,8 +68,8 @@ The APK was fetched through the GitHub file API and its ZIP central directory wa
 
 ## Current status
 
-**Reconstruction authorized; static recovery started.** The APK container inventory is complete. A reproducible Apktool/JADX workflow has been added and queued on `android-modernization`. The next gate is to inspect its output and map the original app architecture before creating a Gradle project. No adapted APK has been built yet.
+**Reconstruction authorized; static recovery completed.** Apktool decoded the manifest/resources and JADX recovered 2,689 Java files. Confirmed package/version/root component and custom native integrations are documented in `RECONSTRUCTION_NOTES.md`. The next gate is to inspect the recovered JavaScript bundle and establish exact dependency versions before creating a Gradle project. No adapted APK has been built yet.
 
 ## Next action
 
-Run `.github/workflows/decompile-apk.yml`; inspect `recovered/apktool`, `recovered/jadx`, and `recovered/reports`; document package/SDK/components, React Native version, app entry points, assets, and native integrations. Then reconstruct a Gradle project around verified findings. Do not guess missing metadata or copy incompatible 32-bit native libraries into an ARM64 build.
+Inspect `recovered/javascript/index.android.bundle` after the readable-bundle workflow completes; identify screens, navigation, state, API calls and native bridge contracts. Then establish the exact React Native/dependency versions and reconstruct a Gradle project around verified findings. The decoded manifest has no `uses-sdk` element, so do not guess minSdk/targetSdk. Do not copy incompatible 32-bit native libraries into an ARM64 build. See `RECONSTRUCTION_NOTES.md` for the recovered architecture and security findings.
