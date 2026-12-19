@@ -50,9 +50,21 @@ export async function scanWifiNetworks(copy: WifiPermissionCopy): Promise<WifiSc
   return wifiNative.scanNetworks();
 }
 
-export async function getConnectedWifiSsid(): Promise<string> {
+export async function getConnectedWifiSsid(copy: WifiPermissionCopy): Promise<string> {
   if (Platform.OS !== 'android' || !wifiNative?.getConnectedSsid) {
     throw new Error('WIFI_STATE_UNAVAILABLE');
+  }
+  const permission = await PermissionsAndroid.request(
+    PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+    {
+      title: copy.permissionTitle,
+      message: copy.locationPermission,
+      buttonPositive: copy.allow,
+      buttonNegative: copy.cancel,
+    },
+  );
+  if (permission !== PermissionsAndroid.RESULTS.GRANTED) {
+    throw new Error('PERMISSION_DENIED');
   }
   return wifiNative.getConnectedSsid();
 }
