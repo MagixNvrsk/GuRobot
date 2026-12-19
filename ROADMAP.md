@@ -36,7 +36,7 @@ The original APK and reverse-engineering archive may retain original-language ev
 
 - [x] Add a localized overview of the three recovered onboarding paths: Hotspot / Sound / Voice code (informational UI; transfer actions remain pending).
 - [ ] Add interactive onboarding method selection and working transfer flows.
-- [ ] Implement SoftAP guidance and foreground SSID detection for `GuRobot_xxx` / `gurobot_`.
+- [x] Add localized SoftAP guidance, an Android Wi-Fi settings shortcut, and a manual current-SSID check for `GuRobot_xxx` / `gurobot_` (physical-device verification pending).
 - [ ] Implement legacy-compatible local HTTP transfer to `192.168.51.1`, with URL encoding, timeout, response validation, and strict credential redaction.
 - [ ] Investigate the discrepancy between the hard-coded gateway and the gateway-derived address in the original app; do not silently change the legacy endpoint.
 - [ ] Add explicit user guidance for Android's “stay connected without internet” prompts.
