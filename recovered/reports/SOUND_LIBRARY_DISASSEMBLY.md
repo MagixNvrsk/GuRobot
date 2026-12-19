@@ -8823,48 +8823,71 @@ Disassembly of section .text:
     65b2:      	<unknown>
 ~~~
 
-### Relevant embedded strings
+### Relevant embedded strings (file offsets)
 ~~~text
-libsound.so
-Java_com_gurobot_AudioSound_initSound
-init_sound
-str2pcm
-encoder_create
-encoder_getoutsize
-encoder_getpcm
-encoder_setinput
-encodessid
-encoder_to_pcm
-combine_pcm
-pcmToWav
-get_encode_config
-get_waiting_pcm_buff
-checkSum8
-encodessid1
-amplifyPCMData
-encode_rs_char
-encoder_destroy
-encoder_reset
-sync_word
-freq_point
-freq_lag
-freq_delta
-freq_cutoff
-ssid:%s pwd:%s to file:%s 
-Java_com_gurobot_AudioSound_initSound 
-sound encode SSID:%s PWD:%s to file:%s success!
-encoder_to_pcm error
-ssid:%s
-pass:%s
-Error: %s - <%s:%d>, sample rate invaild! %d
-Debug: %s - <%s:%d>, Rs Encoder Destroy!
-Debug: %s - <%s:%d>, Rs Encoder Reset!
-SA ADT Version 1.2 gama Branch Hfreq-12K
-encode
-Error: %s - <%s:%d>, set param error freq_type : %d, but samplerate : %d
-encoder set input error!
-alloc buffer error!
-create encoder handle error !
+    605 libsound.so
+    61e Java_com_gurobot_AudioSound_initSound
+    65f init_sound
+    66a str2pcm
+    672 encoder_create
+    681 encoder_getoutsize
+    6b0 encoder_getpcm
+    6c6 encoder_setinput
+    70d encodessid
+    728 encoder_to_pcm
+    746 combine_pcm
+    752 pcmToWav
+    76f get_encode_config
+    781 get_waiting_pcm_buff
+    79f checkSum8
+    7a9 encodessid1
+    7be amplifyPCMData
+    804 encode_rs_char
+    8b3 encoder_destroy
+    8c3 encoder_reset
+    8d1 sync_word
+    8db freq_point
+    8e6 freq_lag
+    8ef freq_delta
+    8fa freq_cutoff
+   1168 ssid:%s pwd:%s to file:%s 
+   1184 Java_com_gurobot_AudioSound_initSound 
+   1364 sound encode SSID:%s PWD:%s to file:%s success!
+   1398 encoder_to_pcm error
+   1850 ssid:%s
+   185c pass:%s
+   344c Error: %s - <%s:%d>, sample rate invaild! %d
+   34d4 Debug: %s - <%s:%d>, Rs Encoder Destroy!
+   352c Debug: %s - <%s:%d>, Rs Encoder Reset!
+   6855 SA ADT Version 1.2 gama Branch Hfreq-12K
+   687e encode
+   6885 Error: %s - <%s:%d>, set param error freq_type : %d, but samplerate : %d
+   68d0 encoder set input error!
+   68f0 alloc buffer error!
+   6910 create encoder handle error !
+~~~
+
+### Read-only data section (format strings and lookup constants)
+~~~text
+
+recovered/apktool/lib/armeabi/libsound.so:	file format elf32-littlearm
+Contents of section .rodata:
+ 6830 2530326c 78257325 73002530 31782530  %02lx%s%s.%01x%0
+ 6840 31782573 00253031 78257300 25732530  1x%s.%01x%s.%s%0
+ 6850 32686878 00534120 41445420 56657273  2hhx.SA ADT Vers
+ 6860 696f6e20 312e3220 67616d61 20427261  ion 1.2 gama Bra
+ 6870 6e636820 48667265 712d3132 4b00656e  nch Hfreq-12K.en
+ 6880 636f6465 00457272 6f723a20 2573202d  code.Error: %s -
+ 6890 203c2573 3a25643e 2c207365 74207061   <%s:%d>, set pa
+ 68a0 72616d20 6572726f 72206672 65715f74  ram error freq_t
+ 68b0 79706520 3a202564 2c206275 74207361  ype : %d, but sa
+ 68c0 6d706c65 72617465 203a2025 640a0000  mplerate : %d...
+ 68d0 656e636f 64657220 73657420 696e7075  encoder set inpu
+ 68e0 74206572 726f7221 00000000 00000000  t error!........
+ 68f0 616c6c6f 63206275 66666572 20657272  alloc buffer err
+ 6900 6f722100 00000000 00000000 00000000  or!.............
+ 6910 63726561 74652065 6e636f64 65722068  create encoder h
+ 6920 616e646c 65206572 726f7220 2100      andle error !.
 ~~~
 
 ## ABI: armeabi-v7a
@@ -14709,48 +14732,74 @@ Disassembly of section .text:
     52b2:      	<unknown>
 ~~~
 
-### Relevant embedded strings
+### Relevant embedded strings (file offsets)
 ~~~text
-libsound.so
-Java_com_gurobot_AudioSound_initSound
-init_sound
-str2pcm
-encoder_create
-encoder_getoutsize
-encoder_getpcm
-encoder_setinput
-encodessid
-encoder_to_pcm
-combine_pcm
-pcmToWav
-get_encode_config
-get_waiting_pcm_buff
-checkSum8
-encodessid1
-amplifyPCMData
-encode_rs_char
-encoder_destroy
-encoder_reset
-sync_word
-freq_point
-freq_lag
-freq_delta
-freq_cutoff
-ssid:%s pwd:%s to file:%s 
-Java_com_gurobot_AudioSound_initSound 
-sound encode SSID:%s PWD:%s to file:%s success!
-encoder_to_pcm error
-ssid:%s
-pass:%s
-Error: %s - <%s:%d>, sample rate invaild! %d
-Debug: %s - <%s:%d>, Rs Encoder Destroy!
-Debug: %s - <%s:%d>, Rs Encoder Reset!
-SA ADT Version 1.2 gama Branch Hfreq-12K
-encode
-Error: %s - <%s:%d>, set param error freq_type : %d, but samplerate : %d
-encoder set input error!
-alloc buffer error!
-create encoder handle error !
+    605 libsound.so
+    61e Java_com_gurobot_AudioSound_initSound
+    65f init_sound
+    66a str2pcm
+    672 encoder_create
+    681 encoder_getoutsize
+    6b0 encoder_getpcm
+    6c6 encoder_setinput
+    70d encodessid
+    728 encoder_to_pcm
+    746 combine_pcm
+    752 pcmToWav
+    76f get_encode_config
+    781 get_waiting_pcm_buff
+    79f checkSum8
+    7a9 encodessid1
+    7be amplifyPCMData
+    804 encode_rs_char
+    8ad encoder_destroy
+    8bd encoder_reset
+    8cb sync_word
+    8d5 freq_point
+    8e0 freq_lag
+    8e9 freq_delta
+    8f4 freq_cutoff
+   1174 ssid:%s pwd:%s to file:%s 
+   1190 Java_com_gurobot_AudioSound_initSound 
+   137c sound encode SSID:%s PWD:%s to file:%s success!
+   13b0 encoder_to_pcm error
+   1864 ssid:%s
+   1870 pass:%s
+   33d0 Error: %s - <%s:%d>, sample rate invaild! %d
+   3454 Debug: %s - <%s:%d>, Rs Encoder Destroy!
+   34ac Debug: %s - <%s:%d>, Rs Encoder Reset!
+   56e5 SA ADT Version 1.2 gama Branch Hfreq-12K
+   570e encode
+   5715 Error: %s - <%s:%d>, set param error freq_type : %d, but samplerate : %d
+   5760 encoder set input error!
+   5780 alloc buffer error!
+   57a0 create encoder handle error !
+~~~
+
+### Read-only data section (format strings and lookup constants)
+~~~text
+
+recovered/apktool/lib/armeabi-v7a/libsound.so:	file format elf32-littlearm
+Contents of section .rodata:
+ 5690 54502d4c 696e6b31 32333400 00000000  TP-Link1234.....
+ 56a0 00000000 00000000 31323334 35363738  ........12345678
+ 56b0 39300000 00000000 00000000 00000000  90..............
+ 56c0 2530326c 78257325 73002530 31782530  %02lx%s%s.%01x%0
+ 56d0 31782573 00253031 78257300 25732530  1x%s.%01x%s.%s%0
+ 56e0 32686878 00534120 41445420 56657273  2hhx.SA ADT Vers
+ 56f0 696f6e20 312e3220 67616d61 20427261  ion 1.2 gama Bra
+ 5700 6e636820 48667265 712d3132 4b00656e  nch Hfreq-12K.en
+ 5710 636f6465 00457272 6f723a20 2573202d  code.Error: %s -
+ 5720 203c2573 3a25643e 2c207365 74207061   <%s:%d>, set pa
+ 5730 72616d20 6572726f 72206672 65715f74  ram error freq_t
+ 5740 79706520 3a202564 2c206275 74207361  ype : %d, but sa
+ 5750 6d706c65 72617465 203a2025 640a0000  mplerate : %d...
+ 5760 656e636f 64657220 73657420 696e7075  encoder set inpu
+ 5770 74206572 726f7221 00000000 00000000  t error!........
+ 5780 616c6c6f 63206275 66666572 20657272  alloc buffer err
+ 5790 6f722100 00000000 00000000 00000000  or!.............
+ 57a0 63726561 74652065 6e636f64 65722068  create encoder h
+ 57b0 616e646c 65206572 726f7220 2100      andle error !.
 ~~~
 
 ## ABI: x86
@@ -19238,50 +19287,103 @@ Disassembly of section .text:
     581d:      	retl
 ~~~
 
-### Relevant embedded strings
+### Relevant embedded strings (file offsets)
 ~~~text
-libsound.so
-Java_com_gurobot_AudioSound_initSound
-init_sound
-amplifyPCMData
-checkSum8
-combine_pcm
-encoder_create
-encoder_getoutsize
-encoder_getpcm
-encoder_setinput
-encoder_to_pcm
-encodessid
-encodessid1
-get_encode_config
-get_waiting_pcm_buff
-pcmToWav
-str2pcm
-encode_rs_char
-encoder_destroy
-encoder_reset
-freq_lag
-freq_point
-sync_word
-freq_cutoff
-freq_delta
-WAVE
-WAVE
-ssid:%s pwd:%s to file:%s 
-Java_com_gurobot_AudioSound_initSound 
-encoder_to_pcm error
-sound encode SSID:%s PWD:%s to file:%s success!
-ssid:%s
-pass:%s
-Debug: %s - <%s:%d>, Rs Encoder Reset!
-SA ADT Version 1.2 gama Branch Hfreq-12K
-encode
-Debug: %s - <%s:%d>, Rs Encoder Destroy!
-Error: %s - <%s:%d>, set param error freq_type : %d, but samplerate : %d
-Error: %s - <%s:%d>, sample rate invaild! %d
-encoder set input error!
-alloc buffer error!
-create encoder handle error !
+    575 libsound.so
+    59f Java_com_gurobot_AudioSound_initSound
+    5d9 init_sound
+    5fd amplifyPCMData
+    60c checkSum8
+    616 combine_pcm
+    622 encoder_create
+    631 encoder_getoutsize
+    644 encoder_getpcm
+    653 encoder_setinput
+    664 encoder_to_pcm
+    673 encodessid
+    67e encodessid1
+    6ac get_encode_config
+    6be get_waiting_pcm_buff
+    6f1 pcmToWav
+    707 str2pcm
+    733 encode_rs_char
+    7e6 encoder_destroy
+    7f6 encoder_reset
+    804 freq_lag
+    80d freq_point
+    818 sync_word
+    82e freq_cutoff
+    83a freq_delta
+   12b5 WAVE
+   1b06 WAVE
+   5820 ssid:%s pwd:%s to file:%s 
+   583c Java_com_gurobot_AudioSound_initSound 
+   5872 encoder_to_pcm error
+   5887 sound encode SSID:%s PWD:%s to file:%s success!
+   58b8 ssid:%s
+   58c1 pass:%s
+   591d Debug: %s - <%s:%d>, Rs Encoder Reset!
+   5945 SA ADT Version 1.2 gama Branch Hfreq-12K
+   596e encode
+   5975 Debug: %s - <%s:%d>, Rs Encoder Destroy!
+   599f Error: %s - <%s:%d>, set param error freq_type : %d, but samplerate : %d
+   59e9 Error: %s - <%s:%d>, sample rate invaild! %d
+   5a70 encoder set input error!
+   5a90 alloc buffer error!
+   5ab0 create encoder handle error !
+~~~
+
+### Read-only data section (format strings and lookup constants)
+~~~text
+
+recovered/apktool/lib/x86/libsound.so:	file format elf32-i386
+Contents of section .rodata:
+ 5820 73736964 3a257320 7077643a 25732074  ssid:%s pwd:%s t
+ 5830 6f206669 6c653a25 73200a00 4a617661  o file:%s ..Java
+ 5840 5f636f6d 5f677572 6f626f74 5f417564  _com_gurobot_Aud
+ 5850 696f536f 756e645f 696e6974 536f756e  ioSound_initSoun
+ 5860 64200063 6f6d706c 65746564 200a0077  d .completed ..w
+ 5870 6200656e 636f6465 725f746f 5f70636d  b.encoder_to_pcm
+ 5880 20657272 6f720073 6f756e64 20656e63   error.sound enc
+ 5890 6f646520 53534944 3a257320 5057443a  ode SSID:%s PWD:
+ 58a0 25732074 6f206669 6c653a25 73207375  %s to file:%s su
+ 58b0 63636573 73210a00 73736964 3a25730a  ccess!..ssid:%s.
+ 58c0 00706173 733a2573 0a002564 7c25730a  .pass:%s..%d|%s.
+ 58d0 00253032 6c782573 25730025 30317825  .%02lx%s%s.%01x%
+ 58e0 30317825 73002530 31782573 00257325  01x%s.%01x%s.%s%
+ 58f0 30326868 78007369 7a656f66 2073686f  02hhx.sizeof sho
+ 5900 7274203d 2025640a 00693d25 64206f6c  rt = %d..i=%d ol
+ 5910 643d2564 206e6577 3d25640a 00446562  d=%d new=%d..Deb
+ 5920 75673a20 2573202d 203c2573 3a25643e  ug: %s - <%s:%d>
+ 5930 2c205273 20456e63 6f646572 20526573  , Rs Encoder Res
+ 5940 6574210a 00534120 41445420 56657273  et!..SA ADT Vers
+ 5950 696f6e20 312e3220 67616d61 20427261  ion 1.2 gama Bra
+ 5960 6e636820 48667265 712d3132 4b00656e  nch Hfreq-12K.en
+ 5970 636f6465 00446562 75673a20 2573202d  code.Debug: %s -
+ 5980 203c2573 3a25643e 2c205273 20456e63   <%s:%d>, Rs Enc
+ 5990 6f646572 20446573 74726f79 210a0045  oder Destroy!..E
+ 59a0 72726f72 3a202573 202d203c 25733a25  rror: %s - <%s:%
+ 59b0 643e2c20 73657420 70617261 6d206572  d>, set param er
+ 59c0 726f7220 66726571 5f747970 65203a20  ror freq_type : 
+ 59d0 25642c20 62757420 73616d70 6c657261  %d, but samplera
+ 59e0 7465203a 2025640a 00457272 6f723a20  te : %d..Error: 
+ 59f0 2573202d 203c2573 3a25643e 2c207361  %s - <%s:%d>, sa
+ 5a00 6d706c65 20726174 6520696e 7661696c  mple rate invail
+ 5a10 64212025 640a0000 00000000 00000000  d! %d...........
+ 5a20 80000000 007d0000 01000000 0d000000  .....}..........
+ 5a30 00000000 00000080 00000000 00000080  ................
+ 5a40 54502d4c 696e6b31 32333400 00000000  TP-Link1234.....
+ 5a50 00000000 31323334 35363738 39300000  ....1234567890..
+ 5a60 00000000 00000000 00000000 00000000  ................
+ 5a70 656e636f 64657220 73657420 696e7075  encoder set inpu
+ 5a80 74206572 726f7221 00000000 00000000  t error!........
+ 5a90 616c6c6f 63206275 66666572 20657272  alloc buffer err
+ 5aa0 6f722100 00000000 00000000 00000000  or!.............
+ 5ab0 63726561 74652065 6e636f64 65722068  create encoder h
+ 5ac0 616e646c 65206572 726f7220 21000000  andle error !...
+ 5ad0 182d4454 fb2119c0 00000000 c0ffdf40  .-DT.!.........@
+ 5ae0 00000000 0000e03f 00000000 0000f03f  .......?.......?
+ 5af0 74baffff a0bdffff ebbfffff 83c3ffff  t...............
 ~~~
 
 ## ABI: mips
@@ -24111,47 +24213,97 @@ Disassembly of section .text:
 		...
 ~~~
 
-### Relevant embedded strings
+### Relevant embedded strings (file offsets)
 ~~~text
-Java_com_gurobot_AudioSound_initSound
-init_sound
-amplifyPCMData
-checkSum8
-combine_pcm
-encoder_create
-encoder_getoutsize
-encoder_getpcm
-encoder_setinput
-encoder_to_pcm
-encodessid
-encodessid1
-get_encode_config
-get_waiting_pcm_buff
-pcmToWav
-str2pcm
-encode_rs_char
-encoder_destroy
-encoder_reset
-freq_lag
-freq_point
-sync_word
-freq_cutoff
-freq_delta
-libsound.so
-ssid:%s pwd:%s to file:%s 
-Java_com_gurobot_AudioSound_initSound 
-encoder_to_pcm error
-sound encode SSID:%s PWD:%s to file:%s success!
-ssid:%s
-pass:%s
-encoder set input error!
-alloc buffer error!
-create encoder handle error !
-Debug: %s - <%s:%d>, Rs Encoder Reset!
-SA ADT Version 1.2 gama Branch Hfreq-12K
-encode
-Debug: %s - <%s:%d>, Rs Encoder Destroy!
-Error: %s - <%s:%d>, set param error freq_type : %d, but samplerate : %d
-Error: %s - <%s:%d>, sample rate invaild! %d
+    8a6 Java_com_gurobot_AudioSound_initSound
+    8e0 init_sound
+    90e amplifyPCMData
+    91d checkSum8
+    927 combine_pcm
+    933 encoder_create
+    942 encoder_getoutsize
+    955 encoder_getpcm
+    964 encoder_setinput
+    975 encoder_to_pcm
+    984 encodessid
+    98f encodessid1
+    9bd get_encode_config
+    9cf get_waiting_pcm_buff
+    a02 pcmToWav
+    a18 str2pcm
+    a44 encode_rs_char
+    aef encoder_destroy
+    aff encoder_reset
+    b0d freq_lag
+    b16 freq_point
+    b21 sync_word
+    b37 freq_cutoff
+    b43 freq_delta
+    bbe libsound.so
+   6e90 ssid:%s pwd:%s to file:%s 
+   6eac Java_com_gurobot_AudioSound_initSound 
+   6ee2 encoder_to_pcm error
+   6ef7 sound encode SSID:%s PWD:%s to file:%s success!
+   6f28 ssid:%s
+   6f31 pass:%s
+   6fb0 encoder set input error!
+   6fd0 alloc buffer error!
+   6ff0 create encoder handle error !
+   7040 Debug: %s - <%s:%d>, Rs Encoder Reset!
+   7068 SA ADT Version 1.2 gama Branch Hfreq-12K
+   7091 encode
+   7098 Debug: %s - <%s:%d>, Rs Encoder Destroy!
+   70c2 Error: %s - <%s:%d>, set param error freq_type : %d, but samplerate : %d
+   710c Error: %s - <%s:%d>, sample rate invaild! %d
+~~~
+
+### Read-only data section (format strings and lookup constants)
+~~~text
+
+recovered/apktool/lib/mips/libsound.so:	file format elf32-mips
+Contents of section .rodata:
+ 6e90 73736964 3a257320 7077643a 25732074  ssid:%s pwd:%s t
+ 6ea0 6f206669 6c653a25 73200a00 4a617661  o file:%s ..Java
+ 6eb0 5f636f6d 5f677572 6f626f74 5f417564  _com_gurobot_Aud
+ 6ec0 696f536f 756e645f 696e6974 536f756e  ioSound_initSoun
+ 6ed0 64200063 6f6d706c 65746564 200a0077  d .completed ..w
+ 6ee0 6200656e 636f6465 725f746f 5f70636d  b.encoder_to_pcm
+ 6ef0 20657272 6f720073 6f756e64 20656e63   error.sound enc
+ 6f00 6f646520 53534944 3a257320 5057443a  ode SSID:%s PWD:
+ 6f10 25732074 6f206669 6c653a25 73207375  %s to file:%s su
+ 6f20 63636573 73210a00 73736964 3a25730a  ccess!..ssid:%s.
+ 6f30 00706173 733a2573 0a002564 7c25730a  .pass:%s..%d|%s.
+ 6f40 00253032 6c782573 25730025 30317825  .%02lx%s%s.%01x%
+ 6f50 30317825 73002573 25303268 68780073  01x%s.%s%02hhx.s
+ 6f60 697a656f 66207368 6f727420 3d202564  izeof short = %d
+ 6f70 0a00693d 2564206f 6c643d25 64206e65  ..i=%d old=%d ne
+ 6f80 773d2564 0a005450 2d4c696e 6b313233  w=%d..TP-Link123
+ 6f90 34000000 00000000 00003132 33343536  4.........123456
+ 6fa0 37383930 00000000 00000000 00000000  7890............
+ 6fb0 656e636f 64657220 73657420 696e7075  encoder set inpu
+ 6fc0 74206572 726f7221 00000000 00000000  t error!........
+ 6fd0 616c6c6f 63206275 66666572 20657272  alloc buffer err
+ 6fe0 6f722100 00000000 00000000 00000000  or!.............
+ 6ff0 63726561 74652065 6e636f64 65722068  create encoder h
+ 7000 616e646c 65206572 726f7220 21000000  andle error !...
+ 7010 182d4454 fb2119c0 00000000 c0ffdf40  .-DT.!.........@
+ 7020 00000000 0000e03f 00000000 0000f03f  .......?.......?
+ 7030 50aefeff 0cb1feff 3cb4feff 08b7feff  P.......<.......
+ 7040 44656275 673a2025 73202d20 3c25733a  Debug: %s - <%s:
+ 7050 25643e2c 20527320 456e636f 64657220  %d>, Rs Encoder 
+ 7060 52657365 74210a00 53412041 44542056  Reset!..SA ADT V
+ 7070 65727369 6f6e2031 2e322067 616d6120  ersion 1.2 gama 
+ 7080 4272616e 63682048 66726571 2d31324b  Branch Hfreq-12K
+ 7090 00656e63 6f646500 44656275 673a2025  .encode.Debug: %
+ 70a0 73202d20 3c25733a 25643e2c 20527320  s - <%s:%d>, Rs 
+ 70b0 456e636f 64657220 44657374 726f7921  Encoder Destroy!
+ 70c0 0a004572 726f723a 20257320 2d203c25  ..Error: %s - <%
+ 70d0 733a2564 3e2c2073 65742070 6172616d  s:%d>, set param
+ 70e0 20657272 6f722066 7265715f 74797065   error freq_type
+ 70f0 203a2025 642c2062 75742073 616d706c   : %d, but sampl
+ 7100 65726174 65203a20 25640a00 4572726f  erate : %d..Erro
+ 7110 723a2025 73202d20 3c25733a 25643e2c  r: %s - <%s:%d>,
+ 7120 2073616d 706c6520 72617465 20696e76   sample rate inv
+ 7130 61696c64 21202564 0a00               aild! %d..
 ~~~
 
