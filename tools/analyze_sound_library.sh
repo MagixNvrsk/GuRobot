@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Script version: 1.3 - include the acoustic encoder pipeline.
+# Script version: 1.4 - include the acoustic encoder pipeline.
 
 OUT="recovered/reports/SOUND_LIBRARY_DISASSEMBLY.md"
 mkdir -p "$(dirname "$OUT")"
@@ -34,7 +34,7 @@ mkdir -p "$(dirname "$OUT")"
       x86) target="--triple=i386-linux-gnu" ;;
       mips) target="--triple=mipsel-linux-gnu" ;;
     esac
-    llvm-objdump "$target" -d --demangle --no-show-raw-insn --disassemble-symbols=Java_com_gurobot_AudioSound_initSound,init_sound,str2pcm,encodessid,encodessid1,encoder_to_pcm,pcmToWav,combine_pcm,checkSum8 "$lib" || true
+    llvm-objdump "$target" -d --demangle --no-show-raw-insn --disassemble-symbols=Java_com_gurobot_AudioSound_initSound,init_sound,str2pcm,encodessid,encodessid1,encoder_to_pcm,pcmToWav,combine_pcm,checkSum8,encoder_create,encoder_setinput,encoder_getpcm,encoder_getoutsize,encoder_destroy,encoder_reset,init_rs_char,encode_rs_char,kiss_fft_alloc,kiss_fft_stride,kiss_fft "$lib" || true
     echo '~~~'
     echo
     echo "### Relevant embedded strings"
