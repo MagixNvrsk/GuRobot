@@ -107,6 +107,9 @@ class GuRobotUdpModule(
             appContext
               .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter::class.java)
               .emit("YxgReceiveUdpData", payload)
+            appContext
+              .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter::class.java)
+              .emit("GuRobotUdpDevice", event)
           }
         } catch (_: java.net.SocketTimeoutException) {
           // Periodically re-check running so stopServer is responsive.
