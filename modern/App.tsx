@@ -14,6 +14,7 @@ import {
   stopUdpDiscovery,
   subscribeToUdpDiscovery,
 } from './src/services/udpDiscovery';
+import {scanWifiNetworks, WifiNetwork} from './src/services/wifiNetworks';
 
 type TabName = 'Home' | 'Voicemail' | 'Device';
 
@@ -70,7 +71,12 @@ export default function App() {
           Recovered route inventory. Screen behavior and backend integration are being
           rebuilt from the original APK.
         </Text>
-        {tab === 'Device' && <DeviceDiscoveryPanel />}
+        {tab === 'Device' && (
+          <>
+            <WifiScanPanel />
+            <DeviceDiscoveryPanel />
+          </>
+        )}
         {screens[tab].map((screen, index) => (
           <View key={screen} style={styles.screenRow}>
             <View style={styles.number}>
@@ -89,6 +95,64 @@ export default function App() {
   );
 }
 
+
+
+function WifiScanPanel() {
+  const [networks, setNetworks] = useState<WifiNetwork[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [scanUpdated, setScanUpdated] = useState<boolean | null>(null);
+
+  const scan = async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const result = await scanWifiNetworks();
+      setNetworks(result.networks);
+      setScanUpdated(result.updated);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Wi-Fi scan failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <View style={styles.discoveryCard}>
+      <Text style={styles.discoveryTitle}>Wi-Fi setup</Text>
+      <Text style={styles.discoveryDescription}>
+        Scan nearby networks before sending the selected network credentials to a new device.
+      </Text>
+      <Pressable
+        accessibilityRole="button"
+        onPress={scan}
+        disabled={loading}
+        style={[styles.discoveryButton, loading && styles.discoveryButtonDisabled]}>
+        <Text style={styles.discoveryButtonText}>
+          {loading ? 'Scanning…' : 'Scan Wi-Fi networks'}
+        </Text>
+      </Pressable>
+      {error ? <Text style={styles.discoveryError}>{error}</Text> : null}
+      {scanUpdated === false ? (
+        <Text style={styles.discoveryFootnote}>Android returned cached scan results; try again in a moment for a fresh scan.</Text>
+      ) : null}
+      <Text style={styles.discoveryCount}>{networks.length} network(s) found</Text>
+      {networks.map(network => (
+        <View key={network.bssid || network.ssid} style={styles.deviceResult}>
+          <View style={styles.deviceResultText}>
+            <Text style={styles.deviceUuid}>{network.ssid}</Text>
+            <Text style={styles.deviceAddress}>
+              {network.capabilities || 'Security not reported'} · Signal {network.level} dBm
+            </Text>
+          </View>
+        </View>
+      ))}
+      <Text style={styles.discoveryFootnote}>
+        Network scanning is implemented. Credential entry and acoustic provisioning are the next steps.
+      </Text>
+    </View>
+  );
+}
 
 function DeviceDiscoveryPanel() {
   const [active, setActive] = useState(false);
