@@ -1,7 +1,7 @@
 import {reduceAcousticSineAngle} from '../src/services/acousticSineRange';
 
-describe('ARMv7 acoustic sine range reduction 0x3706', () => {
-  it('uses the recovered full-turn constant', () => {
+describe('ARM acoustic sine range reduction at 0x3790', () => {
+  it('uses signed division and the recovered full-turn constant', () => {
     expect(reduceAcousticSineAngle(0)).toEqual({
       angle: 0,
       negate: false,
@@ -57,6 +57,11 @@ describe('ARMv7 acoustic sine range reduction 0x3706', () => {
       angle: -31137,
       negate: true,
       turns: 10430,
+    });
+    expect(reduceAcousticSineAngle(-0x80000000)).toEqual({
+      angle: 31136,
+      negate: true,
+      turns: -10430,
     });
   });
 
