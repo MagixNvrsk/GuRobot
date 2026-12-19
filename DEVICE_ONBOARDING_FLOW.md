@@ -39,7 +39,7 @@ This is a cloud account-binding method. The APK does not show the spoken code ca
 
 - UUID is the canonical identifier used by UDP discovery, account binding, MQTT and local app storage.
 - The five-digit voice code is a temporary binding credential; the cloud resolves it to a UUID.
-- A localized “Serial Number” label exists, but no traced call site proves that a printed serial number equals the UUID or must be entered manually.
+- The Device Info screen labels a row “Serial Number” but fills it directly from its UUID state. Thus the app displays the UUID under that label; a physical sticker/box serial may be different.
 - Do not assume serial, UUID, MAC address and voice code are interchangeable.
 
 ## Other transports
