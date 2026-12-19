@@ -37,6 +37,18 @@ mkdir -p "$(dirname "$OUT")"
     llvm-objdump "$target" -d --demangle --no-show-raw-insn --disassemble-symbols=Java_com_gurobot_AudioSound_initSound,init_sound,str2pcm,encodessid,encodessid1,encoder_to_pcm,pcmToWav,combine_pcm,checkSum8,encoder_create,encoder_setinput,encoder_getpcm,encoder_getoutsize,encoder_destroy,encoder_reset,init_rs_char,encode_rs_char,kiss_fft_alloc,kiss_fft_stride,kiss_fft "$lib" || true
     echo '~~~'
     echo
+    if [[ "$abi" == "armeabi-v7a" ]]; then
+      echo "### Focused local PCM synthesis disassembly (ARMv7 Thumb)"
+      echo
+      echo '~~~asm'
+      # These local routines are not exported ELF symbols. Keep an explicit
+      # address-range dump so changes to --disassemble-symbols cannot hide them.
+      llvm-objdump "$target" -d --demangle --no-show-raw-insn \
+        --start-address=0x3660 --stop-address=0x3816 "$lib" || true
+      echo '~~~'
+      echo
+    fi
+    echo
     echo "### Relevant embedded strings (file offsets)"
     echo '~~~text'
     strings -a -t x "$lib" | grep -Ei 'ssid|pass|sound|encode|pcm|wav|freq|sync|checksum|error|success' | head -120 || true
