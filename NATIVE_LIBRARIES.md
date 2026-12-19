@@ -87,3 +87,8 @@ The 32-kHz/mode-1 path converts RS-coded bytes into 4-bit symbols, low nibble fi
 
 
 **RS clarification:** although the native library exports generic Reed–Solomon functions, the observed provisioning wrapper passes `[128,32000,1,13,0,0]`; its zero RS-enable/configuration word bypasses both RS initialization and RS encoding. Treat RS as an optional library capability, not part of the traced active provisioning stream.
+
+
+## Recovered credential serialization
+
+The native string packer uses four exact format strings: `%02lx%s%s`, `%01x%01x%s`, `%01x%s`, and `%s%02hhx`. These produce a source text containing SSID-length hex + SSID + password, a two-nibble header (constant 1 and chunk-count-minus-one), then 10-byte chunks encoded as index + chunk + two-digit one's-complement checksum. Full records are 13 ASCII characters; the 30-byte stride is only the output-slot spacing. See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
