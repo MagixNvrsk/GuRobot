@@ -78,7 +78,7 @@ The original `MainApplication` registers React Native packages for international
 
 ## Acoustic JNI pipeline — additional findings
 
-The ARMv7 JNI entry point obtains SSID, password and output path strings, then calls `init_sound`. The native pipeline packs credentials into 10-byte text chunks (with a 30-byte output-record stride), converts each record to PCM via `encoder_to_pcm`, concatenates the PCM buffers, and writes a mono 32-kHz/16-bit WAV file. The observed encoder configuration is `[128, 32000, 1, 13, 0, 0]`; the Reed–Solomon initializer uses 8-bit symbols, primitive polynomial `0x11D`, first-root 1 and primitive step 1, while remaining parameters are state-derived and not fully mapped.
+The ARMv7 JNI entry point obtains SSID, password and output path strings, then calls `init_sound`. The native pipeline packs credentials into 10-byte text chunks (with a 30-byte output-record stride), converts each record to PCM via `encoder_to_pcm`, concatenates the PCM buffers, and writes a mono 32-kHz/16-bit WAV file. The observed encoder configuration is `[128, 32000, 1, 13, 0, 0]`, which disables the library's optional Reed–Solomon stage.
 
 The original native entry point logs SSID/password values. This behavior is unsafe and must not be reproduced in the modern app or its diagnostic export. Full evidence: [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
 
