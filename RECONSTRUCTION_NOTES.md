@@ -10,7 +10,7 @@
 - Launcher activity: `com.gurobot.MainActivity`
 - React Native root component name: `gurobot`
 - Android platform build metadata: build platform `26`, name `8.0.0` (Android 8.0-era toolchain)
-- Decoded manifest contains no `<uses-sdk>` element. Do not treat platformBuildVersion 26 as the APK's targetSdk or minSdk; those values still need to be established from AAPT/build metadata or original build files.
+- Decoded manifest has no explicit `<uses-sdk>` element, but Apktool's decoded `apktool.yml` records minSdk 16 and targetSdk 26. Platform build metadata is API 26 / Android 8.0.0. These are distinct fields.
 - Recovered source snapshot: 2,689 Java files, Apktool-decoded resources/manifest, and the original Metro bundle.
 
 ## Recovered application architecture
