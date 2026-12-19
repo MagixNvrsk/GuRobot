@@ -232,3 +232,16 @@ This timing and bank selection are static-disassembly findings; the exact sync/e
 ## Correction — Reed–Solomon is not active in the observed provisioning path
 
 The library contains generic Reed–Solomon routines, but the observed `encoder_to_pcm` call passes configuration `[128,32000,1,13,0,0]`. The constructor's RS initialization is conditional on configuration word 4 (offset 16) being nonzero. It is zero here, so neither `init_rs_char` nor the conditional `encode_rs_char` path runs for this provisioning call. Do not add RS encoding to a compatible implementation of this particular mode unless physical evidence contradicts the static trace. The polynomial and other RS parameters documented above describe the optional library path, not the active path.
+
+
+## Recovered credential record format
+
+The ARMv7 read-only data dump reveals the packer's format strings. The observed serializer builds source text as:
+
+- SSID length in lowercase hexadecimal, minimum width two;
+- SSID text;
+- password text.
+
+It then prepends two one-digit hexadecimal fields: constant 1 and the final block index/count-minus-one. The resulting text is split into blocks of up to 10 bytes. Each output record contains a one-digit hexadecimal block index, the 10-byte block (or shorter final block), and a two-digit lowercase hexadecimal one's-complement checksum of the preceding record text. A full record is therefore 13 ASCII characters plus its NUL terminator. Records are stored at 30-byte offsets in the output buffer; 30 is not the serialized record length.
+
+This record layout is inferred from exact .rodata format strings and the corresponding sprintf arguments. Receiver interpretation and end-of-message behavior still require physical-device validation. Full trace: [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
