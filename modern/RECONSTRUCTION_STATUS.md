@@ -70,3 +70,11 @@
 - Added a reproducible native-library analysis workflow. The generated report is `recovered/reports/SOUND_LIBRARY_DISASSEMBLY.md`; it includes architecture-aware Thumb disassembly and recovered codec symbols/constants.
 - The sound module's WAV writer was confirmed to emit mono 16-bit PCM at 32 kHz. A 48-entry frequency table and sync/filter constants were recovered; the exact bit-to-tone mapping is still under analysis.
 - The first TypeScript CI check exposed two RN 0.89 typing issues (StatusBar prop and native event callback). Both were corrected; the subsequent TypeScript validation step passed. Android Gradle assembly is still running for the newer revision.
+
+
+## Acoustic serializer reference implementation (forensic only)
+
+- Added `src/services/acousticCredentialRecords.ts`, a pure TypeScript reconstruction of the native credential-record formatter, including JNI Modified UTF-8 byte handling.
+- Added Jest coverage for single/multi-record splitting, one's-complement checksum, Modified UTF-8 NUL/supplementary characters, and the ten-record native capacity.
+- The function returns sensitive credential bytes. It is not connected to the UI, audio playback, diagnostic logs, or network transport. Do not log or persist its output.
+- This does not yet generate PCM audio and has not been validated against a physical robot. The original native implementation remains the compatibility reference until hardware testing is completed.
