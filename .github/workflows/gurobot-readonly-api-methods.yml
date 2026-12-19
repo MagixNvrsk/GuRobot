@@ -1,0 +1,47 @@
+name: GuRobot read-only API methods
+
+on:
+  push:
+    branches:
+      - android-modernization
+    paths:
+      - .github/workflows/gurobot-readonly-api-methods.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Test recovered read-only device endpoints
+        shell: bash
+        run: |
+          set +e
+          base="https://api.en.gurobot.cn/web_api/v1"
+          query="?version=1.0.1&regionCode=en-US"
+          probe() {
+            name="$1"
+            path="$2"
+            payload="$3"
+            echo "===== $name ====="
+            curl --silent --show-error --max-time 20 --connect-timeout 8 \
+              --output /tmp/body.txt --dump-header /tmp/headers.txt \
+              --write-out 'HTTP_STATUS=%{http_code} REMOTE_IP=%{remote_ip} TLS_VERIFY=%{ssl_verify_result} TOTAL_SECONDS=%{time_total}\n' \
+              --request POST \
+              --header "Accept: application/json" \
+              --header "Content-Type: application/json" \
+              --data "$payload" \
+              "$base$path$query"
+            echo "CURL_EXIT=$?"
+            sed -n '1,8p' /tmp/headers.txt 2>/dev/null
+            head -c 1200 /tmp/body.txt 2>/dev/null
+            echo
+            rm -f /tmp/body.txt /tmp/headers.txt
+          }
+          probe "device/app/version (read-only)" "/device/app/version" '{"user_id":"connectivity_probe_nonexistent","uuid":"connectivity_probe_nonexistent","app_version":"1.0.1","extra":{}}'
+          probe "device/info/by_id (read-only)" "/device/info/by_id" '{"user_id":"connectivity_probe_nonexistent"}'
+          probe "device/list (read-only)" "/device/list" '{"user_id":"connectivity_probe_nonexistent"}'
+          probe "device/ota/new_version/by_uuid (read-only)" "/device/ota/new_version/by_uuid" '{"uuid":"connectivity_probe_nonexistent"}'
