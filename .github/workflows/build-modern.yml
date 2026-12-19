@@ -81,6 +81,10 @@ jobs:
         working-directory: modern
         run: npm run check:localization
 
+      - name: Run unit tests
+        working-directory: modern
+        run: npm test -- --runInBand
+
       - name: TypeScript validation
         working-directory: modern
         run: npx tsc --noEmit
