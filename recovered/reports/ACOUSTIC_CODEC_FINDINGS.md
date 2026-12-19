@@ -259,3 +259,10 @@ The helper at `0x3706` now has an isolated TypeScript range-reduction implementa
 The subsequent native folds are represented literally: normalize a negative remainder by adding `0x32440`; fold values above `0x19220` by subtracting one period; then apply the asymmetric quadrant thresholds `>= 0xC911` and `< -0xC910`, adjusting by `0x19220` and returning a separate negate flag. Tests cover full-turn boundaries, both quadrant thresholds, signed turns, large signed-32-bit inputs, and invalid domains.
 
 This closes the range-reduction/control-flow portion of the sine helper, not the polynomial itself. The 64-bit polynomial multiply/round sequence and sign application still need instruction-level transcription. No PCM generation or provisioning connection has been enabled; bit-exact compatibility still requires a native-generated PCM fixture.
+
+
+### Disassembly audit: keep ABI address spaces separate
+
+A follow-up audit of `SOUND_LIBRARY_DISASSEMBLY.md` confirmed that the report concatenates separate ELF disassemblies for `armeabi`, `armeabi-v7a`, `x86`, and `mips`. Addresses are meaningful only inside their own ABI image. In particular, the MIPS listing around `0x6594` must not be used as if it were the implementation of a call target at the same numeric address in the ARM image. The ARM listing around the referenced helper target is not currently presented with a clean function boundary, so the exact 64-bit helper semantics remain unverified.
+
+The sine range-reduction TypeScript module is therefore an executable reconstruction hypothesis based on the ARM call-site arithmetic and constants, not yet a certified instruction-for-instruction port. Before extending the polynomial, regenerate focused disassembly for each ARM ELF separately, with Thumb mode and function boundaries checked against ELF symbols/relocations. Keep MIPS/x86 implementations as cross-checks only after matching the same logical routine by call graph and behavior, never by raw address.
