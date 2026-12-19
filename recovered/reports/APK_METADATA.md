@@ -1,8 +1,13 @@
 # Decompiled APK metadata
 
 - Package: `com.gurobot`
-- Version code: `not declared`
-- Version name: `not declared`
+- Version code: `6`
+- Version name: `1.0.1`
+- Build flavor: `yunxigu_gurobot`
+- minSdk (Apktool metadata): `not recovered`
+- targetSdk (Apktool metadata): `not recovered`
+- Note: the decoded manifest has no explicit `uses-sdk` element; values above come from Apktool's decoded APK metadata.
+- Application class: `com.gurobot.MainApplication`
 
 ## Permissions
 

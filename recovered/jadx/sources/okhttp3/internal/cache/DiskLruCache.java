@@ -259,44 +259,40 @@ public final class DiskLruCache implements Closeable, Flushable {
     }
 
     synchronized void rebuildJournal() throws IOException {
+        if (this.journalWriter != null) {
+            this.journalWriter.close();
+        }
+        BufferedSink writer = Okio.buffer(this.fileSystem.sink(this.journalFileTmp));
         try {
-            if (this.journalWriter != null) {
-                this.journalWriter.close();
-            }
-            BufferedSink writer = Okio.buffer(this.fileSystem.sink(this.journalFileTmp));
-            try {
-                writer.writeUtf8(MAGIC).writeByte(10);
-                writer.writeUtf8(VERSION_1).writeByte(10);
-                writer.writeDecimalLong(this.appVersion).writeByte(10);
-                writer.writeDecimalLong(this.valueCount).writeByte(10);
-                writer.writeByte(10);
-                for (Entry entry : this.lruEntries.values()) {
-                    if (entry.currentEditor != null) {
-                        writer.writeUtf8(DIRTY).writeByte(32);
-                        writer.writeUtf8(entry.key);
-                        writer.writeByte(10);
-                    } else {
-                        writer.writeUtf8(CLEAN).writeByte(32);
-                        writer.writeUtf8(entry.key);
-                        entry.writeLengths(writer);
-                        writer.writeByte(10);
-                    }
+            writer.writeUtf8(MAGIC).writeByte(10);
+            writer.writeUtf8(VERSION_1).writeByte(10);
+            writer.writeDecimalLong(this.appVersion).writeByte(10);
+            writer.writeDecimalLong(this.valueCount).writeByte(10);
+            writer.writeByte(10);
+            for (Entry entry : this.lruEntries.values()) {
+                if (entry.currentEditor != null) {
+                    writer.writeUtf8(DIRTY).writeByte(32);
+                    writer.writeUtf8(entry.key);
+                    writer.writeByte(10);
+                } else {
+                    writer.writeUtf8(CLEAN).writeByte(32);
+                    writer.writeUtf8(entry.key);
+                    entry.writeLengths(writer);
+                    writer.writeByte(10);
                 }
-                writer.close();
-                if (this.fileSystem.exists(this.journalFile)) {
-                    this.fileSystem.rename(this.journalFile, this.journalFileBackup);
-                }
-                this.fileSystem.rename(this.journalFileTmp, this.journalFile);
-                this.fileSystem.delete(this.journalFileBackup);
-                this.journalWriter = newJournalWriter();
-                this.hasJournalErrors = false;
-                this.mostRecentRebuildFailed = false;
-            } catch (Throwable th) {
-                writer.close();
-                throw th;
             }
-        } catch (Throwable th2) {
-            throw th2;
+            writer.close();
+            if (this.fileSystem.exists(this.journalFile)) {
+                this.fileSystem.rename(this.journalFile, this.journalFileBackup);
+            }
+            this.fileSystem.rename(this.journalFileTmp, this.journalFile);
+            this.fileSystem.delete(this.journalFileBackup);
+            this.journalWriter = newJournalWriter();
+            this.hasJournalErrors = false;
+            this.mostRecentRebuildFailed = false;
+        } catch (Throwable th) {
+            writer.close();
+            throw th;
         }
     }
 

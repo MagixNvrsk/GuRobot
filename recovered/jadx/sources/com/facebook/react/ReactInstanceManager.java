@@ -814,24 +814,20 @@ public class ReactInstanceManager {
         NativeModuleRegistryBuilder nativeModuleRegistryBuilder = new NativeModuleRegistryBuilder(reactContext, this, this.mLazyNativeModulesEnabled);
         ReactMarker.logMarker(ReactMarkerConstants.PROCESS_PACKAGES_START);
         synchronized (this.mPackages) {
-            try {
-                for (ReactPackage reactPackage : packages) {
-                    if (!checkAndUpdatePackageMembership || !this.mPackages.contains(reactPackage)) {
-                        Systrace.beginSection(0L, "createAndProcessCustomReactPackage");
-                        if (checkAndUpdatePackageMembership) {
-                            try {
-                                this.mPackages.add(reactPackage);
-                            } catch (Throwable th) {
-                                Systrace.endSection(0L);
-                                throw th;
-                            }
+            for (ReactPackage reactPackage : packages) {
+                if (!checkAndUpdatePackageMembership || !this.mPackages.contains(reactPackage)) {
+                    Systrace.beginSection(0L, "createAndProcessCustomReactPackage");
+                    if (checkAndUpdatePackageMembership) {
+                        try {
+                            this.mPackages.add(reactPackage);
+                        } catch (Throwable th) {
+                            Systrace.endSection(0L);
+                            throw th;
                         }
-                        processPackage(reactPackage, nativeModuleRegistryBuilder);
-                        Systrace.endSection(0L);
                     }
+                    processPackage(reactPackage, nativeModuleRegistryBuilder);
+                    Systrace.endSection(0L);
                 }
-            } catch (Throwable th2) {
-                throw th2;
             }
         }
         ReactMarker.logMarker(ReactMarkerConstants.PROCESS_PACKAGES_END);

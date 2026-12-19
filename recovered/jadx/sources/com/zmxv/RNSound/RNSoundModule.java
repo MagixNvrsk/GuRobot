@@ -95,19 +95,15 @@ public class RNSoundModule extends ReactContextBaseJavaModule implements AudioMa
 
             @Override // android.media.MediaPlayer.OnPreparedListener
             public synchronized void onPrepared(MediaPlayer mp) {
-                try {
-                    if (!this.callbackWasCalled) {
-                        this.callbackWasCalled = true;
-                        WritableMap props = Arguments.createMap();
-                        props.putDouble("duration", ((double) mp.getDuration()) * 0.001d);
-                        try {
-                            callback.invoke(RNSoundModule.NULL, props);
-                        } catch (RuntimeException runtimeException) {
-                            Log.e("RNSoundModule", "Exception", runtimeException);
-                        }
+                if (!this.callbackWasCalled) {
+                    this.callbackWasCalled = true;
+                    WritableMap props = Arguments.createMap();
+                    props.putDouble("duration", ((double) mp.getDuration()) * 0.001d);
+                    try {
+                        callback.invoke(RNSoundModule.NULL, props);
+                    } catch (RuntimeException runtimeException) {
+                        Log.e("RNSoundModule", "Exception", runtimeException);
                     }
-                } catch (Throwable th) {
-                    throw th;
                 }
             }
         });
@@ -116,20 +112,16 @@ public class RNSoundModule extends ReactContextBaseJavaModule implements AudioMa
 
             @Override // android.media.MediaPlayer.OnErrorListener
             public synchronized boolean onError(MediaPlayer mp, int what, int extra) {
-                try {
-                    if (!this.callbackWasCalled) {
-                        this.callbackWasCalled = true;
-                        try {
-                            WritableMap props = Arguments.createMap();
-                            props.putInt("what", what);
-                            props.putInt("extra", extra);
-                            callback.invoke(props, RNSoundModule.NULL);
-                        } catch (RuntimeException runtimeException) {
-                            Log.e("RNSoundModule", "Exception", runtimeException);
-                        }
+                if (!this.callbackWasCalled) {
+                    this.callbackWasCalled = true;
+                    try {
+                        WritableMap props = Arguments.createMap();
+                        props.putInt("what", what);
+                        props.putInt("extra", extra);
+                        callback.invoke(props, RNSoundModule.NULL);
+                    } catch (RuntimeException runtimeException) {
+                        Log.e("RNSoundModule", "Exception", runtimeException);
                     }
-                } catch (Throwable th) {
-                    throw th;
                 }
                 return true;
             }

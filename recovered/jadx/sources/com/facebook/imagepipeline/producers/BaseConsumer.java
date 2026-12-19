@@ -45,17 +45,13 @@ public abstract class BaseConsumer<T> implements Consumer<T> {
 
     @Override // com.facebook.imagepipeline.producers.Consumer
     public synchronized void onNewResult(@Nullable T newResult, int status) {
-        try {
-            if (!this.mIsFinished) {
-                this.mIsFinished = isLast(status);
-                try {
-                    onNewResultImpl(newResult, status);
-                } catch (Exception e) {
-                    onUnhandledException(e);
-                }
+        if (!this.mIsFinished) {
+            this.mIsFinished = isLast(status);
+            try {
+                onNewResultImpl(newResult, status);
+            } catch (Exception e) {
+                onUnhandledException(e);
             }
-        } catch (Throwable th) {
-            throw th;
         }
     }
 
