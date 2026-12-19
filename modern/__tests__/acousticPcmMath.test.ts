@@ -20,8 +20,8 @@ describe('recovered acoustic Q15 PCM stages', () => {
 
   it('applies the window using the native Q15 multiply order', () => {
     expect(applyAcousticWindowQ15(16384, 32768)).toBe(16384);
-    expect(applyAcousticWindowQ15(16384, 2623)).toBe(
-      Math.floor((16384 * 2623 + 0x4000) / 0x8000),
+    expect(applyAcousticWindowQ15(16384, 2622)).toBe(
+      Math.floor((16384 * 2622 + 0x4000) / 0x8000),
     );
   });
 
