@@ -277,3 +277,14 @@ The Thumb routine at `0x3790` loads the period constant `0x32440` and invokes th
 **Correction:** the previously documented reciprocal constant `0xA2F96525` and attribution of the range reducer to address `0x3706` are not confirmed by this focused ARM listing. The actual `0x3706` instructions are loop setup/call-site code; the range/fold routine begins at `0x3790`. Do not treat the current `acousticSineRange.ts` reciprocal implementation as a verified port. It remains isolated and must be reconciled with the newly identified routine before it is used. Also, the polynomial's exact multiply/round sequence is not yet certified; the arithmetic helper bodies need an ARM-mode/ABI-aware decode and then a native PCM fixture comparison.
 
 The Thumb-mode window decodes the helper body coherently; the separate ARM-mode decode of the same addresses is intentionally not used to interpret Thumb instructions. The ARM veneers and target bodies are read from the same `armeabi` ELF, not from similarly numbered addresses in another ABI image.
+
+
+### ARM arithmetic veneers resolved — 64-bit multiply and divide
+
+The Build #80 ARM disassembly resolves the indirect veneer targets used by the Thumb synthesis code. The veneer at `0x6594` loads a PC-relative displacement and branches to `0x4A0C`; the veneer at `0x65A4` branches to `0x49B8`; and the veneer at `0x63F4` branches to `0x3A44`. These targets are all in the same `armeabi/libsound.so` image.
+
+- `0x4A0C` is a low-64-bit unsigned 64×64 multiply helper. Its instructions decode as `UMULL r4,r5,r2,r0`, `MUL r2,r1,r2`, `MLA r1,r3,r0,r2`, then return low word `r0=r4` and high word `r1=r1+r5`. With input pairs `A=(r1:r0)`, `B=(r3:r2)`, it returns `(A*B) mod 2^64`.
+- `0x49B8` is the signed 64-bit division entry. It checks a zero 64-bit divisor and signed overflow cases, then delegates the normal path to `0x4A28`, which is the long-division core. The veneer at `0x65A4` therefore exposes signed 64-bit division to the Thumb code.
+- `0x3A44` is a signed 32-bit division wrapper: it checks divisor zero, saves the operands, calls the unsigned magnitude division routine at `0x3970`, then restores the signed quotient. The veneer at `0x63F4` exposes this helper to Thumb code.
+
+This confirms the helper *semantics* at these call boundaries. It does not by itself prove the exact fixed-point polynomial result: each Thumb call's register-pair scaling, intermediate carry/rounding sequence, and final saturation still must be transcribed and tested. Keep the existing TypeScript modules isolated until that instruction-order port and native PCM fixture comparison are complete.
