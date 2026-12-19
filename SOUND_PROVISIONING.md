@@ -107,3 +107,27 @@ The analysis script and reproducible GitHub workflow are:
 The report is generated with LLVM's architecture-aware disassembler. ARM
 libraries must be disassembled in Thumb mode; a default ARM-mode disassembly
 produces misleading instructions and must not be used to infer protocol logic.
+
+
+## Acoustic modem constants recovered from ELF data
+
+The ARMv7 ELF data section contains the following initialized values:
+
+- `sync_word = 3855 = 0x0F0F`;
+- `freq_point` contains 48 values, arranged in three groups:
+
+  - 2104, 2213, 2328, 2449, 2577, 2711, 2852, 3000, 3156, 3320, 3493, 3674, 3865, 4066, 4278, 4500
+  - 8662, 8827, 8996, 9167, 9342, 9520, 9702, 9887, 10075, 10268, 10463, 10663, 10866, 11074, 11285, 11500
+  - 12500, 12707, 12918, 13133, 13351, 13572, 13797, 14206, 14259, 14496, 14736, 14981, 15229, 15482, 15739, 16000
+
+- `freq_delta = [109, 165, 207]`;
+- `freq_lag = [1719, 7734, 11703]`;
+- `freq_cutoff = [6000, 7000, 10000]`;
+- `filter_type = [0, 1, 1]`.
+
+The 48 `freq_point` values appear to be tone frequencies in Hz: they sit below
+the 16 kHz Nyquist limit of the confirmed 32 kHz PCM stream and form three
+separated bands. This is a strong working hypothesis, not yet a complete
+modulation specification. The mapping from input bits/bytes to these tones,
+symbol duration, framing, and the role of each filter parameter still need
+to be traced through the encoder routines and checked against a device.
