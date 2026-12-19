@@ -1,22 +1,22 @@
 /**
- * Exact 32-bit range reduction recovered from ARMv7 helper 0x3706.
+ * ARMv5/ARMv7 acoustic sine angle reduction recovered from the
+ * armeabi Thumb helper at 0x3790.
  *
- * This ports only the reciprocal-based quotient and quadrant folding.
- * It does not evaluate the native polynomial and is not an audio encoder.
+ * The native routine uses signed 32-bit division by the fixed period,
+ * normalizes a negative C/ARM remainder, folds to a signed half-turn,
+ * then reflects the outer quadrants. This is only the angle-reduction
+ * stage; it is not a complete or validated audio encoder.
  */
-const RECIPROCAL_SIGNED = -0x5d069adb; // bit pattern 0xA2F96525
 const ANGLE_PERIOD = 0x32440;
 const HALF_TURN = 0x19220;
 const POSITIVE_QUADRANT_LIMIT = 0xc911;
 const NEGATIVE_QUADRANT_LIMIT = -0xc910;
-const QUOTIENT_SHIFT = 17n;
-const QUOTIENT_DIVISOR = 1n << QUOTIENT_SHIFT;
 
-/** Divide an integer by a positive integer with ARM SDIV-style truncation. */
-function divideTowardZero(numerator: bigint, denominator: bigint): bigint {
-  return numerator < 0n
-    ? -((-numerator) / denominator)
-    : numerator / denominator;
+/** ARM EABI signed division semantics: quotient truncates toward zero. */
+function divideTowardZero(numerator: number, denominator: number): number {
+  return numerator < 0
+    ? -Math.floor(-numerator / denominator)
+    : Math.floor(numerator / denominator);
 }
 
 export interface AcousticSineRangeReduction {
@@ -24,16 +24,17 @@ export interface AcousticSineRangeReduction {
   angle: number;
   /** Native helper applies this sign after evaluating the polynomial. */
   negate: boolean;
-  /** Whole-turn quotient estimated by SMMLA and corrected by ASR/add. */
+  /** Quotient returned by the native signed 32-bit division helper. */
   turns: number;
 }
 
 /**
- * Mirrors:
- *   SMMLA(q, 0xA2F96525, angle, angle)
- *   q = truncTowardZero(q / 2^17)
- *   remainder = angle - q * 0x32440 (32-bit MLS)
- * followed by the native half-turn/quadrant folds.
+ * Mirrors the confirmed control flow in armeabi/libsound.so:
+ *   turns = SDIV(inputAngle, 0x32440)
+ *   remainder = inputAngle - turns * 0x32440
+ *   if remainder < 0: remainder += 0x32440
+ *   if remainder > 0x19220: remainder -= 0x32440
+ *   reflect at +0xC911 / -0xC910 and record the sign.
  */
 export function reduceAcousticSineAngle(
   inputAngle: number,
@@ -46,18 +47,10 @@ export function reduceAcousticSineAngle(
     throw new RangeError('inputAngle must be a signed 32-bit integer.');
   }
 
-  const x = BigInt(inputAngle);
-  const highSignedProduct = (BigInt(RECIPROCAL_SIGNED) * x) >> 32n;
-  const reciprocalAccumulator = x + highSignedProduct;
-  const turnsBig = divideTowardZero(
-    reciprocalAccumulator,
-    QUOTIENT_DIVISOR,
-  );
-  const turns = Number(turnsBig);
+  const turns = divideTowardZero(inputAngle, ANGLE_PERIOD);
+  let remainder = inputAngle - turns * ANGLE_PERIOD;
 
-  // MLS writes a 32-bit register, so preserve its wraparound semantics.
-  let remainder = Number(BigInt.asIntN(32, x - turnsBig * BigInt(ANGLE_PERIOD)));
-
+  // ARM signed division returns a remainder with the dividend's sign.
   if (remainder < 0) {
     remainder += ANGLE_PERIOD;
   }
