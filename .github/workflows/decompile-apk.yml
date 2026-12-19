@@ -6,7 +6,6 @@ on:
     branches:
       - android-modernization
     paths:
-      - ".github/workflows/decompile-apk.yml"
       - "GuRobot_1.0.1_APKPure.apk"
 
 permissions:
