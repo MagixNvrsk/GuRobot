@@ -76,7 +76,7 @@ A reproducible workflow now decodes the APK using Apktool and JADX. The recovere
 - Launcher activity: `com.gurobot.MainActivity`
 - React Native root component: `gurobot`
 - Platform build metadata: Android API/build platform 26, name 8.0.0.
-- The decoded manifest has no `uses-sdk` element, so minSdk/targetSdk cannot be read from it. Platform build version is not a substitute for targetSdk.
+- The decoded manifest has no explicit `uses-sdk` element; Apktool's `apktool.yml` records minSdk 16 and targetSdk 26. Platform build metadata is API 26 / Android 8.0.0.
 - JADX produced 2,689 Java source files.
 - Apktool decoded the Android manifest, resources and assets. The application JavaScript bundle is `assets/index.android.bundle` (1,934,240 bytes).
 
