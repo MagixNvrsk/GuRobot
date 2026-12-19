@@ -1,0 +1,38 @@
+name: GuRobot account API validation (no credentials)
+
+on:
+  push:
+    branches:
+      - android-modernization
+    paths:
+      - .github/workflows/gurobot-account-validation-probe.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send empty JSON to account routes only
+        shell: bash
+        run: |
+          set +e
+          base="https://api.en.gurobot.cn/web_api/v1"
+          for route in "/mobile/user/signin" "/mobile/user/signup" "/mobile/user/account/check"; do
+            echo "===== POST $route with {} (no credentials, no account identifier) ====="
+            curl --silent --show-error --max-time 15 --connect-timeout 8 \
+              --output /tmp/body.txt --dump-header /tmp/headers.txt \
+              --write-out 'HTTP_STATUS=%{http_code} TLS_VERIFY=%{ssl_verify_result} TOTAL_SECONDS=%{time_total}\n' \
+              --request POST \
+              --header "Accept: application/json" \
+              --header "Content-Type: application/json" \
+              --data '{}' "$base$route?version=1.0.1&regionCode=en-US"
+            echo "CURL_EXIT=$?"
+            sed -n '1,8p' /tmp/headers.txt 2>/dev/null
+            head -c 1000 /tmp/body.txt 2>/dev/null
+            echo
+            rm -f /tmp/body.txt /tmp/headers.txt
+          done
