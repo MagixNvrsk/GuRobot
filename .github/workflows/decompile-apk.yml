@@ -137,7 +137,7 @@ jobs:
           mkdir -p recovered/javascript
           cp recovered/apktool/assets/index.android.bundle recovered/javascript/index.android.bundle
           npx --yes prettier@3.6.2 --parser babel --write recovered/javascript/index.android.bundle
-          node --check recovered/javascript/index.android.bundle
+          node --check --input-type=commonjs < recovered/javascript/index.android.bundle
           {
             echo "# JavaScript bundle analysis"
             echo
