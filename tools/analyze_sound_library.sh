@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Script version: 1.2 - include the acoustic encoder pipeline.
+# Script version: 1.3 - include the acoustic encoder pipeline.
 
 OUT="recovered/reports/SOUND_LIBRARY_DISASSEMBLY.md"
 mkdir -p "$(dirname "$OUT")"
@@ -28,7 +28,13 @@ mkdir -p "$(dirname "$OUT")"
     echo
     echo "### Selected disassembly"
     echo '~~~asm'
-    llvm-objdump -d --demangle --no-show-raw-insn --disassemble-symbols=Java_com_gurobot_AudioSound_initSound,init_sound,str2pcm,encodessid,encodessid1,encoder_to_pcm,pcmToWav,combine_pcm,checkSum8 "$lib" || true
+    case "$abi" in
+      armeabi) target="--triple=thumbv5-none-linux-gnueabi" ;;
+      armeabi-v7a) target="--triple=thumbv7-none-linux-gnueabi" ;;
+      x86) target="--triple=i386-linux-gnu" ;;
+      mips) target="--triple=mipsel-linux-gnu" ;;
+    esac
+    llvm-objdump "$target" -d --demangle --no-show-raw-insn --disassemble-symbols=Java_com_gurobot_AudioSound_initSound,init_sound,str2pcm,encodessid,encodessid1,encoder_to_pcm,pcmToWav,combine_pcm,checkSum8 "$lib" || true
     echo '~~~'
     echo
     echo "### Relevant embedded strings"
