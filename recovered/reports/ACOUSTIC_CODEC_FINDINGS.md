@@ -82,3 +82,16 @@ The native WAV writer sets PCM format 1, mono channel count 1, 32000 samples/sec
 ### Security implication
 
 The original native entry point prints SSID and password values to Android logging. Modern diagnostics must redact these values and must never persist credentials or generated credential records to the Downloads log file. Only non-sensitive state, timings, error codes, record counts, and output-file metadata may be logged.
+
+
+## Symbol extraction, frequency-bank selection and tone duration
+
+A focused trace of `encoder_getpcm` resolves the next layer of the modem:
+
+- The encoded byte stream is consumed as 4-bit symbols. The state starts with the bit offset at zero, and the first symbol is obtained from the low nibble of the current byte; the bit offset advances by four, combining the next byte when a nibble crosses a byte boundary.
+- The symbol is masked with `0x0F`, then used as an index into a 16-entry frequency bank. The bank base is selected by the encoder mode: `freq_point + mode * 16` entries. Thus the 48-entry table is three selectable 16-tone banks, not one 48-symbol alphabet.
+- The observed wrapper sets mode 1, so it selects the **second bank** (the 16 values previously recorded from 8662 to 11500 Hz).
+- For the 32000-Hz configuration, the constructor sets the PCM output block size to 4096 bytes. `encoder_getoutsize` returns this byte count; `encoder_getpcm` passes half that value (2048) to the sample generator, which writes 2048 signed 16-bit samples. One generated tone block is therefore 2048 / 32000 = **0.064 seconds (64 ms)**, or 4096 bytes.
+- `encoder_getpcm` invokes `encode_rs_char` on the buffered bitstream before consuming symbols when the RS state is enabled. The observed 4-bit symbol stream is therefore downstream of the RS-coded bytes, not a direct mapping of the original text characters.
+
+This establishes a concrete per-symbol timing and the active frequency bank for the wrapper's 32-kHz/mode-1 path. It does not yet establish the exact initial sync framing, the complete RS roots/padding values, whether a special end marker is emitted, or the full waveform phase/reset behavior.
