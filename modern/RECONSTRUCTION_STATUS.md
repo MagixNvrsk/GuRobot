@@ -1,0 +1,17 @@
+# Modern GuRobot project
+
+- Package name: com.gurobot (preserved from the APK).
+- React Native: 0.89.1.
+- Android target SDK: 37 (from the current React Native template).
+- Original APK baseline: 1.0.1, minSdk 16, targetSdk 26.
+- The initial UI is only a navigation/route inventory shell. It is not a feature-complete restoration.
+- Recovered JavaScript bundle, API endpoints, MQTT message IDs, and native bridge contracts are documented one directory above in APP_RECONSTRUCTION_MAP.md.
+
+## Porting priorities
+
+1. Rebuild API authentication without the static token embedded in the old bundle.
+2. Implement secure HTTP transport with certificate validation.
+3. Rebuild Wi-Fi discovery and device binding.
+4. Rebuild UDP discovery on port 12476 with lifecycle-safe socket management.
+5. Replace the old sound-provisioning JNI library with a 64-bit implementation.
+6. Restore media, voicemail, family, alarms, child-lock and OTA flows.
