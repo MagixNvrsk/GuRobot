@@ -156,7 +156,7 @@ jobs:
             echo "## Native bridge/API identifiers found"
             echo
             for symbol in YxgTools YxgWifiList YxgUdpManager NativeHttp YxgOpenSettings postHttp createUDPServer getWifiList initSound installApk setDeviceUuid getDeviceToken openNetworkSettings openLocationSettings; do
-              count="$(grep -oF "$symbol" recovered/javascript/index.android.bundle | wc -l)"
+              count="$( (grep -oF "$symbol" recovered/javascript/index.android.bundle || true) | wc -l)"
               printf -- '- `%s`: %s occurrence(s)\n' "$symbol" "$count"
             done
           } > recovered/javascript/README.md
