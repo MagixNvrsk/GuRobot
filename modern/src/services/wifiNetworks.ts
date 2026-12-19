@@ -15,6 +15,8 @@ type WifiScanResult = {
 
 type WifiNativeModule = {
   scanNetworks(): Promise<WifiScanResult>;
+  getConnectedSsid(): Promise<string>;
+  openWifiSettings(): Promise<boolean>;
 };
 
 export type WifiPermissionCopy = {
@@ -46,4 +48,23 @@ export async function scanWifiNetworks(copy: WifiPermissionCopy): Promise<WifiSc
   }
 
   return wifiNative.scanNetworks();
+}
+
+export async function getConnectedWifiSsid(): Promise<string> {
+  if (Platform.OS !== 'android' || !wifiNative?.getConnectedSsid) {
+    throw new Error('WIFI_STATE_UNAVAILABLE');
+  }
+  return wifiNative.getConnectedSsid();
+}
+
+export async function openAndroidWifiSettings(): Promise<void> {
+  if (Platform.OS !== 'android' || !wifiNative?.openWifiSettings) {
+    throw new Error('WIFI_SETTINGS_UNAVAILABLE');
+  }
+  await wifiNative.openWifiSettings();
+}
+
+export function isGuRobotHotspot(ssid: string): boolean {
+  const normalized = ssid.trim().toLowerCase();
+  return normalized.startsWith('gurobot_') || normalized.startsWith('gurobot');
 }
