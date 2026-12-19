@@ -55,3 +55,10 @@ This is the documentation entry point for the GuRobot Android modernization proj
 - Original MQTT uses plaintext WebSocket; retain only where required for firmware compatibility and never send account/Wi-Fi secrets over it.
 - Keep Wi-Fi credentials and account secrets out of logs and CI artifacts.
 - Treat `recovered/` as forensic reference material; build maintainable replacements under `modern/`.
+
+
+## Latest deep-trace updates
+
+- [MQTT_PROTOCOL.md](MQTT_PROTOCOL.md) now includes recovered command envelopes, numeric IDs, outgoing play/control/query/OTA/download payloads, consumed incoming fields and connection lifecycle.
+- [API_ENDPOINTS.md](API_ENDPOINTS.md) now includes per-endpoint API versions and request bodies for device, account, family, voice, media, collections, playback records and download operations.
+- [INITIAL_DEVICE_PROVISIONING.md](INITIAL_DEVICE_PROVISIONING.md) and [SOUND_PROVISIONING.md](SOUND_PROVISIONING.md) include exact SoftAP URL construction, five-play acoustic sequence and UDP UUID acceptance conditions.
