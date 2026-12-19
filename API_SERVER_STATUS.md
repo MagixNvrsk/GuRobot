@@ -41,7 +41,7 @@ Confirmed:
 - The list and OTA methods return structured JSON responses.
 
 Not yet confirmed:
-- Whether account registration/sign-in still works.
+- Whether account registration/sign-in succeeds with valid credentials. Empty-payload validation is confirmed below, but no real account was used.
 - Whether `/device/bind` or `/device/bind/by_uuid` still work. These are state-changing operations and were deliberately not called.
 - Whether the old static `access_token` is still valid or required. The four read-only probes succeeded without sending it; do not infer that mutating methods are unauthenticated.
 - Whether the MQTT broker `mqtt.aidoor.net` accepts connections or device sessions.
@@ -58,7 +58,7 @@ The modern client was corrected to match this wire format while still requiring 
 - Do not test bind/unbind using real or fabricated account/device combinations.
 - Next safe work: trace login/signup/signin request contracts, then test only a read-only public/version endpoint and unauthenticated error behavior.
 - For real binding tests, use the owner's test account and a robot physically in hand, with explicit confirmation before each state-changing request.
-- MQTT must be tested independently from the API host, using TLS and a non-production test identity if available.
+- MQTT must be tested independently from the API host. Preserve the legacy unencrypted WebSocket transport for compatibility until firmware/broker support for TLS is demonstrated; do not send secrets or production commands in diagnostics.
 
 ## Reproducible workflow
 
@@ -85,3 +85,16 @@ Recovered original client configuration from the bundled JavaScript:
 Security note: the original transport is unencrypted. Do not send credentials, private messages, or real device commands during diagnostic tests. A production replacement should use verified TLS (WSS) if the broker supports it; compatibility must be established separately.
 
 Workflow: https://github.com/MagixNvrsk/GuRobot/actions/runs/50472846953
+
+
+## Account-route empty-payload validation
+
+Workflow run [50473036740](https://github.com/MagixNvrsk/GuRobot/actions/runs/50473036740) sent only an empty JSON object `{}` to the following routes, without account identifiers, passwords, UUIDs, or tokens:
+
+| Method | Result |
+|---|---|
+| POST `/mobile/user/signin` | HTTP 422, `{"errcode":40000,"errmsg":"Missing parameters"}` |
+| POST `/mobile/user/signup` | HTTP 422, `{"errcode":40000,"errmsg":"Missing parameters"}` |
+| POST `/mobile/user/account/check` | HTTP 422, `{"errcode":40000,"errmsg":"Missing parameters"}` |
+
+This confirms that all three routes are reachable and enforce required parameters. It does not prove successful authentication or registration. No account was created and no credentials were submitted.
