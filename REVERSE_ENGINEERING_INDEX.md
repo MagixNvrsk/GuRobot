@@ -62,3 +62,5 @@ This is the documentation entry point for the GuRobot Android modernization proj
 - [MQTT_PROTOCOL.md](MQTT_PROTOCOL.md) now includes recovered command envelopes, numeric IDs, outgoing play/control/query/OTA/download payloads, consumed incoming fields and connection lifecycle.
 - [API_ENDPOINTS.md](API_ENDPOINTS.md) now includes per-endpoint API versions and request bodies for device, account, family, voice, media, collections, playback records and download operations.
 - [INITIAL_DEVICE_PROVISIONING.md](INITIAL_DEVICE_PROVISIONING.md) and [SOUND_PROVISIONING.md](SOUND_PROVISIONING.md) include exact SoftAP URL construction, five-play acoustic sequence and UDP UUID acceptance conditions.
+
+- [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md) — second-pass findings on additive checksum, 30-byte internal record stride, encoder configuration and PCM draining; remaining protocol unknowns.
