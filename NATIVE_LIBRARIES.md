@@ -81,3 +81,6 @@ The original `MainApplication` registers React Native packages for international
 The ARMv7 JNI entry point obtains SSID, password and output path strings, then calls `init_sound`. The native pipeline packs credentials into 10-byte text chunks (with a 30-byte output-record stride), converts each record to PCM via `encoder_to_pcm`, concatenates the PCM buffers, and writes a mono 32-kHz/16-bit WAV file. The observed encoder configuration is `[128, 32000, 1, 13, 0, 0]`; the Reed–Solomon initializer uses 8-bit symbols, primitive polynomial `0x11D`, first-root 1 and primitive step 1, while remaining parameters are state-derived and not fully mapped.
 
 The original native entry point logs SSID/password values. This behavior is unsafe and must not be reproduced in the modern app or its diagnostic export. Full evidence: [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
+
+
+The 32-kHz/mode-1 path converts RS-coded bytes into 4-bit symbols, low nibble first, then indexes the second 16-entry frequency bank. Each tone block is 2048 mono 16-bit samples (4096 bytes), corresponding to 64 ms at 32 kHz. See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
