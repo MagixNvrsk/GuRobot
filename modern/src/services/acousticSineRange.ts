@@ -14,9 +14,11 @@ const NEGATIVE_QUADRANT_LIMIT = -0xc910;
 
 /** ARM EABI signed division semantics: quotient truncates toward zero. */
 function divideTowardZero(numerator: number, denominator: number): number {
-  return numerator < 0
+  const quotient = numerator < 0
     ? -Math.floor(-numerator / denominator)
     : Math.floor(numerator / denominator);
+  // Avoid JavaScript -0: ARM SDIV returns the integer zero bit pattern.
+  return quotient === 0 ? 0 : quotient;
 }
 
 export interface AcousticSineRangeReduction {
