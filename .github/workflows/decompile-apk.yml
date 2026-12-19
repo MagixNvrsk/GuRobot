@@ -100,13 +100,21 @@ jobs:
               f"- Build flavor: `{build_value('FLAVOR')}`",
           ]
           uses = root.find("uses-sdk")
+          apktool_meta = Path("recovered/apktool/apktool.yml").read_text(encoding="utf-8")
+          def sdk_value(name):
+              match = re.search(rf"^\\s*{name}:\\s*'([^']+)'", apktool_meta, re.MULTILINE)
+              return match.group(1) if match else "not recovered"
           if uses is not None:
               lines += [
-                  f"- minSdk: `{attr(uses, 'minSdkVersion') or 'not declared'}`",
-                  f"- targetSdk: `{attr(uses, 'targetSdkVersion') or 'not declared'}`",
+                  f"- minSdk: `{attr(uses, 'minSdkVersion') or sdk_value('minSdkVersion')}`",
+                  f"- targetSdk: `{attr(uses, 'targetSdkVersion') or sdk_value('targetSdkVersion')}`",
               ]
           else:
-              lines += ["- SDK levels: no `uses-sdk` element in the decoded manifest; determine effective values from AAPT metadata/build history."]
+              lines += [
+                  f"- minSdk (Apktool metadata): `{sdk_value('minSdkVersion')}`",
+                  f"- targetSdk (Apktool metadata): `{sdk_value('targetSdkVersion')}`",
+                  "- Note: the decoded manifest has no explicit `uses-sdk` element; values above come from Apktool's decoded APK metadata."
+              ]
           app_node = root.find("application")
           if app_node is not None:
               lines.append(f"- Application class: `{attr(app_node, 'name') or 'default'}`")
