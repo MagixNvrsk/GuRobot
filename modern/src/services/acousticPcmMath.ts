@@ -25,7 +25,11 @@ function assertQ15(value: number, name: string): void {
  */
 export function multiplyQ15Rounded(left: number, right: number): number {
   assertQ15(left, 'left');
-  assertQ15(right, 'right');
+  // The recovered window can equal 0x8000 (unity), which is the
+  // representable positive endpoint for this unsigned-magnitude factor.
+  if (!Number.isInteger(right) || right < Q15_MIN || right > Q15_ONE) {
+    throw new RangeError('right must be a Q15 factor in the supported range.');
+  }
   return Math.floor((left * right + Q15_ROUNDING_BIAS) / Q15_ONE);
 }
 
