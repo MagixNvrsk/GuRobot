@@ -41,7 +41,7 @@ class GuRobotWifiModule(
       }
       @Suppress("DEPRECATION")
       val rawSsid = wifiManager.connectionInfo?.ssid.orEmpty()
-      val ssid = rawSsid.removeSurrounding("\\\"").trim()
+      val ssid = rawSsid.trim('\"')
       promise.resolve(if (ssid == "<unknown ssid>") "" else ssid)
     } catch (error: SecurityException) {
       promise.reject("E_WIFI_PERMISSION", "Location permission is required to read the connected Wi-Fi name", error)
