@@ -149,3 +149,6 @@ The observed provisioning wrapper uses config `[128,32000,1,13,0,0]`. Because co
 ## Credential record serializer update (2026-12-19)
 
 The read-only data section exposed the exact four packer format strings. The active serializer produces SSID-length-hex + SSID + password, adds a two-nibble header, then splits into 10-byte chunks. Each full output record is one hex index + 10 raw credential bytes + a two-digit one's-complement checksum (13 bytes); the records are stored at 30-byte offsets. The record text is now substantially reconstructed, but receiver semantics and real-device interoperability remain unverified. See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
+
+
+The encoder also emits a two-block fixed-frequency lead-in before the credential symbols. In mode 1 this uses freq_point[1] = 2213 Hz twice (about 128 ms total at 64 ms per block), then switches to the 16-tone mode-1 data bank. This likely serves synchronization, but the receiver-side meaning and any relationship to sync_word=0x0F0F remain unverified. Details: [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
