@@ -55,6 +55,9 @@ object GuRobotDiagnosticStore {
       return "Downloads/GuRobot/$displayName"
     }
 
+    if (context.checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+      throw SecurityException("WRITE_EXTERNAL_STORAGE permission not granted")
+    }
     val directory = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "GuRobot")
     if (!directory.exists() && !directory.mkdirs()) {
       throw IllegalStateException("Unable to create Downloads/GuRobot")
