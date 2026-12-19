@@ -37,9 +37,14 @@ mkdir -p "$(dirname "$OUT")"
     llvm-objdump "$target" -d --demangle --no-show-raw-insn --disassemble-symbols=Java_com_gurobot_AudioSound_initSound,init_sound,str2pcm,encodessid,encodessid1,encoder_to_pcm,pcmToWav,combine_pcm,checkSum8,encoder_create,encoder_setinput,encoder_getpcm,encoder_getoutsize,encoder_destroy,encoder_reset,init_rs_char,encode_rs_char,kiss_fft_alloc,kiss_fft_stride,kiss_fft "$lib" || true
     echo '~~~'
     echo
-    echo "### Relevant embedded strings"
+    echo "### Relevant embedded strings (file offsets)"
     echo '~~~text'
-    strings -a "$lib" | grep -Ei 'ssid|pass|sound|encode|pcm|wav|freq|sync|checksum|error|success' | head -80 || true
+    strings -a -t x "$lib" | grep -Ei 'ssid|pass|sound|encode|pcm|wav|freq|sync|checksum|error|success' | head -120 || true
+    echo '~~~'
+    echo
+    echo "### Read-only data section (format strings and lookup constants)"
+    echo '~~~text'
+    llvm-objdump -s --section=.rodata "$lib" 2>/dev/null || true
     echo '~~~'
     echo
   done
