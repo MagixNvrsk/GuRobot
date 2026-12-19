@@ -227,3 +227,8 @@ See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md) f
 The encoder consumes the RS-coded byte stream as 4-bit symbols, starting with the low nibble of the first byte and advancing four bits per symbol. Each nibble selects one of 16 frequencies in the bank indexed by encoder mode. The wrapper configures mode 1, which selects the second 16-frequency bank (8662–11500 Hz in the recovered table). At 32 kHz the output block is 4096 bytes = 2048 signed 16-bit samples, giving **64 ms per tone**. The Reed–Solomon encoder is called before the byte stream is converted into tone symbols.
 
 This timing and bank selection are static-disassembly findings; the exact sync/end framing and physical receiver compatibility still need hardware validation. See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
+
+
+## Correction — Reed–Solomon is not active in the observed provisioning path
+
+The library contains generic Reed–Solomon routines, but the observed `encoder_to_pcm` call passes configuration `[128,32000,1,13,0,0]`. The constructor's RS initialization is conditional on configuration word 4 (offset 16) being nonzero. It is zero here, so neither `init_rs_char` nor the conditional `encode_rs_char` path runs for this provisioning call. Do not add RS encoding to a compatible implementation of this particular mode unless physical evidence contradicts the static trace. The polynomial and other RS parameters documented above describe the optional library path, not the active path.
