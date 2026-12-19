@@ -70,3 +70,10 @@ See `INITIAL_DEVICE_PROVISIONING.md` for the detailed reverse-engineering eviden
 The original application uses Paho MQTT over an unencrypted WebSocket connection to `mqtt.aidoor.net:8083` (`useSSL: false`). This is a separate, post-provisioning communication channel; it does not carry the initial Wi-Fi credentials in the recovered onboarding flows.
 
 For the modern app, retain the legacy transport and protocol exactly for device compatibility unless a physical robot and broker are verified to support a secure alternative. Do not silently switch to TLS/WSS, change the WebSocket path/port, alter topics or QoS, or add authentication fields not present in the recovered contract. Treat the legacy channel as untrusted: do not log or publish Wi-Fi passwords, account passwords, access tokens, or other secrets through it. MQTT connectivity and full session behavior remain unverified; the current evidence proves only that TCP port 8083 accepts connections.
+
+
+## Call-site details verified in the original bundle
+
+- The SoftAP request helper itself uses the literal address `192.168.51.1`; it does not calculate the target from the phone gateway. It performs GET with escaped SSID/password and reads response text. The modern implementation must suppress all credential-bearing logs.
+- The acoustic screen makes five sequential playback calls, then releases the sound resource. It accepts a non-empty JSON `uuid` from UDP/12476 only while the sound flow is active, then stops playback and offers cloud binding.
+- After acoustic binding succeeds, the app persists the canonical server-returned `data.uuid`, updates native UUID storage and restarts MQTT if the bound UUID changed.
