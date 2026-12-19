@@ -1,4 +1,5 @@
 import {NativeModules, PermissionsAndroid, Platform} from 'react-native';
+export {isGuRobotHotspot} from './softAp';
 
 export type WifiNetwork = {
   ssid: string;
@@ -76,7 +77,3 @@ export async function openAndroidWifiSettings(): Promise<void> {
   await wifiNative.openWifiSettings();
 }
 
-export function isGuRobotHotspot(ssid: string): boolean {
-  const normalized = ssid.trim().toLowerCase();
-  return normalized.startsWith('gurobot_') || normalized.startsWith('gurobot');
-}
