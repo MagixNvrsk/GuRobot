@@ -100,3 +100,24 @@ This establishes a concrete per-symbol timing and the active frequency bank for 
 ## Correction: Reed–Solomon is present but disabled in the observed wrapper configuration
 
 The constructor's call to `init_rs_char` is conditional. In `encoder_create`, the state field at offset `+0x18` (copied from configuration word 4, byte offset 16) is checked before the RS setup path. The observed `encoder_to_pcm` wrapper initializes its six-word config as `[128, 32000, 1, 13, 0, 0]`; therefore that field is zero, the RS setup branch is skipped, and `encoder_getpcm` also skips its conditional `encode_rs_char` call. Consequently **the actual SSID/password-to-WAV path traced here does not apply Reed–Solomon coding**. The library contains a generic RS implementation and a conditional RS path for other configurations, but it is not active in this observed provisioning mode. The earlier section describing the RS initializer arguments applies only to that optional path, not to the observed provisioning invocation.
+
+
+## Format strings recovered from read-only data — credential record layout
+
+The updated native-analysis workflow now dumps the read-only data section and reports string file offsets. This exposed the four format strings used by the ARM credential packer:
+
+- %02lx%s%s
+- %01x%01x%s
+- %01x%s
+- %s%02hhx
+
+Matching these formats to the argument registers/stack slots at the sprintf call sites reconstructs the active encodessid layout:
+
+1. Build one source text string as %02lx%s%s: the first argument is the SSID byte length formatted as at least two lowercase hexadecimal digits, followed by the SSID and then the password.
+2. Add a two-character header with %01x%01x%s: constant type/version nibble 1, then the final-chunk index/count-minus-one nibble, then the source text. The string is split into 10-byte blocks; the code computes the block count from the source length plus these two header characters.
+3. For each block, form %01x%s: one hexadecimal block index followed by up to 10 bytes from the header+credential text.
+4. Calculate the one's-complement of the sum of those record-text bytes (excluding the C NUL terminator), then append it using %s%02hhx. Thus a full block becomes a 13-character ASCII record: 1 hex index + 10 text bytes + 2 hex checksum digits. The final partial record is shorter. Each record is placed in a 30-byte output slot; the 30-byte stride is allocation/index spacing, not the record's transmitted string length.
+
+The native init_sound path calls encodessid, so this is the relevant serializer for the observed WAV-generation flow. encodessid1 contains the same four-format pattern as an alternate entry point.
+
+This reconstructs the textual record format from format strings and call-site arguments. It still does not prove how the robot receiver interprets the type/count nibbles, checksum failures, timing gaps, or end-of-message behavior. A software encoder can now be implemented against this inferred format, but it must be validated against a physical robot before being treated as compatible.
