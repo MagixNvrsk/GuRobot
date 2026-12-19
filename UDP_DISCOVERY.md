@@ -52,3 +52,14 @@ the APK call sites or a real device capture.
 4. Confirm stop/restart behavior while navigating away from and back to the screen.
 5. Confirm duplicate announcements update one device row rather than creating duplicates.
 6. Confirm binding still requires the authenticated backend response.
+
+
+## Relationship to first-time Wi-Fi setup
+
+UDP discovery is the LAN discovery stage, not the credential-transfer stage.
+The recovered APK separately contains `YxgTools.initSound(ssid, password,
+callback)` and the native sound encoder used by the `SoundBind` screen.
+That acoustic flow can provision Wi-Fi credentials to a compatible device
+before it joins the home network. After the device connects, UDP/12476 can
+announce its UUID so the app can continue to server-side binding. See
+`DEVICE_ONBOARDING_FLOW.md` and `SOUND_PROVISIONING.md`.
