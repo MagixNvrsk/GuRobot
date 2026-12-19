@@ -104,3 +104,10 @@
 ### Acoustic reverse-engineering audit
 
 CI run #78 passed after adding `acousticSineRange.ts` and its tests. The next disassembly review found an important verification constraint: `SOUND_LIBRARY_DISASSEMBLY.md` contains separate ABI address spaces. Never interpret a MIPS instruction at a numeric address as the body of an ARM call target at that same address. The current sine range reducer remains a tested hypothesis; the ARM helper's exact multiply/round implementation and the polynomial have not yet been confirmed against a clean ARM-only function listing. No bit-exact PCM claim is made.
+
+
+### Build #80 — focused ARM disassembly correction
+
+Build #80 passed on `android-modernization` (commit `cdd6494eb033725b77e5c194fd6117a04ed3d695`). It uploaded both the debug APK and the focused ARM disassembly artifact. The new Thumb dump establishes that `0x3706` is a call site inside `encoder_getpcm`; the separate helper starts at `0x3790`. That routine uses the `0x32440` period constant, calls a signed-division helper through an ARM interworking veneer, folds the remainder using constants including `0x19220` and `0xC911`, and then performs a multi-step fixed-point polynomial.
+
+This corrects the earlier tentative attribution of the reducer to `0x3706` and leaves the reciprocal constant `0xA2F96525` unverified. Keep `acousticSineRange.ts` isolated and treat it as a hypothesis until its algorithm is reconciled with the `0x3790` body. The next reverse-engineering step is to decode the ARM arithmetic helper targets and polynomial operations precisely, then compare against native-generated PCM. Build #80 success validates the Android project/tests/build, not acoustic bit identity.
