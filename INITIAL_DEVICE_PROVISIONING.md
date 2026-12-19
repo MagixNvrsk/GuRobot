@@ -109,3 +109,16 @@ The UDP packet is only a discovery hint. The authenticated cloud response must d
 - [ ] Add UUID/serial display and a clearly explained distinction between them after physical validation.
 - [ ] Implement cloud binding confirmation and recovery/retry handling.
 - [ ] Validate all paths on the actual robot and its firmware before marking them complete.
+
+
+## Additional call-site verification (2026-12-19)
+
+The exact JavaScript call site confirms the following details:
+
+- The SoftAP helper constructs the URL literally as `http://192.168.51.1/ssid=` + `escape(ssid)` + `&pwd=` + `escape(password)`, then performs GET and reads the response with `response.text()`. It logs both the complete credential-bearing URL and response text. The modern app must not reproduce either log.
+- The helper itself does **not** derive the target IP from the phone's gateway. The screen may query the phone IP elsewhere, but the actual request helper uses the hard-coded `192.168.51.1`. Treat the fixed address as a recovered legacy behavior, not proof that every robot uses that address.
+- Acoustic playback is chained into exactly five sequential play calls; after the fifth callback the sound object is released.
+- UDP listener is created on port 12476. The listener accepts a payload only when it contains the substring `uuid`, parses JSON, and accepts a non-empty `uuid` only while the UI is in the active sound-playback state. It then stops/releases playback and advances to the bind confirmation screen.
+- On acoustic bind, the app calls `/device/bind/by_uuid` with the signed-in `user_id` and discovered UUID. On success it saves the canonical `data.uuid` in the login profile, resets MQTT if the UUID changed, and writes the discovered UUID to native preferences.
+
+This further supports the separation of acoustic discovery, cloud ownership binding and MQTT startup as three sequential operations.
