@@ -46,9 +46,9 @@ export function subscribeToUdpDiscovery(
 
   const deviceSubscription = emitter.addListener(
     'GuRobotUdpDevice',
-    (event: DiscoveredDevice) => {
+    (rawEvent: Object) => {
+      const event = rawEvent as unknown as DiscoveredDevice;
       if (
-        event &&
         typeof event.uuid === 'string' &&
         event.uuid.trim().length > 0 &&
         typeof event.address === 'string'
