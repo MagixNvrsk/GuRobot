@@ -77,6 +77,10 @@ jobs:
         working-directory: modern
         run: npm ci --no-audit --no-fund
 
+      - name: Check RU/EN localization and prohibit Chinese UI text
+        working-directory: modern
+        run: npm run check:localization
+
       - name: TypeScript validation
         working-directory: modern
         run: npx tsc --noEmit
