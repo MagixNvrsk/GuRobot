@@ -78,3 +78,32 @@ The JNI entry point was confirmed in the extracted `armeabi`,
 `armeabi-v7a`, `x86` and `mips` variants. The APK does not include
 `arm64-v8a` or `x86_64` variants, so the old binaries cannot be the
 multi-ABI implementation strategy for the modern app.
+
+
+## WAV container parameters recovered from Thumb disassembly
+
+The ARMv5/ARMv7 native code can now be disassembled in Thumb mode. The
+`pcmToWav` function writes a standard RIFF/WAVE PCM header. The constants
+written into the header establish:
+
+- audio format: PCM (`1`);
+- channels: mono (`1`);
+- sample rate: 32,000 Hz (`0x7d00`);
+- byte rate: 64,000 bytes/second;
+- block alignment: 2 bytes;
+- sample depth: 16 bits;
+- header size: 44 bytes before PCM data.
+
+These are confirmed WAV container properties, not the acoustic modem's
+symbol frequencies or bit timing. The encoder configuration also contains
+values `32000`, `128`, `1`, and `13`; their exact struct-field meanings
+still require tracing the encoder's configuration layout.
+
+The analysis script and reproducible GitHub workflow are:
+- `tools/analyze_sound_library.sh`
+- `.github/workflows/analyze-sound-library.yml`
+- generated report: `recovered/reports/SOUND_LIBRARY_DISASSEMBLY.md`
+
+The report is generated with LLVM's architecture-aware disassembler. ARM
+libraries must be disassembled in Thumb mode; a default ARM-mode disassembly
+produces misleading instructions and must not be used to infer protocol logic.
