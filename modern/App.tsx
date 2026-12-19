@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Pressable,
   ScrollView,
@@ -7,6 +7,13 @@ import {
   Text,
   View,
 } from 'react-native';
+import {
+  DiscoveredDevice,
+  isUdpDiscoveryAvailable,
+  startUdpDiscovery,
+  stopUdpDiscovery,
+  subscribeToUdpDiscovery,
+} from './src/services/udpDiscovery';
 
 type TabName = 'Home' | 'Voicemail' | 'Device';
 
@@ -63,6 +70,7 @@ export default function App() {
           Recovered route inventory. Screen behavior and backend integration are being
           rebuilt from the original APK.
         </Text>
+        {tab === 'Device' && <DeviceDiscoveryPanel />}
         {screens[tab].map((screen, index) => (
           <View key={screen} style={styles.screenRow}>
             <View style={styles.number}>
@@ -77,6 +85,88 @@ export default function App() {
       <View style={styles.footer}>
         <Text style={styles.footerText}>Original APK: 1.0.1 · Package: com.gurobot</Text>
       </View>
+    </View>
+  );
+}
+
+
+function DeviceDiscoveryPanel() {
+  const [active, setActive] = useState(false);
+  const [devices, setDevices] = useState<DiscoveredDevice[]>([]);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const subscription = subscribeToUdpDiscovery(
+      device => {
+        setDevices(current => {
+          const next = new Map(current.map(item => [item.uuid, item]));
+          next.set(device.uuid, device);
+          return Array.from(next.values()).sort((a, b) => b.receivedAt - a.receivedAt);
+        });
+      },
+      message => setError(message),
+    );
+    return () => {
+      subscription.remove();
+      stopUdpDiscovery().catch(() => undefined);
+    };
+  }, []);
+
+  const toggleDiscovery = async () => {
+    setError('');
+    try {
+      if (active) {
+        await stopUdpDiscovery();
+        setActive(false);
+      } else {
+        await startUdpDiscovery();
+        setActive(true);
+      }
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Unable to start UDP discovery');
+      setActive(false);
+    }
+  };
+
+  return (
+    <View style={styles.discoveryCard}>
+      <Text style={styles.discoveryTitle}>Local device discovery</Text>
+      <Text style={styles.discoveryDescription}>
+        Listens for GuRobot devices on UDP port 12476. Devices must be on the same local network.
+      </Text>
+      <Pressable
+        accessibilityRole="button"
+        onPress={toggleDiscovery}
+        disabled={!isUdpDiscoveryAvailable()}
+        style={[
+          styles.discoveryButton,
+          active && styles.discoveryButtonActive,
+          !isUdpDiscoveryAvailable() && styles.discoveryButtonDisabled,
+        ]}>
+        <Text style={styles.discoveryButtonText}>
+          {!isUdpDiscoveryAvailable()
+            ? 'Android native module unavailable'
+            : active
+              ? 'Stop discovery'
+              : 'Search for devices'}
+        </Text>
+      </Pressable>
+      {error ? <Text style={styles.discoveryError}>{error}</Text> : null}
+      <Text style={styles.discoveryCount}>
+        {active ? 'Listening' : 'Not searching'} · {devices.length} device(s) found
+      </Text>
+      {devices.map(device => (
+        <View key={device.uuid} style={styles.deviceResult}>
+          <View style={styles.deviceResultText}>
+            <Text style={styles.deviceUuid}>{device.uuid}</Text>
+            <Text style={styles.deviceAddress}>{device.address}:{device.port}</Text>
+          </View>
+          <Text style={styles.deviceFound}>FOUND</Text>
+        </View>
+      ))}
+      <Text style={styles.discoveryFootnote}>
+        Discovery is not authentication. Device binding will be confirmed by the secure account API.
+      </Text>
     </View>
   );
 }
@@ -102,4 +192,19 @@ const styles = StyleSheet.create({
   status: {fontSize: 9, fontWeight: '700', letterSpacing: 0.5, color: '#8B96A6'},
   footer: {padding: 14, alignItems: 'center', borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#DDE3EC'},
   footerText: {fontSize: 11, color: '#8390A2'},
+  discoveryCard: {backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, marginBottom: 20, borderWidth: 1, borderColor: '#DDE6F2'},
+  discoveryTitle: {fontSize: 16, fontWeight: '700', color: '#17243A'},
+  discoveryDescription: {fontSize: 12, lineHeight: 18, color: '#66758A', marginTop: 6},
+  discoveryButton: {backgroundColor: '#1C4E9A', borderRadius: 10, paddingVertical: 12, alignItems: 'center', marginTop: 14},
+  discoveryButtonActive: {backgroundColor: '#8B3F36'},
+  discoveryButtonDisabled: {backgroundColor: '#9AA5B4'},
+  discoveryButtonText: {fontSize: 13, fontWeight: '700', color: '#FFFFFF'},
+  discoveryCount: {fontSize: 12, color: '#53657D', marginTop: 12},
+  discoveryError: {fontSize: 12, color: '#B42318', marginTop: 8},
+  deviceResult: {flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#E5EAF1', marginTop: 8},
+  deviceResultText: {flex: 1},
+  deviceUuid: {fontSize: 13, fontWeight: '600', color: '#25344A'},
+  deviceAddress: {fontSize: 11, color: '#66758A', marginTop: 3},
+  deviceFound: {fontSize: 9, fontWeight: '800', letterSpacing: 0.6, color: '#26734D'},
+  discoveryFootnote: {fontSize: 10, lineHeight: 15, color: '#8390A2', marginTop: 12},
 });
