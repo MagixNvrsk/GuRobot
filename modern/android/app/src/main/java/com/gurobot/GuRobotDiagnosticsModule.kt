@@ -21,19 +21,46 @@ object GuRobotDiagnosticStore {
   private const val TAG = "GuRobotDiagnostics"
   private const val FILE_NAME = "gurobot-diagnostics.log"
 
+  private fun sanitize(message: String): String {
+    var safe = message
+
+    // Redact credential, account and device identifiers in key/value and JSON logs.
+    val sensitiveField = Regex(
+      """(?i)(["']?(?:password|passwd|pwd|ssid|access[_-]?token|refresh[_-]?token|token|authorization|secret|api[_-]?key|credential|uuid|device[_-]?id|user[_-]?id|account)["']?\\s*[:=]\\s*)(?:"[^"]*"|'[^']*'|[^,\\r\\n;&}]+)""",
+    )
+    safe = sensitiveField.replace(safe) { match ->
+      match.groupValues[1] + "[REDACTED]"
+    }
+
+    // Also cover URL query parameters and bearer authorization headers.
+    val querySecret = Regex(
+      """(?i)([?&](?:password|passwd|pwd|ssid|access[_-]?token|refresh[_-]?token|token|authorization|secret|api[_-]?key|uuid|device[_-]?id|user[_-]?id)=)[^&#\\s]+""",
+    )
+    safe = querySecret.replace(safe) { match ->
+      match.groupValues[1] + "[REDACTED]"
+    }
+    val bearer = Regex("""(?i)(Bearer\\s+)[A-Za-z0-9._~+/-]+=*""")
+    safe = bearer.replace(safe) { match ->
+      match.groupValues[1] + "[REDACTED]"
+    }
+    return safe
+  }
+
   @Synchronized
   fun append(context: Context, message: String) {
-    val line = "${SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US).format(Date())} $message\n"
+    val safeMessage = sanitize(message)
+    val line = "${SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US).format(Date())} $safeMessage\n"
     try {
       File(context.filesDir, FILE_NAME).appendText(line, Charsets.UTF_8)
     } catch (error: Exception) {
       Log.e(TAG, "Cannot persist diagnostic line", error)
     }
-    Log.i(TAG, message)
+    Log.i(TAG, safeMessage)
   }
 
   fun export(context: Context): String {
     val source = File(context.filesDir, FILE_NAME)
+    val safeContents = if (source.exists()) sanitize(source.readText(Charsets.UTF_8)) else ""
     val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
     val displayName = "GuRobot-diagnostics-$stamp.txt"
 
@@ -47,7 +74,7 @@ object GuRobotDiagnosticStore {
       val uri = context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
         ?: throw IllegalStateException("Unable to create diagnostic file in Downloads")
       context.contentResolver.openOutputStream(uri)?.use { output ->
-        if (source.exists()) source.inputStream().use { it.copyTo(output) }
+        output.write(safeContents.toByteArray(Charsets.UTF_8))
       } ?: throw IllegalStateException("Unable to open diagnostic file")
       values.clear()
       values.put(MediaStore.Downloads.IS_PENDING, 0)
@@ -64,7 +91,7 @@ object GuRobotDiagnosticStore {
     }
     val target = File(directory, displayName)
     FileOutputStream(target).use { output ->
-      if (source.exists()) source.inputStream().use { it.copyTo(output) }
+      output.write(safeContents.toByteArray(Charsets.UTF_8))
     }
     return target.absolutePath
   }
