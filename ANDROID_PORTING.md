@@ -45,7 +45,7 @@ The APK was fetched through the GitHub file API and its ZIP central directory wa
 ## Adaptation work
 
 - [x] Inventory APK container structure, DEX size, native library ABIs, and key native library names.
-- [ ] Decode and document manifest metadata and component declarations. (workflow queued)
+- [x] Decode and document manifest metadata and component declarations.
 - [x] User authorized reconstruction from the existing APK; decompilation workflow added.
 - [ ] Inspect recovered Java sources, assets and resources; map screens, app flows and native integrations.
 - [ ] Identify React Native version and native-module dependency versions.
