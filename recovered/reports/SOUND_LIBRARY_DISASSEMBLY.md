@@ -42,523 +42,948 @@ recovered/apktool/lib/armeabi/libsound.so:	file format elf32-littlearm
 Disassembly of section .text:
 
 000010f4 <Java_com_gurobot_AudioSound_initSound>:
-    10f4:      	svcge	#0x3b5f0
-    10f8:      	<unknown>
-    10fc:      	adchs	r0, r9, r6
-    1100:      	ldmdavs	r0!, {r0, r2, r7}
-    1104:      	strhs	r5, [r0], #-2371
-    1108:      	andseq	r0, r1, r0, lsr r0
-    110c:      	ldrmi	r0, [r8, r2, lsr #32]
-    1110:      	ldmdavs	r0!, {r0, r1, r12, pc}
-    1114:      	eorseq	r5, r0, r3, asr #18
-    1118:      	eoreq	r9, r2, r4, lsl #18
-    111c:      	<unknown>
-    1120:      	stmdbpl	r3, {r4, r5, r11, sp, lr} ^
-    1124:      	eorseq	r9, r0, r10, lsl #18
-    1128:      	ldrmi	r0, [r8, r2, lsr #32]
-    112c:      	andge	r0, lr, r6
-    1130:      	eoreq	r9, r9, r3, lsl #26
-    1134:      	eoreq	r9, r2, r4, lsl #24
-    1138:      	<unknown>
-    113c:      	strbtmi	pc, [r8], -r3, lsr #17
-    1140:      	strhs	r12, [r3], #-80
-    1144:      	eoreq	r10, r0, pc, lsl #2
-    1148:      	eoreq	r10, r11, r7, lsl #4
-    114c:      	<unknown>
-    1150:      	stmdbls	r4, {r3, r5}
-    1154:      	<unknown>
-    1158:      	andsge	pc, r4, #10813440
-    115c:      	<unknown>
-    1160:      	<unknown>
-    1164:      	ldcllt	p0, c11, [r0, #20]!
-    1168:      	strbtvs	r7, [r9], #-883
-    116c:      	rsbshs	r2, r3, r10, lsr r5
-    1170:      	blo	0x191ef38               @ imm = #0x191ddc0
-    1174:      	strtvc	r7, [r0], #-805
-    1178:      	stmdbvs	r6!, {r0, r1, r2, r3, r5, r6, sp} ^
-    117c:      	ldrhs	r6, [r10, #-0x56c]!
-    1180:      	andeq	r2, r10, r3, ror r0
-    1184:      	cmnvs	r6, r10, asr #2
-    1188:      	stclvs	p3, c6, [pc, #-380]!
-    118c:      	rsbsvc	r6, r5, #24903680
-    1190:      	strbtvc	r6, [pc], #-623
-    1194:      	ldrbtvs	r4, [r5], #-351
-    1198:      	svcvs	#0x536f69
-    119c:      	svcpl	#0x646e75
-    11a0:      	strbtvc	r6, [r9], #-3689
-    11a4:      	mrcvs	p15, #0x3, r6, c5, c3, #0x2
-    11a8:      	andeq	r2, r0, r4, rrx
-    11ac:      	rsbvc	r6, sp, r3, ror #30
-    11b0:      	ldrbvs	r6, [r4, #-0x56c]!
-    11b4:      	andeq	r2, r10, r4, rrx
+    10f4:      	push	{r4, r5, r6, r7, lr}
+    10f6:      	add	r7, sp, #0xc
+    10f8:      	sub	sp, #0x14
+    10fa:      	str	r3, [sp, #0x10]
+    10fc:      	movs	r6, r0
+    10fe:      	movs	r0, #0xa9
+    1100:      	lsls	r5, r0, #0x2
+    1102:      	ldr	r0, [r6]
+    1104:      	ldr	r3, [r0, r5]
+    1106:      	movs	r4, #0x0
+    1108:      	movs	r0, r6
+    110a:      	movs	r1, r2
+    110c:      	movs	r2, r4
+    110e:      	blx	r3
+    1110:      	str	r0, [sp, #0xc]
+    1112:      	ldr	r0, [r6]
+    1114:      	ldr	r3, [r0, r5]
+    1116:      	movs	r0, r6
+    1118:      	ldr	r1, [sp, #0x10]
+    111a:      	movs	r2, r4
+    111c:      	blx	r3
+    111e:      	str	r0, [sp, #0x10]
+    1120:      	ldr	r0, [r6]
+    1122:      	ldr	r3, [r0, r5]
+    1124:      	ldr	r1, [sp, #0x28]
+    1126:      	movs	r0, r6
+    1128:      	movs	r2, r4
+    112a:      	blx	r3
+    112c:      	movs	r6, r0
+    112e:      	adr	r0, #56 <Java_com_gurobot_AudioSound_initSound+0x4c>
+    1130:      	ldr	r5, [sp, #0xc]
+    1132:      	movs	r1, r5
+    1134:      	ldr	r4, [sp, #0x10]
+    1136:      	movs	r2, r4
+    1138:      	movs	r3, r6
+    113a:      	bl	0x6284 <encoder_getpcm+0x2cec> @ imm = #0x5146
+    113e:      	mov	r0, sp
+    1140:      	stm	r0!, {r4, r6}
+    1142:      	movs	r4, #0x3
+    1144:      	adr	r1, #60 <Java_com_gurobot_AudioSound_initSound+0x63>
+    1146:      	movs	r0, r4
+    1148:      	adr	r2, #28 <Java_com_gurobot_AudioSound_initSound+0x5f>
+    114a:      	movs	r3, r5
+    114c:      	bl	0x6294 <encoder_getpcm+0x2cfc> @ imm = #0x5144
+    1150:      	movs	r0, r5
+    1152:      	ldr	r1, [sp, #0x10]
+    1154:      	movs	r2, r6
+    1156:      	bl	0x62a4 <encoder_getpcm+0x2d0c> @ imm = #0x514a
+    115a:      	adr	r2, #80 <Java_com_gurobot_AudioSound_initSound+0x7e>
+    115c:      	movs	r0, r4
+    115e:      	adr	r1, #36 <Java_com_gurobot_AudioSound_initSound+0x77>
+    1160:      	bl	0x6294 <encoder_getpcm+0x2cfc> @ imm = #0x5130
+    1164:      	add	sp, #0x14
+    1166:      	pop	{r4, r5, r6, r7, pc}
+    1168:      	strb	r3, [r6, #0xd]
+    116a:      	str	r1, [r5, #0x44]
+    116c:      	movs	r5, #0x3a
+    116e:      	movs	r0, #0x73
+    1170:      	strb	r0, [r6, #0x1d]
+    1172:      	subs	r2, #0x64
+    1174:      	strb	r5, [r4, #0xc]
+    1176:      	strb	r0, [r4, #0x10]
+    1178:      	movs	r0, #0x6f
+    117a:      	ldr	r6, [r4, #0x14]
+    117c:      	str	r4, [r5, #0x54]
+    117e:      	movs	r5, #0x3a
+    1180:      	movs	r0, #0x73
+    1182:      	movs	r2, r1
+    1184:      	str	r2, [r1, #0x14]
+    1186:      	str	r6, [r6, #0x14]
+    1188:      	str	r7, [r3, #0x34]
+    118a:      	ldr	r7, [r5, #0x54]
+    118c:      	str	r7, [r3, #0x74]
+    118e:      	strb	r5, [r6, #0x9]
+    1190:      	str	r7, [r5, #0x24]
+    1192:      	strb	r7, [r5, #0x11]
+    1194:      	adcs	r7, r3
+    1196:      	str	r5, [r6, #0x44]
+    1198:      	ldr	r1, [r5, #0x74]
+    119a:      	ldr	r3, [r2, #0x74]
+    119c:      	ldr	r5, [r6, #0x64]
+    119e:      	ldrsh	r4, [r4, r5]
+    11a0:      	ldr	r1, [r5, #0x64]
+    11a2:      	strb	r1, [r5, #0x11]
+    11a4:      	ldr	r3, [r2, #0x74]
+    11a6:      	ldr	r5, [r6, #0x64]
+    11a8:      	movs	r0, #0x64
+    11aa:      	movs	r0, r0
+    11ac:      	ldr	r3, [r4, #0x74]
+    11ae:      	strb	r5, [r5, #0x1]
+    11b0:      	str	r4, [r5, #0x54]
+    11b2:      	str	r4, [r6, #0x54]
+    11b4:      	movs	r0, #0x64
+    11b6:      	movs	r2, r1
 
 000011b8 <str2pcm>:
-    11b8:      	svcge	#0x3b5f0
-    11bc:      	andeq	r11, r12, r11, lsl #1
-    11c0:      	stmdami	lr!, {r0, r2}
-    11c4:      	stmdavs	r0, {r3, r4, r5, r6, r10, lr}
-    11c8:      	andls	r6, r10, r0, lsl #16
-    11cc:      	andeq	r2, r0, #125
-    11d0:      	addhs	r9, r0, r5
-    11d4:      	andhs	r9, r1, r4
-    11d8:      	andhs	r9, sp, r6
-    11dc:      	andhs	r9, r0, r7
-    11e0:      	andls	r9, r9, r8
-    11e4:      	<unknown>
-    11e8:      	andeq	pc, r6, r5, ror #16
-    11ec:      	eorle	r2, lr, r0, lsl #28
-    11f0:      	strls	r9, [r2], #-1281
-    11f4:      	<unknown>
-    11f8:      	andeq	pc, r5, r5, ror #16
-    11fc:      	<unknown>
-    1200:      	<unknown>
-    1204:      	strls	sp, [r3], -r6, lsr #32
-    1208:      	eoreq	r0, r9, r0, lsr #32
-    120c:      	<unknown>
-    1210:      	stmdals	r2, {r0, r1, r3, r4, r8, sp, pc}
-    1214:      	<unknown>
-    1218:      	and	r9, r12, r2
-    121c:      	andle	r2, r12, r1, lsl #28
-    1220:      	eoreq	r9, r1, r3, lsl #16
-    1224:      	<unknown>
-    1228:      	mrshs	r0, apsr
-    122c:      	eoreq	r0, r10, r0, lsr #32
-    1230:      	<unknown>
-    1234:      	ldclne	p8, c15, [r0], #-444
-    1238:      	stmdals	r3, {r4, r5, r6, r7, r8, r12, lr, pc}
-    123c:      	<unknown>
-    1240:      	andlo	pc, r1, r1, ror r8
-    1244:      	stmdals	r2, {r0, r3, r12, lr, pc}
-    1248:      	<unknown>
-    124c:      	stmdami	pc, {r0, r3, sp, lr, pc}
-    1250:      	and	r4, r4, r8, ror r4
-    1254:      	ldrbtmi	r4, [r8], #-2060
-    1258:      	stmdami	r10, {r0, sp, lr, pc}
-    125c:      	<unknown>
-    1260:      	andhs	pc, r0, r1, ror r8
-    1264:      	ldrbtmi	r4, [r9], #-2314
-    1268:      	stmdavs	r9, {r0, r3, r11, sp, lr}
-    126c:      	bne	0xfe267a9c              @ imm = #-0x1d997d8
-    1270:      	andlt	sp, r11, r1, lsl #2
-    1274:      	<unknown>
-    1278:      	strbmi	pc, [r0], sp, ror #16
-    127c:      	andeq	r6, r0, r0, asr sp
-    1280:      	andeq	r6, r0, r7, ror r2
-    1284:      	andeq	r5, r0, r0, ror r6
-    1288:      	<unknown>
-    128c:      	strheq	r5, [r0], -r12
-    1290:      	andeq	r6, r0, lr, lsr #25
+    11b8:      	push	{r4, r5, r6, r7, lr}
+    11ba:      	add	r7, sp, #0xc
+    11bc:      	sub	sp, #0x2c
+    11be:      	movs	r4, r1
+    11c0:      	movs	r5, r0
+    11c2:      	ldr	r0, [pc, #0xb8]         @ 0x127c <str2pcm+0xc4>
+    11c4:      	add	r0, pc
+    11c6:      	ldr	r0, [r0]
+    11c8:      	ldr	r0, [r0]
+    11ca:      	str	r0, [sp, #0x28]
+    11cc:      	movs	r0, #0x7d
+    11ce:      	lsls	r0, r0, #0x8
+    11d0:      	str	r0, [sp, #0x14]
+    11d2:      	movs	r0, #0x80
+    11d4:      	str	r0, [sp, #0x10]
+    11d6:      	movs	r0, #0x1
+    11d8:      	str	r0, [sp, #0x18]
+    11da:      	movs	r0, #0xd
+    11dc:      	str	r0, [sp, #0x1c]
+    11de:      	movs	r0, #0x0
+    11e0:      	str	r0, [sp, #0x20]
+    11e2:      	str	r0, [sp, #0x24]
+    11e4:      	add	r0, sp, #0x10
+    11e6:      	bl	0x62b4 <encoder_getpcm+0x2d1c> @ imm = #0x50ca
+    11ea:      	movs	r6, r0
+    11ec:      	cmp	r6, #0x0
+    11ee:      	beq	0x124e <str2pcm+0x96>   @ imm = #0x5c
+    11f0:      	str	r5, [sp, #0x4]
+    11f2:      	str	r4, [sp, #0x8]
+    11f4:      	movs	r0, r6
+    11f6:      	bl	0x62c4 <encoder_getpcm+0x2d2c> @ imm = #0x50ca
+    11fa:      	movs	r5, r0
+    11fc:      	bl	0x62d4 <encoder_getpcm+0x2d3c> @ imm = #0x50d4
+    1200:      	movs	r4, r0
+    1202:      	cmp	r4, #0x0
+    1204:      	beq	0x1254 <str2pcm+0x9c>   @ imm = #0x4c
+    1206:      	str	r6, [sp, #0xc]
+    1208:      	movs	r0, r4
+    120a:      	movs	r1, r5
+    120c:      	bl	0x62e4 <encoder_getpcm+0x2d4c> @ imm = #0x50d4
+    1210:      	adr	r1, #108 <str2pcm+0x77>
+    1212:      	ldr	r0, [sp, #0x8]
+    1214:      	bl	0x62f4 <encoder_getpcm+0x2d5c> @ imm = #0x50dc
+    1218:      	str	r0, [sp, #0x8]
+    121a:      	b	0x1236 <str2pcm+0x7e>   @ imm = #0x18
+    121c:      	cmp	r6, #0x1
+    121e:      	beq	0x123a <str2pcm+0x82>   @ imm = #0x18
+    1220:      	ldr	r0, [sp, #0xc]
+    1222:      	movs	r1, r4
+    1224:      	bl	0x6304 <encoder_getpcm+0x2d6c> @ imm = #0x50dc
+    1228:      	movs	r6, r0
+    122a:      	movs	r1, #0x1
+    122c:      	movs	r0, r4
+    122e:      	movs	r2, r5
+    1230:      	ldr	r3, [sp, #0x8]
+    1232:      	bl	0x6314 <encoder_getpcm+0x2d7c> @ imm = #0x50de
+    1236:      	adds	r0, r6, #0x1
+    1238:      	bne	0x121c <str2pcm+0x64>   @ imm = #-0x20
+    123a:      	ldr	r0, [sp, #0xc]
+    123c:      	ldr	r1, [sp, #0x4]
+    123e:      	bl	0x6324 <encoder_getpcm+0x2d8c> @ imm = #0x50e2
+    1242:      	adds	r0, #0x1
+    1244:      	beq	0x125a <str2pcm+0xa2>   @ imm = #0x12
+    1246:      	ldr	r0, [sp, #0x8]
+    1248:      	bl	0x6334 <encoder_getpcm+0x2d9c> @ imm = #0x50e8
+    124c:      	b	0x1262 <str2pcm+0xaa>   @ imm = #0x12
+    124e:      	ldr	r0, [pc, #0x3c]         @ 0x128c <str2pcm+0xd4>
+    1250:      	add	r0, pc
+    1252:      	b	0x125e <str2pcm+0xa6>   @ imm = #0x8
+    1254:      	ldr	r0, [pc, #0x30]         @ 0x1288 <str2pcm+0xd0>
+    1256:      	add	r0, pc
+    1258:      	b	0x125e <str2pcm+0xa6>   @ imm = #0x2
+    125a:      	ldr	r0, [pc, #0x28]         @ 0x1284 <str2pcm+0xcc>
+    125c:      	add	r0, pc
+    125e:      	bl	0x6344 <encoder_getpcm+0x2dac> @ imm = #0x50e2
+    1262:      	movs	r0, #0x0
+    1264:      	ldr	r1, [pc, #0x28]         @ 0x1290 <str2pcm+0xd8>
+    1266:      	add	r1, pc
+    1268:      	ldr	r1, [r1]
+    126a:      	ldr	r1, [r1]
+    126c:      	ldr	r2, [sp, #0x28]
+    126e:      	subs	r1, r1, r2
+    1270:      	bne	0x1276 <str2pcm+0xbe>   @ imm = #0x2
+    1272:      	add	sp, #0x2c
+    1274:      	pop	{r4, r5, r6, r7, pc}
+    1276:      	bl	0x6354 <encoder_getpcm+0x2dbc> @ imm = #0x50da
+    127a:      	mov	r8, r8
+    127c:      	ldr	r0, [r2, #0x54]
+    127e:      	movs	r0, r0
+    1280:      	str	r7, [r6, #0x24]
+    1282:      	movs	r0, r0
+    1284:      	ldrsb	r0, [r6, r1]
+    1286:      	movs	r0, r0
+    1288:      	ldrsb	r6, [r2, r2]
+    128a:      	movs	r0, r0
+    128c:      	ldrsb	r4, [r7, r2]
+    128e:      	movs	r0, r0
+    1290:      	ldr	r6, [r5, #0x48]
+    1292:      	movs	r0, r0
 
 00001294 <init_sound>:
-    1294:      	svcge	#0x3b5f0
-    1298:      	andls	r11, r0, #255
-    129c:      	<unknown>
-    12a0:      	stmdami	pc!, {r0}
-    12a4:      	stmdavs	r0, {r3, r4, r5, r6, r10, lr}
-    12a8:      	rsbsls	r6, lr, r0, lsl #16
-    12ac:      	eoreq	r10, r8, r1, ror sp
-    12b0:      	<unknown>
-    12b4:      	eorseq	r10, r0, r4, ror #28
-    12b8:      	<unknown>
-    12bc:      	bge	0x67f410                @ imm = #0x67e14c
-    12c0:      	eorseq	r0, r1, r8, lsr #32
-    12c4:      	<unknown>
-    12c8:      	stmdage	pc, {r0, r2}
-    12cc:      	eoreq	r2, r1, r8, lsr #8
-    12d0:      	<unknown>
-    12d4:      	eoreq	r10, r1, r5, lsl #16
-    12d8:      	<unknown>
-    12dc:      	stchs	p5, c9, [r1, #-4]
-    12e0:      	strhs	sp, [r0, #-0xb1d]
-    12e4:      	stmdbge	r4, {r0, r3, r4, r9, r10, r11, sp, pc}
-    12e8:      	<unknown>
-    12ec:      	andeq	pc, r4, r3, asr r8
-    12f0:      	eorle	r2, r7, r0, lsl #24
-    12f4:      	andls	r9, r3, r4, lsl #16
-    12f8:      	<unknown>
-    12fc:      	andls	r0, r2, #170
-    1300:      	addpl	r10, r8, pc, lsl #18
-    1304:      	<unknown>
-    1308:      	<unknown>
-    130c:      	stmdage	r5, {r0, r1, r3, r6, r11, r12, sp, lr, pc}
-    1310:      	subpl	r9, r4, r2, lsl #18
-    1314:      	strlo	r3, [r1, #-0x61e]
-    1318:      	addmi	r9, r5, #65536
-    131c:      	andhs	sp, r0, r3, ror #23
-    1320:      	stmdage	pc, {r2, r12, pc}
-    1324:      	bge	0x12b740                @ imm = #0x12a414
-    1328:      	<unknown>
-    132c:      	<unknown>
-    1330:      	<unknown>
-    1334:      	andge	pc, r11, r7, asr #16
-    1338:      	bge	0x192b904               @ imm = #0x192a5c4
-    133c:      	<unknown>
-    1340:      	and	pc, r2, r1, lsr #31
-    1344:      	<unknown>
-    1348:      	ldmdami	r9, {r0, r2, r3, r4, r7, r8, r9, r10, r11, r12, sp, lr, pc}
-    134c:      	stmdavs	r0, {r3, r4, r5, r6, r10, lr}
-    1350:      	ldmdbls	lr!, {r11, sp, lr} ^
-    1354:      	<unknown>
-    1358:      	ldcllt	p0, c11, [r0, #508]!
-    135c:      	<unknown>
-    1360:      	andeq	r6, r0, r0, ror r12
-    1364:      	mrcvs	p15, #0x3, r6, c5, c3, #0x3
-    1368:      	cdpvs	p0, #0x6, c2, c5, c4, #0x3
-    136c:      	strbvs	r6, [r4, #-0xf63]!
-    1370:      	ldmdbmi	r3, {r5, r8, r9, r12, lr} ^
-    1374:      	<unknown>
-    1378:      	ldrbmi	r5, [r7], #-32
-    137c:      	rsbshs	r2, r3, r10, lsr r5
-    1380:      	qsub16vs	r6, r0, r4
-    1384:      	blo	0x195c530               @ imm = #0x195b1a4
-    1388:      	<unknown>
-    138c:      	strbvs	r6, [r3, #-0x375]!
-    1390:      	beq	0x85e164                @ imm = #0x85cdcc
-    1394:      	andeq	r0, r0, r0
-    1398:      	svcvs	#0x636e65
-    139c:      	svcpl	#0x726564
-    13a0:      	subsvc	r6, pc, r4, ror pc
-    13a4:      	strvs	r6, [r0, #-0xd63]!
-    13a8:      	rsbvc	r7, pc, #536870919
-    13ac:      	andeq	r0, r0, r0
-    13b0:      	andeq	r6, r0, r8, asr #23
+    1294:      	push	{r4, r5, r6, r7, lr}
+    1296:      	add	r7, sp, #0xc
+    1298:      	sub	sp, #0x1fc
+    129a:      	str	r2, [sp]
+    129c:      	push	{r1}
+    129e:      	pop	{r4}
+    12a0:      	movs	r1, r0
+    12a2:      	ldr	r0, [pc, #0xbc]         @ 0x1360 <init_sound+0xcc>
+    12a4:      	add	r0, pc
+    12a6:      	ldr	r0, [r0]
+    12a8:      	ldr	r0, [r0]
+    12aa:      	str	r0, [sp, #0x1f8]
+    12ac:      	add	r5, sp, #0x1c4
+    12ae:      	movs	r0, r5
+    12b0:      	bl	0x6364 <encoder_getpcm+0x2dcc> @ imm = #0x50b0
+    12b4:      	add	r6, sp, #0x190
+    12b6:      	movs	r0, r6
+    12b8:      	movs	r1, r4
+    12ba:      	bl	0x6364 <encoder_getpcm+0x2dcc> @ imm = #0x50a6
+    12be:      	add	r2, sp, #0x64
+    12c0:      	movs	r0, r5
+    12c2:      	movs	r1, r6
+    12c4:      	bl	0x6374 <encoder_getpcm+0x2ddc> @ imm = #0x50ac
+    12c8:      	movs	r5, r0
+    12ca:      	add	r0, sp, #0x3c
+    12cc:      	movs	r4, #0x28
+    12ce:      	movs	r1, r4
+    12d0:      	bl	0x6384 <encoder_getpcm+0x2dec> @ imm = #0x50b0
+    12d4:      	add	r0, sp, #0x14
+    12d6:      	movs	r1, r4
+    12d8:      	bl	0x6384 <encoder_getpcm+0x2dec> @ imm = #0x50a8
+    12dc:      	str	r5, [sp, #0x4]
+    12de:      	cmp	r5, #0x1
+    12e0:      	blt	0x131e <init_sound+0x8a> @ imm = #0x3a
+    12e2:      	movs	r5, #0x0
+    12e4:      	add	r6, sp, #0x64
+    12e6:      	add	r1, sp, #0x10
+    12e8:      	movs	r0, r6
+    12ea:      	bl	0x6394 <encoder_getpcm+0x2dfc> @ imm = #0x50a6
+    12ee:      	movs	r4, r0
+    12f0:      	cmp	r4, #0x0
+    12f2:      	beq	0x1344 <init_sound+0xb0> @ imm = #0x4e
+    12f4:      	ldr	r0, [sp, #0x10]
+    12f6:      	str	r0, [sp, #0xc]
+    12f8:      	bl	0x62d4 <encoder_getpcm+0x2d3c> @ imm = #0x4fd8
+    12fc:      	lsls	r2, r5, #0x2
+    12fe:      	str	r2, [sp, #0x8]
+    1300:      	add	r1, sp, #0x3c
+    1302:      	str	r0, [r1, r2]
+    1304:      	movs	r1, r4
+    1306:      	ldr	r4, [sp, #0xc]
+    1308:      	movs	r2, r4
+    130a:      	bl	0x63a4 <encoder_getpcm+0x2e0c> @ imm = #0x5096
+    130e:      	add	r0, sp, #0x14
+    1310:      	ldr	r1, [sp, #0x8]
+    1312:      	str	r4, [r0, r1]
+    1314:      	adds	r6, #0x1e
+    1316:      	adds	r5, #0x1
+    1318:      	ldr	r0, [sp, #0x4]
+    131a:      	cmp	r5, r0
+    131c:      	blt	0x12e6 <init_sound+0x52> @ imm = #-0x3a
+    131e:      	movs	r0, #0x0
+    1320:      	str	r0, [sp, #0x10]
+    1322:      	add	r0, sp, #0x3c
+    1324:      	add	r1, sp, #0x14
+    1326:      	add	r2, sp, #0x10
+    1328:      	bl	0x63b4 <encoder_getpcm+0x2e1c> @ imm = #0x5088
+    132c:      	ldr	r1, [sp, #0x10]
+    132e:      	ldr	r4, [sp]
+    1330:      	movs	r2, r4
+    1332:      	bl	0x63c4 <encoder_getpcm+0x2e2c> @ imm = #0x508e
+    1336:      	adr	r0, #44 <init_sound+0xb1>
+    1338:      	add	r1, sp, #0x1c4
+    133a:      	add	r2, sp, #0x190
+    133c:      	movs	r3, r4
+    133e:      	bl	0x6284 <encoder_getpcm+0x2cec> @ imm = #0x4f42
+    1342:      	b	0x134a <init_sound+0xb6> @ imm = #0x4
+    1344:      	adr	r0, #80 <init_sound+0xc8>
+    1346:      	bl	0x6284 <encoder_getpcm+0x2cec> @ imm = #0x4f3a
+    134a:      	ldr	r0, [pc, #0x64]         @ 0x13b0 <init_sound+0x11c>
+    134c:      	add	r0, pc
+    134e:      	ldr	r0, [r0]
+    1350:      	ldr	r0, [r0]
+    1352:      	ldr	r1, [sp, #0x1f8]
+    1354:      	subs	r0, r0, r1
+    1356:      	bne	0x135c <init_sound+0xc8> @ imm = #0x2
+    1358:      	add	sp, #0x1fc
+    135a:      	pop	{r4, r5, r6, r7, pc}
+    135c:      	bl	0x6354 <encoder_getpcm+0x2dbc> @ imm = #0x4ff4
+    1360:      	ldr	r0, [r6, #0x44]
+    1362:      	movs	r0, r0
+    1364:      	ldr	r3, [r6, #0x74]
+    1366:      	ldr	r5, [r6, #0x64]
+    1368:      	movs	r0, #0x64
+    136a:      	ldr	r5, [r4, #0x64]
+    136c:      	ldr	r3, [r4, #0x74]
+    136e:      	str	r4, [r4, #0x54]
+    1370:      	strh	r0, [r4, r4]
+    1372:      	ldr	r1, [pc, #0x14c]        @ 0x14c0 <encodessid+0x10c>
+    1374:      	subs	r2, #0x44
+    1376:      	strb	r5, [r4, #0xc]
+    1378:      	str	r0, [r4, r0]
+    137a:      	add	r7, r10
+    137c:      	movs	r5, #0x3a
+    137e:      	movs	r0, #0x73
+    1380:      	ldr	r4, [r6, #0x74]
+    1382:      	str	r0, [r4, #0x60]
+    1384:      	ldr	r1, [r5, #0x44]
+    1386:      	subs	r2, #0x65
+    1388:      	strb	r5, [r4, #0xc]
+    138a:      	strb	r0, [r4, #0xc]
+    138c:      	str	r5, [r6, #0x34]
+    138e:      	str	r3, [r4, #0x54]
+    1390:      	strb	r3, [r6, #0xd]
+    1392:      	lsrs	r1, r4, #0x8
+    1394:      	movs	r0, r0
+    1396:      	movs	r0, r0
+    1398:      	ldr	r5, [r4, #0x64]
+    139a:      	ldr	r3, [r4, #0x74]
+    139c:      	str	r4, [r4, #0x54]
+    139e:      	ldrsh	r2, [r6, r5]
+    13a0:      	ldr	r4, [r6, #0x74]
+    13a2:      	strb	r7, [r3, #0x1]
+    13a4:      	ldr	r3, [r4, #0x54]
+    13a6:      	str	r0, [r4, #0x50]
+    13a8:      	strb	r2, [r6, #0x9]
+    13aa:      	strb	r7, [r5, #0x9]
+    13ac:      	movs	r0, r0
+    13ae:      	movs	r0, r0
+    13b0:      	ldr	r0, [r1, #0x3c]
+    13b2:      	movs	r0, r0
 
 000013b4 <encodessid>:
-    13b4:      	svcge	#0x3b5f0
-    13b8:      	andls	r11, r4, #253
-    13bc:      	<unknown>
-    13c0:      	ldmdami	r2, {r0, r2} ^
-    13c4:      	stmdavs	r0, {r3, r4, r5, r6, r10, lr}
-    13c8:      	rsbsls	r6, r12, r0, lsl #16
-    13cc:      	<unknown>
-    13d0:      	andeq	pc, r2, r1, lsl #16
-    13d4:      	andvs	r4, r4, r8, ror #12
-    13d8:      	stmdbmi	sp, {r0, r1, r5, r6, r10, r11, sp, pc} ^
-    13dc:      	eoreq	r4, r0, r9, ror r4
-    13e0:      	<unknown>
-    13e4:      	<unknown>
-    13e8:      	<unknown>
-    13ec:      	smlabbhs	r10, r6, r12, r1
-    13f0:      	<unknown>
-    13f4:      	<unknown>
-    13f8:      	andvs	r4, r12, r9, ror #12
-    13fc:      	andlo	r9, r1, r5
-    1400:      	<unknown>
-    1404:      	andls	r9, r2, r5, lsl #16
-    1408:      	mcrrge	p14, #0x4, r1, r10, c3
-    140c:      	ldrbtmi	r4, [r9], #-2369
-    1410:      	eoreq	r2, r0, r1, lsl #4
-    1414:      	<unknown>
-    1418:      	eoreq	r10, r1, r1, lsr r8
-    141c:      	<unknown>
-    1420:      	cdphs	p4, #0x0, c2, c10, c0, #0x0
-    1424:      	strls	sp, [r1, #-0xb41]
-    1428:      	andlo	r10, r10, r1, lsr r8
-    142c:      	strhs	r9, [r0], #-3
-    1430:      	ldmdage	r1!, {r0, r1, r2, r10, r12, pc}
-    1434:      	ldcge	p0, c9, [r0, #-24]
-    1438:      	stmdagt	r12, {r0, r3, r5}
-    143c:      	stmdahi	r0, {r2, r3, r8, lr, pc}
-    1440:      	stmdals	r7, {r3, pc}
-    1444:      	cdpge	p2, #0x1, c7, c8, c8, #0x5
-    1448:      	stmdbls	r3, {r4, r5}
-    144c:      	<unknown>
-    1450:      	eorseq	r9, r1, r6, lsl #16
-    1454:      	<unknown>
-    1458:      	eorseq	r10, r0, r8, lsl #28
-    145c:      	ldrbtmi	r4, [r9], #-2353
-    1460:      	eoreq	r0, r11, r2, lsr #32
-    1464:      	<unknown>
-    1468:      	<unknown>
-    146c:      	stmdahs	r1, {r0, r1, r4, r5, r7, r8, r9, r10, r11, r12, sp, lr, pc}
-    1470:      	blle	0x267894                @ imm = #0x26641c
-    1474:      	bge	0x20987c                @ imm = #0x208400
-    1478:      	strdmi	r2, r3, [r11], -pc
-    147c:      	ldmdane	r9, {r0, r4, r11, r12, sp, lr} ^
-    1480:      	andlo	r3, r1, #65536
-    1484:      	mvnsle	r2, r0, lsl #16
-    1488:      	orrmi	r2, r11, #-67108861
-    148c:      	<unknown>
-    1490:      	stmdane	r8, {r2, r8, r11, r12, pc}
-    1494:      	stmdbmi	r4!, {r3, r9, r11, sp, pc}
-    1498:      	<unknown>
-    149c:      	strlo	pc, [r1], #-4003
-    14a0:      	addmi	r9, r4, #327680
-    14a4:      	<unknown>
-    14a8:      	stchs	p13, c9, [r0, #-4]
-    14ac:      	stcge	p0, c13, [r8, #-132]
-    14b0:      	ldrbtmi	r4, [r9], #-2329
-    14b4:      	eoreq	r10, r8, r1, lsr r11
-    14b8:      	<unknown>
-    14bc:      	<unknown>
-    14c0:      	<unknown>
-    14c4:      	stmdahs	r1, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sp}
-    14c8:      	<unknown>
-    14cc:      	<unknown>
-    14d0:      	ldmdavc	r5, {r0, r3, r4, lr}
-    14d4:      	stmdalo	r1, {r0, r3, r6, r8, r11, r12}
-    14d8:      	stmdahs	r0, {r0, r9, r12, sp}
-    14dc:      	orrmi	sp, r11, #-1073741763
-    14e0:      	<unknown>
-    14e4:      	stmdane	r8, {r2, r8, r11, r12, pc}
-    14e8:      	ldrbtmi	r4, [r9], #-2316
-    14ec:      	<unknown>
-    14f0:      	stmdami	r11, {r0, r3, r4, r5, r6, r8, r9, r10, r11, r12, sp, lr, pc}
-    14f4:      	stmdavs	r0, {r3, r4, r5, r6, r10, lr}
-    14f8:      	ldmdbls	r12!, {r11, sp, lr} ^
-    14fc:      	<unknown>
-    1500:      	rsbslt	r9, sp, r2, lsl #16
-    1504:      	<unknown>
-    1508:      	strbmi	pc, [r0], r5, lsr #30
-    150c:      	andeq	r6, r0, r0, asr r11
-    1510:      	andeq	r5, r0, r0, asr r4
-    1514:      	andeq	r5, r0, r8, lsr #8
-    1518:      	andeq	r5, r0, pc, lsl #7
-    151c:      	andeq	r5, r0, lr, asr r3
-    1520:      	andeq	r6, r0, r0, lsr #20
-    1524:      	andeq	r5, r0, r3, ror #7
-    1528:      	strheq	r5, [r0], -r0
+    13b4:      	push	{r4, r5, r6, r7, lr}
+    13b6:      	add	r7, sp, #0xc
+    13b8:      	sub	sp, #0x1f4
+    13ba:      	str	r2, [sp, #0x10]
+    13bc:      	push	{r1}
+    13be:      	pop	{r4}
+    13c0:      	movs	r5, r0
+    13c2:      	ldr	r0, [pc, #0x148]        @ 0x150c <encodessid+0x158>
+    13c4:      	add	r0, pc
+    13c6:      	ldr	r0, [r0]
+    13c8:      	ldr	r0, [r0]
+    13ca:      	str	r0, [sp, #0x1f0]
+    13cc:      	movs	r0, r5
+    13ce:      	bl	0x63d4 <encoder_getpcm+0x2e3c> @ imm = #0x5002
+    13d2:      	movs	r2, r0
+    13d4:      	mov	r0, sp
+    13d6:      	str	r4, [r0]
+    13d8:      	add	r4, sp, #0x18c
+    13da:      	ldr	r1, [pc, #0x134]        @ 0x1510 <encodessid+0x15c>
+    13dc:      	add	r1, pc
+    13de:      	movs	r0, r4
+    13e0:      	movs	r3, r5
+    13e2:      	bl	0x63e4 <encoder_getpcm+0x2e4c> @ imm = #0x4ffe
+    13e6:      	movs	r0, r4
+    13e8:      	bl	0x63d4 <encoder_getpcm+0x2e3c> @ imm = #0x4fe8
+    13ec:      	adds	r6, r0, #0x2
+    13ee:      	movs	r1, #0xa
+    13f0:      	movs	r0, r6
+    13f2:      	bl	0x63f4 <encoder_getpcm+0x2e5c> @ imm = #0x4ffe
+    13f6:      	movs	r5, r1
+    13f8:      	mov	r1, sp
+    13fa:      	str	r4, [r1]
+    13fc:      	str	r0, [sp, #0x14]
+    13fe:      	adds	r0, #0x1
+    1400:      	cmp	r5, #0x0
+    1402:      	bne	0x1406 <encodessid+0x52> @ imm = #0x0
+    1404:      	ldr	r0, [sp, #0x14]
+    1406:      	str	r0, [sp, #0x8]
+    1408:      	subs	r3, r0, #0x1
+    140a:      	add	r4, sp, #0x128
+    140c:      	ldr	r1, [pc, #0x104]        @ 0x1514 <encodessid+0x160>
+    140e:      	add	r1, pc
+    1410:      	movs	r2, #0x1
+    1412:      	movs	r0, r4
+    1414:      	bl	0x63e4 <encoder_getpcm+0x2e4c> @ imm = #0x4fcc
+    1418:      	add	r0, sp, #0xc4
+    141a:      	movs	r1, r4
+    141c:      	bl	0x6364 <encoder_getpcm+0x2dcc> @ imm = #0x4f44
+    1420:      	movs	r4, #0x0
+    1422:      	cmp	r6, #0xa
+    1424:      	blt	0x14aa <encodessid+0xf6> @ imm = #0x82
+    1426:      	str	r5, [sp, #0x4]
+    1428:      	add	r0, sp, #0xc4
+    142a:      	adds	r0, #0xa
+    142c:      	str	r0, [sp, #0xc]
+    142e:      	movs	r4, #0x0
+    1430:      	str	r4, [sp, #0x1c]
+    1432:      	add	r0, sp, #0xc4
+    1434:      	str	r0, [sp, #0x18]
+    1436:      	add	r5, sp, #0x40
+    1438:      	movs	r1, r5
+    143a:      	ldm	r0!, {r2, r3}
+    143c:      	stm	r1!, {r2, r3}
+    143e:      	ldrh	r0, [r0]
+    1440:      	strh	r0, [r1]
+    1442:      	ldr	r0, [sp, #0x1c]
+    1444:      	strb	r0, [r5, #0xa]
+    1446:      	add	r6, sp, #0x60
+    1448:      	movs	r0, r6
+    144a:      	ldr	r1, [sp, #0xc]
+    144c:      	bl	0x6364 <encoder_getpcm+0x2dcc> @ imm = #0x4f14
+    1450:      	ldr	r0, [sp, #0x18]
+    1452:      	movs	r1, r6
+    1454:      	bl	0x6364 <encoder_getpcm+0x2dcc> @ imm = #0x4f0c
+    1458:      	add	r6, sp, #0x20
+    145a:      	movs	r0, r6
+    145c:      	ldr	r1, [pc, #0xc4]         @ 0x1524 <encodessid+0x170>
+    145e:      	add	r1, pc
+    1460:      	movs	r2, r4
+    1462:      	movs	r3, r5
+    1464:      	bl	0x63e4 <encoder_getpcm+0x2e4c> @ imm = #0x4f7c
+    1468:      	movs	r0, r6
+    146a:      	bl	0x63d4 <encoder_getpcm+0x2e3c> @ imm = #0x4f66
+    146e:      	cmp	r0, #0x1
+    1470:      	ldr	r1, [sp, #0x1c]
+    1472:      	blt	0x1488 <encodessid+0xd4> @ imm = #0x12
+    1474:      	movs	r1, #0x0
+    1476:      	add	r2, sp, #0x20
+    1478:      	movs	r3, #0xff
+    147a:      	ands	r3, r1
+    147c:      	ldrb	r1, [r2]
+    147e:      	adds	r1, r3, r1
+    1480:      	subs	r0, #0x1
+    1482:      	adds	r2, #0x1
+    1484:      	cmp	r0, #0x0
+    1486:      	bne	0x1478 <encodessid+0xc4> @ imm = #-0x12
+    1488:      	movs	r3, #0xff
+    148a:      	bics	r3, r1
+    148c:      	movs	r0, #0x1e
+    148e:      	muls	r0, r4, r0
+    1490:      	ldr	r1, [sp, #0x10]
+    1492:      	adds	r0, r1, r0
+    1494:      	add	r2, sp, #0x20
+    1496:      	ldr	r1, [pc, #0x90]         @ 0x1528 <encodessid+0x174>
+    1498:      	add	r1, pc
+    149a:      	bl	0x63e4 <encoder_getpcm+0x2e4c> @ imm = #0x4f46
+    149e:      	adds	r4, #0x1
+    14a0:      	ldr	r0, [sp, #0x14]
+    14a2:      	cmp	r4, r0
+    14a4:      	bne	0x1432 <encodessid+0x7e> @ imm = #-0x76
+    14a6:      	ldr	r4, [sp, #0x14]
+    14a8:      	ldr	r5, [sp, #0x4]
+    14aa:      	cmp	r5, #0x0
+    14ac:      	beq	0x14f2 <encodessid+0x13e> @ imm = #0x42
+    14ae:      	add	r5, sp, #0x20
+    14b0:      	ldr	r1, [pc, #0x64]         @ 0x1518 <encodessid+0x164>
+    14b2:      	add	r1, pc
+    14b4:      	add	r3, sp, #0xc4
+    14b6:      	movs	r0, r5
+    14b8:      	movs	r2, r4
+    14ba:      	bl	0x63e4 <encoder_getpcm+0x2e4c> @ imm = #0x4f26
+    14be:      	movs	r0, r5
+    14c0:      	bl	0x63d4 <encoder_getpcm+0x2e3c> @ imm = #0x4f10
+    14c4:      	movs	r3, #0xff
+    14c6:      	cmp	r0, #0x1
+    14c8:      	blt	0x14e0 <encodessid+0x12c> @ imm = #0x14
+    14ca:      	movs	r1, #0x0
+    14cc:      	add	r2, sp, #0x20
+    14ce:      	movs	r3, #0xff
+    14d0:      	ands	r1, r3
+    14d2:      	ldrb	r5, [r2]
+    14d4:      	adds	r1, r1, r5
+    14d6:      	subs	r0, #0x1
+    14d8:      	adds	r2, #0x1
+    14da:      	cmp	r0, #0x0
+    14dc:      	bne	0x14ce <encodessid+0x11a> @ imm = #-0x12
+    14de:      	bics	r3, r1
+    14e0:      	movs	r0, #0x1e
+    14e2:      	muls	r0, r4, r0
+    14e4:      	ldr	r1, [sp, #0x10]
+    14e6:      	adds	r0, r1, r0
+    14e8:      	ldr	r1, [pc, #0x30]         @ 0x151c <encodessid+0x168>
+    14ea:      	add	r1, pc
+    14ec:      	add	r2, sp, #0x20
+    14ee:      	bl	0x63e4 <encoder_getpcm+0x2e4c> @ imm = #0x4ef2
+    14f2:      	ldr	r0, [pc, #0x2c]         @ 0x1520 <encodessid+0x16c>
+    14f4:      	add	r0, pc
+    14f6:      	ldr	r0, [r0]
+    14f8:      	ldr	r0, [r0]
+    14fa:      	ldr	r1, [sp, #0x1f0]
+    14fc:      	subs	r0, r0, r1
+    14fe:      	bne	0x1506 <encodessid+0x152> @ imm = #0x4
+    1500:      	ldr	r0, [sp, #0x8]
+    1502:      	add	sp, #0x1f4
+    1504:      	pop	{r4, r5, r6, r7, pc}
+    1506:      	bl	0x6354 <encoder_getpcm+0x2dbc> @ imm = #0x4e4a
+    150a:      	mov	r8, r8
+    150c:      	ldr	r0, [r2, #0x34]
+    150e:      	movs	r0, r0
+    1510:      	strb	r0, [r2, r1]
+    1512:      	movs	r0, r0
+    1514:      	strb	r0, [r5, r0]
+    1516:      	movs	r0, r0
+    1518:      	strh	r7, [r1, r6]
+    151a:      	movs	r0, r0
+    151c:      	strh	r6, [r3, r5]
+    151e:      	movs	r0, r0
+    1520:      	ldr	r0, [r4, #0x20]
+    1522:      	movs	r0, r0
+    1524:      	strh	r3, [r4, r7]
+    1526:      	movs	r0, r0
+    1528:      	strh	r0, [r6, r6]
+    152a:      	movs	r0, r0
 
 0000152c <encoder_to_pcm>:
-    152c:      	svcge	#0x3b5f0
-    1530:      	ldrshtlt	r11, [pc], #15
-    1534:      	stcge	p0, c11, [r9, #-764]
-    1538:      	andls	r9, r7, r2, lsl #2
-    153c:      	ldrbtmi	r4, [r8], #-2112
-    1540:      	stmdavs	r0, {r11, sp, lr}
-    1544:      	rsbshs	r6, sp, r8, lsr #32
-    1548:      	andls	r0, r11, r0, lsl #4
-    154c:      	andls	r2, r10, r0, lsl #1
-    1550:      	andls	r2, r12, r1
-    1554:      	andls	r2, sp, sp
-    1558:      	andls	r2, lr, r0
-    155c:      	andls	r0, pc, r6
-    1560:      	<unknown>
-    1564:      	andeq	pc, r4, r7, lsr #29
-    1568:      	subsle	r2, r0, r0, lsl #24
-    156c:      	<unknown>
-    1570:      	andls	pc, r8, r9, lsr #29
-    1574:      	cdp2	p0, #0xa, c15, c14, c4, #0x0
-    1578:      	stmdahs	r0, {r0, r2, r12, pc}
-    157c:      	eoreq	sp, r0, r10, asr #32
-    1580:      	<unknown>
-    1584:      	andlo	pc, r1, pc, asr #29
-    1588:      	strls	sp, [r4], #-71
-    158c:      	eorseq	r9, r1, r1, lsl #10
-    1590:      	andeq	r0, r12, r10
-    1594:      	ands	r9, r7, r5, lsl #26
-    1598:      	andsle	r2, r8, r1, lsl #20
-    159c:      	eoreq	r9, r9, r4, lsl #16
-    15a0:      	cdp2	p0, #0xb, c15, c0, c4, #0x0
-    15a4:      	eoreq	r9, r6, r6
-    15a8:      	eoreq	r9, r0, r8, lsl #24
-    15ac:      	cdp2	p0, #0x9, c15, c2, c4, #0x0
-    15b0:      	bge	0x40187c                @ imm = #0x4002c4
-    15b4:      	eoreq	r5, r9, r0, asr r0
-    15b8:      	<unknown>
-    15bc:      	bls	0x1c1190                @ imm = #0x1bfbcc
-    15c0:      	stmdbne	r9, {r0, r1, r2, r8, r11, r12, pc}
-    15c4:      	strlo	r0, [r1], #-52
-    15c8:      	qaddls	r1, r0, r7
-    15cc:      	andeq	sp, r8, r4, ror #3
-    15d0:      	cdp2	p0, #0x8, c15, c0, c4, #0x0
-    15d4:      	<unknown>
-    15d8:      	<unknown>
-    15dc:      	strls	r9, [r3], #-3334
-    15e0:      	ldmdbge	r0, {r4, r5, r7}
-    15e4:      	eoreq	r5, r8, r12, lsl #16
-    15e8:      	bls	0x201674                @ imm = #0x200084
-    15ec:      	cdp2	p0, #0xd, c15, c10, c4, #0x0
-    15f0:      	<unknown>
-    15f4:      	<unknown>
-    15f8:      	stmdane	sp!, {r3, r11, r12, pc}
-    15fc:      	adcmi	r3, r6, #1048576
-    1600:      	stmdals	r2, {r1, r2, r3, r5, r6, r7, r8, r12, lr, pc}
-    1604:      	andvs	r9, r1, r7, lsl #18
-    1608:      	stmdals	r6, {r0, r8, r10, r11, r12, pc}
-    160c:      	stmdami	pc, {r1, r3, sp, lr, pc}
-    1610:      	and	r4, r4, r8, ror r4
-    1614:      	ldrbtmi	r4, [r8], #-2060
-    1618:      	stmdami	r10, {r0, sp, lr, pc}
-    161c:      	<unknown>
-    1620:      	<unknown>
-    1624:      	ldrbtmi	r4, [r9], #-2314
-    1628:      	stmdavs	r10, {r0, r3, r11, sp, lr}
-    162c:      	bne	0x145b6d8               @ imm = #0x145a0a4
-    1630:      	svcne	#0xfcd103
-    1634:      	strtmi	r3, [r5], r5, lsl #24
-    1638:      	<unknown>
-    163c:      	strbmi	pc, [r0], r11, lsl #29
-    1640:      	ldrdeq	r6, r7, [r0], -r6
-    1644:      	strheq	r5, [r0], -r0
-    1648:      	ldrdeq	r5, r6, [r0], -r6
-    164c:      	strdeq	r5, r6, [r0], -r12
-    1650:      	andeq	r6, r0, lr, ror #17
+    152c:      	push	{r4, r5, r6, r7, lr}
+    152e:      	add	r7, sp, #0xc
+    1530:      	sub	sp, #0x1fc
+    1532:      	sub	sp, #0x1fc
+    1534:      	sub	sp, #0xfc
+    1536:      	add	r5, sp, #0x24
+    1538:      	str	r1, [sp, #0x8]
+    153a:      	str	r0, [sp, #0x1c]
+    153c:      	ldr	r0, [pc, #0x100]        @ 0x1640 <encoder_to_pcm+0x114>
+    153e:      	add	r0, pc
+    1540:      	ldr	r0, [r0]
+    1542:      	ldr	r0, [r0]
+    1544:      	str	r0, [r5]
+    1546:      	movs	r0, #0x7d
+    1548:      	lsls	r0, r0, #0x8
+    154a:      	str	r0, [sp, #0x2c]
+    154c:      	movs	r0, #0x80
+    154e:      	str	r0, [sp, #0x28]
+    1550:      	movs	r0, #0x1
+    1552:      	str	r0, [sp, #0x30]
+    1554:      	movs	r0, #0xd
+    1556:      	str	r0, [sp, #0x34]
+    1558:      	movs	r0, #0x0
+    155a:      	str	r0, [sp, #0x38]
+    155c:      	movs	r6, r0
+    155e:      	str	r0, [sp, #0x3c]
+    1560:      	add	r0, sp, #0x28
+    1562:      	bl	0x62b4 <encoder_getpcm+0x2d1c> @ imm = #0x4d4e
+    1566:      	movs	r4, r0
+    1568:      	cmp	r4, #0x0
+    156a:      	beq	0x160e <encoder_to_pcm+0xe2> @ imm = #0xa0
+    156c:      	movs	r0, r4
+    156e:      	bl	0x62c4 <encoder_getpcm+0x2d2c> @ imm = #0x4d52
+    1572:      	str	r0, [sp, #0x20]
+    1574:      	bl	0x62d4 <encoder_getpcm+0x2d3c> @ imm = #0x4d5c
+    1578:      	str	r0, [sp, #0x14]
+    157a:      	cmp	r0, #0x0
+    157c:      	beq	0x1614 <encoder_to_pcm+0xe8> @ imm = #0x94
+    157e:      	movs	r0, r4
+    1580:      	ldr	r1, [sp, #0x1c]
+    1582:      	bl	0x6324 <encoder_getpcm+0x2d8c> @ imm = #0x4d9e
+    1586:      	adds	r0, #0x1
+    1588:      	beq	0x161a <encoder_to_pcm+0xee> @ imm = #0x8e
+    158a:      	str	r4, [sp, #0x10]
+    158c:      	str	r5, [sp, #0x4]
+    158e:      	movs	r1, r6
+    1590:      	movs	r2, r1
+    1592:      	movs	r4, r1
+    1594:      	ldr	r5, [sp, #0x14]
+    1596:      	b	0x15c8 <encoder_to_pcm+0x9c> @ imm = #0x2e
+    1598:      	cmp	r2, #0x1
+    159a:      	beq	0x15ce <encoder_to_pcm+0xa2> @ imm = #0x30
+    159c:      	ldr	r0, [sp, #0x10]
+    159e:      	movs	r1, r5
+    15a0:      	bl	0x6304 <encoder_getpcm+0x2d6c> @ imm = #0x4d60
+    15a4:      	str	r0, [sp, #0x18]
+    15a6:      	movs	r6, r4
+    15a8:      	ldr	r4, [sp, #0x20]
+    15aa:      	movs	r0, r4
+    15ac:      	bl	0x62d4 <encoder_getpcm+0x2d3c> @ imm = #0x4d24
+    15b0:      	lsls	r1, r6, #0x2
+    15b2:      	add	r2, sp, #0x40
+    15b4:      	str	r0, [r2, r1]
+    15b6:      	movs	r1, r5
+    15b8:      	movs	r2, r4
+    15ba:      	bl	0x63a4 <encoder_getpcm+0x2e0c> @ imm = #0x4de6
+    15be:      	ldr	r2, [sp, #0x18]
+    15c0:      	ldr	r1, [sp, #0x1c]
+    15c2:      	adds	r1, r1, r4
+    15c4:      	movs	r4, r6
+    15c6:      	adds	r4, #0x1
+    15c8:      	adds	r0, r2, #0x1
+    15ca:      	str	r1, [sp, #0x1c]
+    15cc:      	bne	0x1598 <encoder_to_pcm+0x6c> @ imm = #-0x38
+    15ce:      	movs	r0, r1
+    15d0:      	bl	0x62d4 <encoder_getpcm+0x2d3c> @ imm = #0x4d00
+    15d4:      	str	r0, [sp, #0x18]
+    15d6:      	cmp	r4, #0x1
+    15d8:      	blt	0x1602 <encoder_to_pcm+0xd6> @ imm = #0x26
+    15da:      	movs	r6, #0x0
+    15dc:      	ldr	r5, [sp, #0x18]
+    15de:      	str	r4, [sp, #0xc]
+    15e0:      	lsls	r0, r6, #0x2
+    15e2:      	add	r1, sp, #0x40
+    15e4:      	ldr	r4, [r1, r0]
+    15e6:      	movs	r0, r5
+    15e8:      	movs	r1, r4
+    15ea:      	ldr	r2, [sp, #0x20]
+    15ec:      	bl	0x63a4 <encoder_getpcm+0x2e0c> @ imm = #0x4db4
+    15f0:      	movs	r0, r4
+    15f2:      	ldr	r4, [sp, #0xc]
+    15f4:      	bl	0x6404 <encoder_getpcm+0x2e6c> @ imm = #0x4e0c
+    15f8:      	ldr	r0, [sp, #0x20]
+    15fa:      	adds	r5, r5, r0
+    15fc:      	adds	r6, #0x1
+    15fe:      	cmp	r6, r4
+    1600:      	bne	0x15e0 <encoder_to_pcm+0xb4> @ imm = #-0x24
+    1602:      	ldr	r0, [sp, #0x8]
+    1604:      	ldr	r1, [sp, #0x1c]
+    1606:      	str	r1, [r0]
+    1608:      	ldr	r5, [sp, #0x4]
+    160a:      	ldr	r0, [sp, #0x18]
+    160c:      	b	0x1624 <encoder_to_pcm+0xf8> @ imm = #0x14
+    160e:      	ldr	r0, [pc, #0x3c]         @ 0x164c <encoder_to_pcm+0x120>
+    1610:      	add	r0, pc
+    1612:      	b	0x161e <encoder_to_pcm+0xf2> @ imm = #0x8
+    1614:      	ldr	r0, [pc, #0x30]         @ 0x1648 <encoder_to_pcm+0x11c>
+    1616:      	add	r0, pc
+    1618:      	b	0x161e <encoder_to_pcm+0xf2> @ imm = #0x2
+    161a:      	ldr	r0, [pc, #0x28]         @ 0x1644 <encoder_to_pcm+0x118>
+    161c:      	add	r0, pc
+    161e:      	bl	0x6344 <encoder_getpcm+0x2dac> @ imm = #0x4d22
+    1622:      	movs	r0, #0x0
+    1624:      	ldr	r1, [pc, #0x28]         @ 0x1650 <encoder_to_pcm+0x124>
+    1626:      	add	r1, pc
+    1628:      	ldr	r1, [r1]
+    162a:      	ldr	r2, [r1]
+    162c:      	ldr	r1, [r5]
+    162e:      	subs	r1, r2, r1
+    1630:      	bne	0x163a <encoder_to_pcm+0x10e> @ imm = #0x6
+    1632:      	subs	r4, r7, #0x7
+    1634:      	subs	r4, #0x5
+    1636:      	mov	sp, r4
+    1638:      	pop	{r4, r5, r6, r7, pc}
+    163a:      	bl	0x6354 <encoder_getpcm+0x2dbc> @ imm = #0x4d16
+    163e:      	mov	r8, r8
+    1640:      	ldr	r6, [r2, #0x1c]
+    1642:      	movs	r0, r0
+    1644:      	strh	r0, [r6, r2]
+    1646:      	movs	r0, r0
+    1648:      	strh	r6, [r2, r3]
+    164a:      	movs	r0, r0
+    164c:      	strh	r4, [r7, r3]
+    164e:      	movs	r0, r0
+    1650:      	ldr	r6, [r5, #0xc]
+    1652:      	movs	r0, r0
 
 00001654 <combine_pcm>:
-    1654:      	svcge	#0x3b5f0
-    1658:      	andls	r11, r1, #133
-    165c:      	andls	r0, r2, lr
-    1660:      	andeq	r2, r8, r0, lsl #2
-    1664:      	ldmpl	r2!, {r1, r3, r7}
-    1668:      	andle	r2, r5, r0, lsl #20
-    166c:      	mcrrne	p8, #0x1, r1, r10, c0
-    1670:      	strlt	r2, [r4], #-2313
-    1674:      	blle	0xffd70684              @ imm = #-0x290ff8
-    1678:      	cdp2	p0, #0x2, c15, c12, c4, #0x0
-    167c:      	strhs	r9, [r0, #-0x4]
-    1680:      	strls	r0, [r3], -r12, lsr #32
-    1684:      	ldmdapl	r6!, {r3, r5, r7}
-    1688:      	andle	r2, sp, r0, lsl #28
-    168c:      	stmdapl	r9, {r1, r8, r11, r12, pc}
-    1690:      	stmdbne	r0, {r2, r11, r12, pc}
-    1694:      	<unknown>
-    1698:      	ldmdbne	r4!, {r0, r2, r7, r9, r10, r11, r12, sp, lr, pc}
-    169c:      	stchs	p12, c1, [r9, #-416]
-    16a0:      	stclt	p4, c11, [r0], #-4
-    16a4:      	blle	0xffb68eb8              @ imm = #-0x4987f4
-    16a8:      	andvs	r9, r4, r1, lsl #16
-    16ac:      	andlt	r9, r5, r4, lsl #16
-    16b0:      	strdeq	r11, r12, [r0], -r0
+    1654:      	push	{r4, r5, r6, r7, lr}
+    1656:      	add	r7, sp, #0xc
+    1658:      	sub	sp, #0x14
+    165a:      	str	r2, [sp, #0x4]
+    165c:      	movs	r6, r1
+    165e:      	str	r0, [sp, #0x8]
+    1660:      	movs	r1, #0x0
+    1662:      	movs	r0, r1
+    1664:      	lsls	r2, r1, #0x2
+    1666:      	ldr	r2, [r6, r2]
+    1668:      	cmp	r2, #0x0
+    166a:      	beq	0x1678 <combine_pcm+0x24> @ imm = #0xa
+    166c:      	adds	r0, r2, r0
+    166e:      	adds	r2, r1, #0x1
+    1670:      	cmp	r1, #0x9
+    1672:      	push	{r2}
+    1674:      	pop	{r1}
+    1676:      	blt	0x1664 <combine_pcm+0x10> @ imm = #-0x16
+    1678:      	bl	0x62d4 <encoder_getpcm+0x2d3c> @ imm = #0x4c58
+    167c:      	str	r0, [sp, #0x10]
+    167e:      	movs	r5, #0x0
+    1680:      	movs	r4, r5
+    1682:      	str	r6, [sp, #0xc]
+    1684:      	lsls	r0, r5, #0x2
+    1686:      	ldr	r6, [r6, r0]
+    1688:      	cmp	r6, #0x0
+    168a:      	beq	0x16a8 <combine_pcm+0x54> @ imm = #0x1a
+    168c:      	ldr	r1, [sp, #0x8]
+    168e:      	ldr	r1, [r1, r0]
+    1690:      	ldr	r0, [sp, #0x10]
+    1692:      	adds	r0, r0, r4
+    1694:      	movs	r2, r6
+    1696:      	bl	0x63a4 <encoder_getpcm+0x2e0c> @ imm = #0x4d0a
+    169a:      	adds	r4, r6, r4
+    169c:      	adds	r0, r5, #0x1
+    169e:      	cmp	r5, #0x9
+    16a0:      	push	{r0}
+    16a2:      	pop	{r5}
+    16a4:      	ldr	r6, [sp, #0xc]
+    16a6:      	blt	0x1684 <combine_pcm+0x30> @ imm = #-0x26
+    16a8:      	ldr	r0, [sp, #0x4]
+    16aa:      	str	r4, [r0]
+    16ac:      	ldr	r0, [sp, #0x10]
+    16ae:      	add	sp, #0x14
+    16b0:      	pop	{r4, r5, r6, r7, pc}
+    16b2:      	movs	r0, r0
 
 000016b4 <pcmToWav>:
-    16b4:      	svcge	#0x3b5f0
-    16b8:      	andls	r11, r1, #131
-    16bc:      	andls	r0, r0, lr
-    16c0:      	eorlo	r0, r12, r0, lsr r0
-    16c4:      	<unknown>
-    16c8:      	andeq	pc, r4, r5, lsl #28
-    16cc:      	<unknown>
-    16d0:      	eorhs	r5, r6, r1, lsr #8
-    16d4:      	strtpl	r2, [r2], #-628
-    16d8:      	strtpl	r2, [r1], #-37
-    16dc:      	<unknown>
-    16e0:      	eorhs	r5, r0, r1, lsr #8
-    16e4:      	<unknown>
-    16e8:      	<unknown>
-    16ec:      	<unknown>
-    16f0:      	rscvc	r2, r0, #69
-    16f4:      	adcvc	r2, r0, #86
-    16f8:      	rsbvc	r2, r0, #65
-    16fc:      	eorvc	r2, r0, #87
-    1700:      	rscvc	r2, r0, r6, asr #32
-    1704:      	subhs	r7, r9, r0, lsr #1
-    1708:      	subshs	r7, r2, r0, rrx
-    170c:      	eorseq	r7, r0, r0, lsr #32
-    1710:      	rsbvs	r3, r0, r4, lsr #32
-    1714:      	<unknown>
-    1718:      	adchi	r2, r5, #4194304
-    171c:      	cmnhs	sp, r5, ror #5
-    1720:      	subeq	r0, r9, #-1610612736
-    1724:      	mvnvs	r6, r2, lsr #3
-    1728:      	strthi	r2, [r1], #-258
-    172c:      	adcvs	r8, r6, #96, #8
-    1730:      	eorlo	r0, r12, r0, lsr #32
-    1734:      	eorseq	r9, r2, r0, lsl #18
-    1738:      	cdp2	p0, #0x3, c15, c4, c4, #0x0
-    173c:      	stmdals	r1, {r0, r3, r8, sp, pc}
-    1740:      	ldc2l	p0, c15, [r8, #16]
-    1744:      	eoreq	r0, r0, r6
-    1748:      	bls	0x817f4                 @ imm = #0x800a4
-    174c:      	<unknown>
-    1750:      	eorseq	pc, r0, r1, ror #27
-    1754:      	stc2l	p0, c15, [lr, #16]!
-    1758:      	<unknown>
-    175c:      	andlt	pc, r3, r3, asr lr
-    1760:      	<unknown>
-    1764:      	andeq	r6, r0, r7, ror r2
+    16b4:      	push	{r4, r5, r6, r7, lr}
+    16b6:      	add	r7, sp, #0xc
+    16b8:      	sub	sp, #0xc
+    16ba:      	str	r2, [sp, #0x4]
+    16bc:      	movs	r6, r1
+    16be:      	str	r0, [sp]
+    16c0:      	movs	r0, r6
+    16c2:      	adds	r0, #0x2c
+    16c4:      	str	r0, [sp, #0x8]
+    16c6:      	bl	0x62d4 <encoder_getpcm+0x2d3c> @ imm = #0x4c0a
+    16ca:      	movs	r4, r0
+    16cc:      	movs	r0, #0x27
+    16ce:      	movs	r1, #0x61
+    16d0:      	strb	r1, [r4, r0]
+    16d2:      	movs	r0, #0x26
+    16d4:      	movs	r2, #0x74
+    16d6:      	strb	r2, [r4, r0]
+    16d8:      	movs	r0, #0x25
+    16da:      	strb	r1, [r4, r0]
+    16dc:      	movs	r0, #0x24
+    16de:      	movs	r1, #0x64
+    16e0:      	strb	r1, [r4, r0]
+    16e2:      	movs	r0, #0x20
+    16e4:      	strb	r0, [r4, #0xf]
+    16e6:      	strb	r2, [r4, #0xe]
+    16e8:      	movs	r0, #0x6d
+    16ea:      	strb	r0, [r4, #0xd]
+    16ec:      	movs	r0, #0x66
+    16ee:      	strb	r0, [r4, #0xc]
+    16f0:      	movs	r0, #0x45
+    16f2:      	strb	r0, [r4, #0xb]
+    16f4:      	movs	r0, #0x56
+    16f6:      	strb	r0, [r4, #0xa]
+    16f8:      	movs	r0, #0x41
+    16fa:      	strb	r0, [r4, #0x9]
+    16fc:      	movs	r0, #0x57
+    16fe:      	strb	r0, [r4, #0x8]
+    1700:      	movs	r0, #0x46
+    1702:      	strb	r0, [r4, #0x3]
+    1704:      	strb	r0, [r4, #0x2]
+    1706:      	movs	r0, #0x49
+    1708:      	strb	r0, [r4, #0x1]
+    170a:      	movs	r0, #0x52
+    170c:      	strb	r0, [r4]
+    170e:      	movs	r0, r6
+    1710:      	adds	r0, #0x24
+    1712:      	str	r0, [r4, #0x4]
+    1714:      	movs	r0, #0x10
+    1716:      	str	r0, [r4, #0x10]
+    1718:      	movs	r5, #0x1
+    171a:      	strh	r5, [r4, #0x14]
+    171c:      	strh	r5, [r4, #0x16]
+    171e:      	movs	r1, #0x7d
+    1720:      	lsls	r2, r1, #0x8
+    1722:      	lsls	r1, r1, #0x9
+    1724:      	str	r2, [r4, #0x18]
+    1726:      	str	r1, [r4, #0x1c]
+    1728:      	movs	r1, #0x2
+    172a:      	strh	r1, [r4, #0x20]
+    172c:      	strh	r0, [r4, #0x22]
+    172e:      	str	r6, [r4, #0x28]
+    1730:      	movs	r0, r4
+    1732:      	adds	r0, #0x2c
+    1734:      	ldr	r1, [sp]
+    1736:      	movs	r2, r6
+    1738:      	bl	0x63a4 <encoder_getpcm+0x2e0c> @ imm = #0x4c68
+    173c:      	adr	r1, #36 <pcmToWav+0x95>
+    173e:      	ldr	r0, [sp, #0x4]
+    1740:      	bl	0x62f4 <encoder_getpcm+0x2d5c> @ imm = #0x4bb0
+    1744:      	movs	r6, r0
+    1746:      	movs	r0, r4
+    1748:      	movs	r1, r5
+    174a:      	ldr	r2, [sp, #0x8]
+    174c:      	movs	r3, r6
+    174e:      	bl	0x6314 <encoder_getpcm+0x2d7c> @ imm = #0x4bc2
+    1752:      	movs	r0, r6
+    1754:      	bl	0x6334 <encoder_getpcm+0x2d9c> @ imm = #0x4bdc
+    1758:      	movs	r0, r4
+    175a:      	bl	0x6404 <encoder_getpcm+0x2e6c> @ imm = #0x4ca6
+    175e:      	add	sp, #0xc
+    1760:      	pop	{r4, r5, r6, r7, pc}
+    1762:      	mov	r8, r8
+    1764:      	str	r7, [r6, #0x24]
+    1766:      	movs	r0, r0
 
 00001874 <checkSum8>:
-    1874:      	stmdbhs	r1, {r9, sp}
-    1878:      	andhs	sp, r0, #8, #22
-    187c:      	ldrshmi	r2, [r3], -pc
-    1880:      	ldmne	r10, {r1, r11, r12, sp, lr}
-    1884:      	andlo	r3, r1, r1, lsl #18
-    1888:      	mvnsle	r2, r0, lsl #18
-    188c:      	ldrshmi	r2, [r0], -pc
-    1890:      	andeq	r4, r0, r0, ror r7
+    1874:      	movs	r2, #0x0
+    1876:      	cmp	r1, #0x1
+    1878:      	blt	0x188c <checkSum8+0x18> @ imm = #0x10
+    187a:      	movs	r2, #0x0
+    187c:      	movs	r3, #0xff
+    187e:      	ands	r3, r2
+    1880:      	ldrb	r2, [r0]
+    1882:      	adds	r2, r3, r2
+    1884:      	subs	r1, #0x1
+    1886:      	adds	r0, #0x1
+    1888:      	cmp	r1, #0x0
+    188a:      	bne	0x187c <checkSum8+0x8>  @ imm = #-0x12
+    188c:      	movs	r0, #0xff
+    188e:      	ands	r0, r2
+    1890:      	bx	lr
+    1892:      	movs	r0, r0
 
 00001894 <encodessid1>:
-    1894:      	svcge	#0x3b5f0
-    1898:      	strlt	r11, [r4], #-255
-    189c:      	strlt	r11, [r2], #-3136
-    18a0:      	andeq	r11, r4, r0, lsr #24
-    18a4:      	ldrbtmi	r4, [r8], #-2116
-    18a8:      	stmdavs	r0, {r11, sp, lr}
-    18ac:      	eoreq	r9, r0, lr, ror r0
-    18b0:      	ldc2	p0, c15, [r0, #16]
-    18b4:      	strbtmi	r0, [r8], -r2
-    18b8:      	stclge	p0, c6, [r5, #-20]!
-    18bc:      	ldrbtmi	r4, [r9], #-2367
-    18c0:      	eoreq	r0, r3, r8, lsr #32
-    18c4:      	stc2	p0, c15, [lr, #16]
-    18c8:      	<unknown>
-    18cc:      	stcne	p13, c15, [r4], {131}
-    18d0:      	eoreq	r2, r0, r10, lsl #2
-    18d4:      	stc2	p0, c15, [lr, #16]
-    18d8:      	andsvs	r4, r5, r10, ror #12
-    18dc:      	<unknown>
-    18e0:      	<unknown>
-    18e4:      	andls	r0, r7, r2
-    18e8:      	cdpne	p2, #0x5, c9, c3, c3, #0x0
-    18ec:      	ldmdbmi	r4!, {r2, r3, r6, r8, r10, r11, sp, pc}
-    18f0:      	andhs	r4, r1, #2030043136
-    18f4:      	<unknown>
-    18f8:      	ldmdage	r3!, {r0, r2, r4, r5, r6, r8, r10, r11, r12, sp, lr, pc}
-    18fc:      	<unknown>
-    1900:      	strhs	pc, [r0, #-0xd31]
-    1904:      	blle	0x9cc934                @ imm = #0x9cb028
-    1908:      	andlo	r10, r10, r3, lsr r8
-    190c:      	strhs	r9, [r0], #-6
-    1910:      	strls	r9, [r5], #-1538
-    1914:      	andls	r10, r8, r3, lsr r8
-    1918:      	strls	r10, [r9, #-0xd12]
-    191c:      	stmdagt	r12, {r0, r3, r5}
-    1920:      	stmdahi	r0, {r2, r3, r8, lr, pc}
-    1924:      	stmdals	r5, {r3, pc}
-    1928:      	ldcge	p2, c7, [r10, #-672]
-    192c:      	stmdbls	r6, {r3, r5}
-    1930:      	ldc2	p0, c15, [r8, #-16]
-    1934:      	eoreq	r9, r9, r8, lsl #16
-    1938:      	ldc2	p0, c15, [r4, #-16]
-    193c:      	stmdbmi	r4!, {r4, r5}
-    1940:      	eoreq	r4, r2, r9, ror r4
-    1944:      	<unknown>
-    1948:      	ldrlo	pc, [lr], -sp, asr #26
-    194c:      	stmdals	r7, {r0, r10, r12, sp}
-    1950:      	bicsle	r4, pc, r0, lsr #5
-    1954:      	cdpls	p13, #0x0, c9, c2, c7, #0x0
-    1958:      	stmdahs	r0, {r2, r11, r12, pc}
-    195c:      	<unknown>
-    1960:      	ldrbtmi	r4, [r9], #-2328
-    1964:      	eoreq	r10, r0, r3, lsr r11
-    1968:      	<unknown>
-    196c:      	eoreq	pc, r0, r11, lsr sp
-    1970:      	ldc2	p0, c15, [r0, #-16]!
-    1974:      	stmdahs	r1, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sp}
-    1978:      	<unknown>
-    197c:      	<unknown>
-    1980:      	ldmdavc	r4, {r0, r3, r4, lr}
-    1984:      	stmdalo	r1, {r0, r3, r8, r11, r12}
-    1988:      	stmdahs	r0, {r0, r9, r12, sp}
-    198c:      	orrmi	sp, r11, #-1073741763
-    1990:      	<unknown>
-    1994:      	stmdbmi	r12, {r4, r5, r11, r12}
-    1998:      	bge	0x292b84                @ imm = #0x2911e4
-    199c:      	stc2	p0, c15, [r2, #-16]!
-    19a0:      	ldrbtmi	r4, [r8], #-2058
-    19a4:      	stmdavs	r0, {r11, sp, lr}
-    19a8:      	bne	0x1027fa8               @ imm = #0x10265f8
-    19ac:      	stmdals	r3, {r1, r8, r12, lr, pc}
-    19b0:      	ldcllt	p0, c11, [r0, #508]!
-    19b4:      	stc2l	p0, c15, [lr], {4}
-    19b8:      	andeq	r6, r0, lr, ror #12
-    19bc:      	andeq	r4, r0, lr, ror #30
-    19c0:      	andeq	r4, r0, r6, asr #30
-    19c4:      	ldrdeq	r4, r5, [r0], -pc
-    19c8:      	strheq	r4, [r0], -r0
-    19cc:      	andeq	r6, r0, r2, ror r5
-    19d0:      	andeq	r4, r0, r1, lsl #30
+    1894:      	push	{r4, r5, r6, r7, lr}
+    1896:      	add	r7, sp, #0xc
+    1898:      	sub	sp, #0x1fc
+    189a:      	push	{r2}
+    189c:      	pop	{r6}
+    189e:      	push	{r1}
+    18a0:      	pop	{r5}
+    18a2:      	movs	r4, r0
+    18a4:      	ldr	r0, [pc, #0x110]        @ 0x19b8 <encodessid1+0x124>
+    18a6:      	add	r0, pc
+    18a8:      	ldr	r0, [r0]
+    18aa:      	ldr	r0, [r0]
+    18ac:      	str	r0, [sp, #0x1f8]
+    18ae:      	movs	r0, r4
+    18b0:      	bl	0x63d4 <encoder_getpcm+0x2e3c> @ imm = #0x4b20
+    18b4:      	movs	r2, r0
+    18b6:      	mov	r0, sp
+    18b8:      	str	r5, [r0]
+    18ba:      	add	r5, sp, #0x194
+    18bc:      	ldr	r1, [pc, #0xfc]         @ 0x19bc <encodessid1+0x128>
+    18be:      	add	r1, pc
+    18c0:      	movs	r0, r5
+    18c2:      	movs	r3, r4
+    18c4:      	bl	0x63e4 <encoder_getpcm+0x2e4c> @ imm = #0x4b1c
+    18c8:      	movs	r0, r5
+    18ca:      	bl	0x63d4 <encoder_getpcm+0x2e3c> @ imm = #0x4b06
+    18ce:      	adds	r4, r0, #0x2
+    18d0:      	movs	r1, #0xa
+    18d2:      	movs	r0, r4
+    18d4:      	bl	0x63f4 <encoder_getpcm+0x2e5c> @ imm = #0x4b1c
+    18d8:      	mov	r2, sp
+    18da:      	str	r5, [r2]
+    18dc:      	adds	r2, r0, #0x1
+    18de:      	str	r1, [sp, #0x10]
+    18e0:      	cmp	r1, #0x0
+    18e2:      	bne	0x18e6 <encodessid1+0x52> @ imm = #0x0
+    18e4:      	movs	r2, r0
+    18e6:      	str	r0, [sp, #0x1c]
+    18e8:      	str	r2, [sp, #0xc]
+    18ea:      	subs	r3, r2, #0x1
+    18ec:      	add	r5, sp, #0x130
+    18ee:      	ldr	r1, [pc, #0xd0]         @ 0x19c0 <encodessid1+0x12c>
+    18f0:      	add	r1, pc
+    18f2:      	movs	r2, #0x1
+    18f4:      	movs	r0, r5
+    18f6:      	bl	0x63e4 <encoder_getpcm+0x2e4c> @ imm = #0x4aea
+    18fa:      	add	r0, sp, #0xcc
+    18fc:      	movs	r1, r5
+    18fe:      	bl	0x6364 <encoder_getpcm+0x2dcc> @ imm = #0x4a62
+    1902:      	movs	r5, #0x0
+    1904:      	cmp	r4, #0xa
+    1906:      	blt	0x1958 <encodessid1+0xc4> @ imm = #0x4e
+    1908:      	add	r0, sp, #0xcc
+    190a:      	adds	r0, #0xa
+    190c:      	str	r0, [sp, #0x18]
+    190e:      	movs	r4, #0x0
+    1910:      	str	r6, [sp, #0x8]
+    1912:      	str	r4, [sp, #0x14]
+    1914:      	add	r0, sp, #0xcc
+    1916:      	str	r0, [sp, #0x20]
+    1918:      	add	r5, sp, #0x48
+    191a:      	str	r5, [sp, #0x24]
+    191c:      	movs	r1, r5
+    191e:      	ldm	r0!, {r2, r3}
+    1920:      	stm	r1!, {r2, r3}
+    1922:      	ldrh	r0, [r0]
+    1924:      	strh	r0, [r1]
+    1926:      	ldr	r0, [sp, #0x14]
+    1928:      	strb	r0, [r5, #0xa]
+    192a:      	add	r5, sp, #0x68
+    192c:      	movs	r0, r5
+    192e:      	ldr	r1, [sp, #0x18]
+    1930:      	bl	0x6364 <encoder_getpcm+0x2dcc> @ imm = #0x4a30
+    1934:      	ldr	r0, [sp, #0x20]
+    1936:      	movs	r1, r5
+    1938:      	bl	0x6364 <encoder_getpcm+0x2dcc> @ imm = #0x4a28
+    193c:      	movs	r0, r6
+    193e:      	ldr	r1, [pc, #0x90]         @ 0x19d0 <encodessid1+0x13c>
+    1940:      	add	r1, pc
+    1942:      	movs	r2, r4
+    1944:      	ldr	r3, [sp, #0x24]
+    1946:      	bl	0x63e4 <encoder_getpcm+0x2e4c> @ imm = #0x4a9a
+    194a:      	adds	r6, #0x1e
+    194c:      	adds	r4, #0x1
+    194e:      	ldr	r0, [sp, #0x1c]
+    1950:      	cmp	r0, r4
+    1952:      	bne	0x1914 <encodessid1+0x80> @ imm = #-0x42
+    1954:      	ldr	r5, [sp, #0x1c]
+    1956:      	ldr	r6, [sp, #0x8]
+    1958:      	ldr	r0, [sp, #0x10]
+    195a:      	cmp	r0, #0x0
+    195c:      	beq	0x19a0 <encodessid1+0x10c> @ imm = #0x40
+    195e:      	add	r4, sp, #0x28
+    1960:      	ldr	r1, [pc, #0x60]         @ 0x19c4 <encodessid1+0x130>
+    1962:      	add	r1, pc
+    1964:      	add	r3, sp, #0xcc
+    1966:      	movs	r0, r4
+    1968:      	movs	r2, r5
+    196a:      	bl	0x63e4 <encoder_getpcm+0x2e4c> @ imm = #0x4a76
+    196e:      	movs	r0, r4
+    1970:      	bl	0x63d4 <encoder_getpcm+0x2e3c> @ imm = #0x4a60
+    1974:      	movs	r3, #0xff
+    1976:      	cmp	r0, #0x1
+    1978:      	blt	0x1990 <encodessid1+0xfc> @ imm = #0x14
+    197a:      	movs	r1, #0x0
+    197c:      	add	r2, sp, #0x28
+    197e:      	movs	r3, #0xff
+    1980:      	ands	r1, r3
+    1982:      	ldrb	r4, [r2]
+    1984:      	adds	r1, r1, r4
+    1986:      	subs	r0, #0x1
+    1988:      	adds	r2, #0x1
+    198a:      	cmp	r0, #0x0
+    198c:      	bne	0x197e <encodessid1+0xea> @ imm = #-0x12
+    198e:      	bics	r3, r1
+    1990:      	movs	r0, #0x1e
+    1992:      	muls	r0, r5, r0
+    1994:      	adds	r0, r6, r0
+    1996:      	ldr	r1, [pc, #0x30]         @ 0x19c8 <encodessid1+0x134>
+    1998:      	add	r1, pc
+    199a:      	add	r2, sp, #0x28
+    199c:      	bl	0x63e4 <encoder_getpcm+0x2e4c> @ imm = #0x4a44
+    19a0:      	ldr	r0, [pc, #0x28]         @ 0x19cc <encodessid1+0x138>
+    19a2:      	add	r0, pc
+    19a4:      	ldr	r0, [r0]
+    19a6:      	ldr	r0, [r0]
+    19a8:      	ldr	r1, [sp, #0x1f8]
+    19aa:      	subs	r0, r0, r1
+    19ac:      	bne	0x19b4 <encodessid1+0x120> @ imm = #0x4
+    19ae:      	ldr	r0, [sp, #0xc]
+    19b0:      	add	sp, #0x1fc
+    19b2:      	pop	{r4, r5, r6, r7, pc}
+    19b4:      	bl	0x6354 <encoder_getpcm+0x2dbc> @ imm = #0x499c
+    19b8:      	str	r6, [r5, #0x64]
+    19ba:      	movs	r0, r0
+    19bc:      	ldr	r7, [pc, #0x1b8]        @ 0x1b78 <init_rs_char+0x110>
+    19be:      	movs	r0, r0
+    19c0:      	ldr	r7, [pc, #0x118]        @ 0x1adc <init_rs_char+0x74>
+    19c2:      	movs	r0, r0
+    19c4:      	ldr	r6, [pc, #0x37c]        @ 0x1d44 <free_rs_cache+0x14>
+    19c6:      	movs	r0, r0
+    19c8:      	ldr	r6, [pc, #0x2c0]        @ 0x1c8c <init_rs_char+0x224>
+    19ca:      	movs	r0, r0
+    19cc:      	str	r2, [r6, #0x54]
+    19ce:      	movs	r0, r0
+    19d0:      	ldr	r7, [pc, #0x4]          @ 0x19d8 <getShort+0x4>
+    19d2:      	movs	r0, r0
 ~~~
 
 ### Relevant embedded strings
@@ -643,538 +1068,849 @@ recovered/apktool/lib/armeabi-v7a/libsound.so:	file format elf32-littlearm
 Disassembly of section .text:
 
 000010f4 <Java_com_gurobot_AudioSound_initSound>:
-    10f4:      	svcge	#0x3b5f0
-    10f8:      	bleq	0x3b5b4                 @ imm = #0x3a4b4
-    10fc:      	strmi	r11, [r6], -r2, lsl #1
-    1100:      	ldmdavs	r0!, {r0, r2, r3, r4, r9, r10, lr}
-    1104:      	andhs	r4, r0, #17825792
-    1108:      	adclo	pc, r4, #208, #16
-    110c:      	<unknown>
-    1110:      	ldmdavs	r0!, {r2, r9, r10, lr}
-    1114:      	andhs	r4, r0, #42991616
-    1118:      	adclo	pc, r4, #208, #16
-    111c:      	<unknown>
-    1120:      	ldmdavs	r0!, {r0, r2, r9, r10, lr}
-    1124:      	andhs	r6, r0, #12124160
-    1128:      	adclo	pc, r4, #208, #16
-    112c:      	<unknown>
-    1130:      	stmdaeq	r0, {r0, r1, r2, r3, r9, r12, sp, lr, pc} ^
-    1134:      	strtmi	r4, [r1], -r6, lsl #12
-    1138:      	strbmi	r4, [r0], -r10, lsr #12
-    113c:      	<unknown>
-    1140:      	<unknown>
-    1144:      	andhs	r0, r3, r12, asr #18
-    1148:      	strtmi	r4, [r3], -r2, asr #12
-    114c:      	stmib	sp, {r0, r3, r6, r9, r10, lr} ^
-    1150:      	<unknown>
-    1154:      	<unknown>
-    1158:      	ldrtmi	r4, [r2], -r9, lsr #12
-    115c:      	mrc	p7, #0x5, apsr_nzcv, c12, c15, #0x7
-    1160:      	andhs	r10, r3, r5, lsl r2
-    1164:      	andlt	r4, r2, r9, asr #12
-    1168:      	bleq	0x3b464                 @ imm = #0x3a2f4
-    116c:      	ldrhtmi	lr, [r0], #141
-    1170:      	stmlt	r8, {r2, r12, sp, lr, pc}
-    1174:      	strbtvs	r7, [r9], #-883
-    1178:      	rsbshs	r2, r3, r10, lsr r5
-    117c:      	blo	0x191ef44               @ imm = #0x191ddc0
-    1180:      	strtvc	r7, [r0], #-805
-    1184:      	stmdbvs	r6!, {r0, r1, r2, r3, r5, r6, sp} ^
-    1188:      	ldrhs	r6, [r10, #-0x56c]!
-    118c:      	andeq	r2, r10, r3, ror r0
-    1190:      	cmnvs	r6, r10, asr #2
-    1194:      	stclvs	p3, c6, [pc, #-380]!
-    1198:      	rsbsvc	r6, r5, #24903680
-    119c:      	strbtvc	r6, [pc], #-623
-    11a0:      	ldrbtvs	r4, [r5], #-351
-    11a4:      	svcvs	#0x536f69
-    11a8:      	svcpl	#0x646e75
-    11ac:      	strbtvc	r6, [r9], #-3689
-    11b0:      	mrcvs	p15, #0x3, r6, c5, c3, #0x2
-    11b4:      	andeq	r2, r0, r4, rrx
-    11b8:      	rsbvc	r6, sp, r3, ror #30
-    11bc:      	ldrbvs	r6, [r4, #-0x56c]!
-    11c0:      	andeq	r2, r10, r4, rrx
+    10f4:      	push	{r4, r5, r6, r7, lr}
+    10f6:      	add	r7, sp, #0xc
+    10f8:      	push.w	{r8, r9, r11}
+    10fc:      	sub	sp, #0x8
+    10fe:      	mov	r6, r0
+    1100:      	mov	r5, r3
+    1102:      	ldr	r0, [r6]
+    1104:      	mov	r1, r2
+    1106:      	movs	r2, #0x0
+    1108:      	ldr.w	r3, [r0, #0x2a4]
+    110c:      	mov	r0, r6
+    110e:      	blx	r3
+    1110:      	mov	r4, r0
+    1112:      	ldr	r0, [r6]
+    1114:      	mov	r1, r5
+    1116:      	movs	r2, #0x0
+    1118:      	ldr.w	r3, [r0, #0x2a4]
+    111c:      	mov	r0, r6
+    111e:      	blx	r3
+    1120:      	mov	r5, r0
+    1122:      	ldr	r0, [r6]
+    1124:      	ldr	r1, [r7, #0x8]
+    1126:      	movs	r2, #0x0
+    1128:      	ldr.w	r3, [r0, #0x2a4]
+    112c:      	mov	r0, r6
+    112e:      	blx	r3
+    1130:      	adr.w	r8, #64
+    1134:      	mov	r6, r0
+    1136:      	mov	r1, r4
+    1138:      	mov	r2, r5
+    113a:      	mov	r0, r8
+    113c:      	mov	r3, r6
+    113e:      	blx	0xec0 <printf@plt>      @ imm = #-0x280
+    1142:      	adr.w	r9, #76
+    1146:      	movs	r0, #0x3
+    1148:      	mov	r2, r8
+    114a:      	mov	r3, r4
+    114c:      	mov	r1, r9
+    114e:      	strd	r5, r6, [sp]
+    1152:      	blx	0xecc <__android_log_print@plt> @ imm = #-0x288
+    1156:      	mov	r0, r4
+    1158:      	mov	r1, r5
+    115a:      	mov	r2, r6
+    115c:      	blx	0xed8 <init_sound@plt>  @ imm = #-0x288
+    1160:      	adr	r2, #84 <Java_com_gurobot_AudioSound_initSound+0x85>
+    1162:      	movs	r0, #0x3
+    1164:      	mov	r1, r9
+    1166:      	add	sp, #0x8
+    1168:      	pop.w	{r8, r9, r11}
+    116c:      	pop.w	{r4, r5, r6, r7, lr}
+    1170:      	b.w	0x5284 <encoder_getpcm+0x1d70> @ imm = #0x4110
+    1174:      	strb	r3, [r6, #0xd]
+    1176:      	str	r1, [r5, #0x44]
+    1178:      	movs	r5, #0x3a
+    117a:      	movs	r0, #0x73
+    117c:      	strb	r0, [r6, #0x1d]
+    117e:      	subs	r2, #0x64
+    1180:      	strb	r5, [r4, #0xc]
+    1182:      	strb	r0, [r4, #0x10]
+    1184:      	movs	r0, #0x6f
+    1186:      	ldr	r6, [r4, #0x14]
+    1188:      	str	r4, [r5, #0x54]
+    118a:      	movs	r5, #0x3a
+    118c:      	movs	r0, #0x73
+    118e:      	movs	r2, r1
+    1190:      	str	r2, [r1, #0x14]
+    1192:      	str	r6, [r6, #0x14]
+    1194:      	str	r7, [r3, #0x34]
+    1196:      	ldr	r7, [r5, #0x54]
+    1198:      	str	r7, [r3, #0x74]
+    119a:      	strb	r5, [r6, #0x9]
+    119c:      	str	r7, [r5, #0x24]
+    119e:      	strb	r7, [r5, #0x11]
+    11a0:      	adcs	r7, r3
+    11a2:      	str	r5, [r6, #0x44]
+    11a4:      	ldr	r1, [r5, #0x74]
+    11a6:      	ldr	r3, [r2, #0x74]
+    11a8:      	ldr	r5, [r6, #0x64]
+    11aa:      	ldrsh	r4, [r4, r5]
+    11ac:      	ldr	r1, [r5, #0x64]
+    11ae:      	strb	r1, [r5, #0x11]
+    11b0:      	ldr	r3, [r2, #0x74]
+    11b2:      	ldr	r5, [r6, #0x64]
+    11b4:      	movs	r0, #0x64
+    11b6:      	movs	r0, r0
+    11b8:      	ldr	r3, [r4, #0x74]
+    11ba:      	strb	r5, [r5, #0x1]
+    11bc:      	str	r4, [r5, #0x54]
+    11be:      	str	r4, [r6, #0x54]
+    11c0:      	movs	r0, #0x64
+    11c2:      	movs	r2, r1
 
 000011c4 <str2pcm>:
-    11c4:      	svcge	#0x3b5f0
-    11c8:      	svceq	#0xe92d
-    11cc:      	strmi	r11, [r0], r7, lsl #1
-    11d0:      	strmi	r4, [r9], sp, lsr #16
-    11d4:      	stmdavs	r0, {r3, r4, r5, r6, r10, lr}
-    11d8:      	andls	r6, r6, r0, lsl #16
-    11dc:      	rscsmi	pc, r10, pc, asr #8
-    11e0:      	addhs	r9, r0, r1
-    11e4:      	andhs	r9, r1, r0
-    11e8:      	andhs	r9, sp, r2
-    11ec:      	andhs	r9, r0, r3
-    11f0:      	andeq	lr, r4, sp, asr #19
-    11f4:      	<unknown>
-    11f8:      	sxtab16mi	lr, r2, r6, ror #24
-    11fc:      	svceq	#0xf1ba
-    1200:      	ldrbmi	sp, [r0], -r10, lsr #32
-    1204:      	mrc	p7, #0x3, apsr_nzcv, c4, c15, #0x7
-    1208:      	<unknown>
-    120c:      	<unknown>
-    1210:      	strtmi	r11, [r0], -r12, lsr #6
-    1214:      	<unknown>
-    1218:      	tstge	r12, r8, ror lr
-    121c:      	<unknown>
-    1220:      	<unknown>
-    1224:      	ldrbmi	lr, [r0], -r10
-    1228:      	<unknown>
-    122c:      	<unknown>
-    1230:      	<unknown>
-    1234:      	qsaxmi	r4, r11, r10
-    1238:      	mrc	p7, #0x3, apsr_nzcv, c8, c15, #0x7
-    123c:      	svclt	#0x181c70
-    1240:      	mvnsle	r2, r1, lsl #28
-    1244:      	<unknown>
-    1248:      	mrc	p7, #0x3, apsr_nzcv, c6, c15, #0x7
-    124c:      	andle	r3, r9, r1
-    1250:      	<unknown>
-    1254:      	and	lr, r9, r8, ror lr
-    1258:      	ldrbtmi	r4, [r8], #-2063
-    125c:      	stmdami	sp, {r2, sp, lr, pc}
-    1260:      	and	r4, r1, r8, ror r4
-    1264:      	ldrbtmi	r4, [r8], #-2058
-    1268:      	mrc	p7, #0x3, apsr_nzcv, c2, c15, #0x7
-    126c:      	stmdbls	r6, {r0, r1, r3, r11, lr}
-    1270:      	stmdavs	r0, {r3, r4, r5, r6, r10, lr}
-    1274:      	bne	0x101b27c               @ imm = #0x101a000
-    1278:      	andhs	r11, r0, r1, lsl #30
-    127c:      	pop	{r0, r1, r2, r12, sp, pc}
-    1280:      	ldcllt	p15, c0, [r0, #0]!
-    1284:      	mcr	p7, #0x3, pc, c10, c15, #0x7
-    1288:      	andeq	r5, r0, r0, asr #26
-    128c:      	andeq	r6, r0, r7, ror r2
-    1290:      	strdeq	r4, r5, [r0], -r6
-    1294:      	andeq	r4, r0, r12, lsl r5
-    1298:      	andeq	r4, r0, r2, asr #10
-    129c:      	andeq	r5, r0, r4, lsr #25
+    11c4:      	push	{r4, r5, r6, r7, lr}
+    11c6:      	add	r7, sp, #0xc
+    11c8:      	push.w	{r8, r9, r10, r11}
+    11cc:      	sub	sp, #0x1c
+    11ce:      	mov	r8, r0
+    11d0:      	ldr	r0, [pc, #0xb4]         @ 0x1288 <str2pcm+0xc4>
+    11d2:      	mov	r9, r1
+    11d4:      	add	r0, pc
+    11d6:      	ldr	r0, [r0]
+    11d8:      	ldr	r0, [r0]
+    11da:      	str	r0, [sp, #0x18]
+    11dc:      	mov.w	r0, #0x7d00
+    11e0:      	str	r0, [sp, #0x4]
+    11e2:      	movs	r0, #0x80
+    11e4:      	str	r0, [sp]
+    11e6:      	movs	r0, #0x1
+    11e8:      	str	r0, [sp, #0x8]
+    11ea:      	movs	r0, #0xd
+    11ec:      	str	r0, [sp, #0xc]
+    11ee:      	movs	r0, #0x0
+    11f0:      	strd	r0, r0, [sp, #16]
+    11f4:      	mov	r0, sp
+    11f6:      	blx	0xee4 <encoder_create@plt> @ imm = #-0x314
+    11fa:      	mov	r10, r0
+    11fc:      	cmp.w	r10, #0x0
+    1200:      	beq	0x1258 <str2pcm+0x94>   @ imm = #0x54
+    1202:      	mov	r0, r10
+    1204:      	blx	0xef0 <encoder_getoutsize@plt> @ imm = #-0x318
+    1208:      	mov	r11, r0
+    120a:      	blx	0xefc <malloc@plt>      @ imm = #-0x310
+    120e:      	mov	r4, r0
+    1210:      	cbz	r4, 0x125e <str2pcm+0x9a> @ imm = #0x4a
+    1212:      	mov	r0, r4
+    1214:      	mov	r1, r11
+    1216:      	blx	0xf08 <__aeabi_memclr@plt> @ imm = #-0x310
+    121a:      	adr	r1, #112 <str2pcm+0x76>
+    121c:      	mov	r0, r9
+    121e:      	blx	0xf14 <fopen@plt>       @ imm = #-0x30c
+    1222:      	mov	r5, r0
+    1224:      	b	0x123c <str2pcm+0x78>   @ imm = #0x14
+    1226:      	mov	r0, r10
+    1228:      	mov	r1, r4
+    122a:      	blx	0xf20 <encoder_getpcm@plt> @ imm = #-0x30c
+    122e:      	mov	r6, r0
+    1230:      	mov	r0, r4
+    1232:      	movs	r1, #0x1
+    1234:      	mov	r2, r11
+    1236:      	mov	r3, r5
+    1238:      	blx	0xf2c <fwrite@plt>      @ imm = #-0x310
+    123c:      	adds	r0, r6, #0x1
+    123e:      	it	ne
+    1240:      	cmpne	r6, #0x1
+    1242:      	bne	0x1226 <str2pcm+0x62>   @ imm = #-0x20
+    1244:      	mov	r0, r10
+    1246:      	mov	r1, r8
+    1248:      	blx	0xf38 <encoder_setinput@plt> @ imm = #-0x314
+    124c:      	adds	r0, #0x1
+    124e:      	beq	0x1264 <str2pcm+0xa0>   @ imm = #0x12
+    1250:      	mov	r0, r5
+    1252:      	blx	0xf44 <fclose@plt>      @ imm = #-0x310
+    1256:      	b	0x126c <str2pcm+0xa8>   @ imm = #0x12
+    1258:      	ldr	r0, [pc, #0x3c]         @ 0x1298 <str2pcm+0xd4>
+    125a:      	add	r0, pc
+    125c:      	b	0x1268 <str2pcm+0xa4>   @ imm = #0x8
+    125e:      	ldr	r0, [pc, #0x34]         @ 0x1294 <str2pcm+0xd0>
+    1260:      	add	r0, pc
+    1262:      	b	0x1268 <str2pcm+0xa4>   @ imm = #0x2
+    1264:      	ldr	r0, [pc, #0x28]         @ 0x1290 <str2pcm+0xcc>
+    1266:      	add	r0, pc
+    1268:      	blx	0xf50 <puts@plt>        @ imm = #-0x31c
+    126c:      	ldr	r0, [pc, #0x2c]         @ 0x129c <str2pcm+0xd8>
+    126e:      	ldr	r1, [sp, #0x18]
+    1270:      	add	r0, pc
+    1272:      	ldr	r0, [r0]
+    1274:      	ldr	r0, [r0]
+    1276:      	subs	r0, r0, r1
+    1278:      	itttt	eq
+    127a:      	moveq	r0, #0x0
+    127c:      	addeq	sp, #0x1c
+    127e:      	popeq.w	{r8, r9, r10, r11}
+    1282:      	popeq	{r4, r5, r6, r7, pc}
+    1284:      	blx	0xf5c <__stack_chk_fail@plt> @ imm = #-0x32c
+    1288:      	ldrb	r0, [r0, r5]
+    128a:      	movs	r0, r0
+    128c:      	str	r7, [r6, #0x24]
+    128e:      	movs	r0, r0
+    1290:      	add	lr, lr
+    1292:      	movs	r0, r0
+    1294:      	cmp	r4, r3
+    1296:      	movs	r0, r0
+    1298:      	cmp	r2, r8
+    129a:      	movs	r0, r0
+    129c:      	ldrb	r4, [r4, r2]
+    129e:      	movs	r0, r0
 
 000012a0 <init_sound>:
-    12a0:      	svcge	#0x3b5f0
-    12a4:      	svceq	#0xe92d
-    12a8:      	<unknown>
-    12ac:      	ldmdami	r2!, {r0, r9, r10, lr}
-    12b0:      	ldrbeq	pc, [r2, #-0x1a7]
-    12b4:      	ldrbtmi	r9, [r8], #-512
-    12b8:      	stmdavs	r0, {r11, sp, lr}
-    12bc:      	qsub16mi	r9, r8, r10
-    12c0:      	mrc	p7, #0x2, apsr_nzcv, c2, c15, #0x7
-    12c4:      	strtmi	r10, [r1], -r1, ror #28
-    12c8:      	<unknown>
-    12cc:      	bge	0x5bcc0c                @ imm = #0x5bb938
-    12d0:      	ldrtmi	r4, [r1], -r8, lsr #12
-    12d4:      	mcr	p7, #0x2, pc, c14, c15, #0x7
-    12d8:      	stmdage	r12, {r0, r2, r9, r10, lr}
-    12dc:      	<unknown>
-    12e0:      	<unknown>
-    12e4:      	<unknown>
-    12e8:      	<unknown>
-    12ec:      	stchs	p14, c14, [r1, #-296]
-    12f0:      	<unknown>
-    12f4:      	bleq	0x13d730                @ imm = #0x13c434
-    12f8:      	stmdbeq	r0, {r0, r1, r2, r3, r6, r12, sp, lr, pc}
-    12fc:      	uasxmi	r4, r9, r0
-    1300:      	mcr	p7, #0x2, pc, c4, c15, #0x7
-    1304:      	teqlt	r4, #4, #12
-    1308:      	<unknown>
-    130c:      	<unknown>
-    1310:      	stmdbge	r12, {r1, r2, r4, r5, r6, r7, r8, r10, r11, sp, lr, pc}
-    1314:      	<unknown>
-    1318:      	strtmi	r0, [r1], -r9, lsr #32
-    131c:      	mrc	p7, #0x1, apsr_nzcv, c12, c15, #0x7
-    1320:      	eorhi	pc, r9, r10, asr #16
-    1324:      	stmdbeq	r1, {r0, r3, r8, r12, sp, lr, pc}
-    1328:      	strmi	r3, [r9, #0x61e]!
-    132c:      	andhs	sp, r0, r6, ror #23
-    1330:      	andls	r10, r1, r2, lsl #18
-    1334:      	bge	0x6b36c                 @ imm = #0x6a030
-    1338:      	mrc	p7, #0x1, apsr_nzcv, c4, c15, #0x7
-    133c:      	ldrdmi	lr, pc, [r0, -sp]
-    1340:      	<unknown>
-    1344:      	andge	lr, sp, r6, lsr lr
-    1348:      	cmpeq	r2, r7, lsr #3
-    134c:      	strtmi	r10, [r3], -r1, ror #20
-    1350:      	ldc	p7, c15, [r6, #1020]!
-    1354:      	andsge	lr, r6, r2
-    1358:      	ldc	p7, c15, [r2, #1020]!
-    135c:      	ldmdbls	r10!, {r1, r3, r4, r11, lr} ^
-    1360:      	stmdavs	r0, {r3, r4, r5, r6, r10, lr}
-    1364:      	bne	0x101b36c               @ imm = #0x101a000
-    1368:      	rsbslt	r11, r11, r2, lsl #30
-    136c:      	svceq	#0xe8bd
-    1370:      	<unknown>
-    1374:      	svclt	#0xedf4
-    1378:      	andeq	r5, r0, lr, asr r12
-    137c:      	mrcvs	p15, #0x3, r6, c5, c3, #0x3
-    1380:      	cdpvs	p0, #0x6, c2, c5, c4, #0x3
-    1384:      	strbvs	r6, [r4, #-0xf63]!
-    1388:      	ldmdbmi	r3, {r5, r8, r9, r12, lr} ^
-    138c:      	<unknown>
-    1390:      	ldrbmi	r5, [r7], #-32
-    1394:      	rsbshs	r2, r3, r10, lsr r5
-    1398:      	qsub16vs	r6, r0, r4
-    139c:      	blo	0x195c548               @ imm = #0x195b1a4
-    13a0:      	<unknown>
-    13a4:      	strbvs	r6, [r3, #-0x375]!
-    13a8:      	beq	0x85e17c                @ imm = #0x85cdcc
-    13ac:      	andeq	r0, r0, r0
-    13b0:      	svcvs	#0x636e65
-    13b4:      	svcpl	#0x726564
-    13b8:      	subsvc	r6, pc, r4, ror pc
-    13bc:      	strvs	r6, [r0, #-0xd63]!
-    13c0:      	rsbvc	r7, pc, #536870919
-    13c4:      	andeq	r0, r0, r0
-    13c8:      	strheq	r5, [r0], -r4
+    12a0:      	push	{r4, r5, r6, r7, lr}
+    12a2:      	add	r7, sp, #0xc
+    12a4:      	push.w	{r8, r9, r10, r11}
+    12a8:      	sub	sp, #0x1ec
+    12aa:      	mov	r4, r1
+    12ac:      	mov	r1, r0
+    12ae:      	ldr	r0, [pc, #0xc8]         @ 0x1378 <init_sound+0xd8>
+    12b0:      	sub.w	r5, r7, #0x52
+    12b4:      	str	r2, [sp]
+    12b6:      	add	r0, pc
+    12b8:      	ldr	r0, [r0]
+    12ba:      	ldr	r0, [r0]
+    12bc:      	str	r0, [sp, #0x1e8]
+    12be:      	mov	r0, r5
+    12c0:      	blx	0xf68 <strcpy@plt>      @ imm = #-0x35c
+    12c4:      	add	r6, sp, #0x184
+    12c6:      	mov	r1, r4
+    12c8:      	mov	r0, r6
+    12ca:      	blx	0xf68 <strcpy@plt>      @ imm = #-0x364
+    12ce:      	add	r2, sp, #0x58
+    12d0:      	mov	r0, r5
+    12d2:      	mov	r1, r6
+    12d4:      	blx	0xf74 <encodessid@plt>  @ imm = #-0x364
+    12d8:      	mov	r5, r0
+    12da:      	add	r0, sp, #0x30
+    12dc:      	movs	r1, #0x28
+    12de:      	blx	0xf80 <__aeabi_memclr8@plt> @ imm = #-0x360
+    12e2:      	add.w	r10, sp, #0x8
+    12e6:      	movs	r1, #0x28
+    12e8:      	mov	r0, r10
+    12ea:      	blx	0xf80 <__aeabi_memclr8@plt> @ imm = #-0x36c
+    12ee:      	cmp	r5, #0x1
+    12f0:      	blt	0x132e <init_sound+0x8e> @ imm = #0x3a
+    12f2:      	add	r6, sp, #0x58
+    12f4:      	add.w	r11, sp, #0x4
+    12f8:      	mov.w	r9, #0x0
+    12fc:      	mov	r0, r6
+    12fe:      	mov	r1, r11
+    1300:      	blx	0xf8c <encoder_to_pcm@plt> @ imm = #-0x378
+    1304:      	mov	r4, r0
+    1306:      	cbz	r4, 0x1356 <init_sound+0xb6> @ imm = #0x4c
+    1308:      	ldr.w	r8, [sp, #0x4]
+    130c:      	mov	r0, r8
+    130e:      	blx	0xefc <malloc@plt>      @ imm = #-0x414
+    1312:      	add	r1, sp, #0x30
+    1314:      	mov	r2, r8
+    1316:      	str.w	r0, [r1, r9, lsl #2]
+    131a:      	mov	r1, r4
+    131c:      	blx	0xf98 <__aeabi_memcpy@plt> @ imm = #-0x388
+    1320:      	str.w	r8, [r10, r9, lsl #2]
+    1324:      	add.w	r9, r9, #0x1
+    1328:      	adds	r6, #0x1e
+    132a:      	cmp	r9, r5
+    132c:      	blt	0x12fc <init_sound+0x5c> @ imm = #-0x34
+    132e:      	movs	r0, #0x0
+    1330:      	add	r1, sp, #0x8
+    1332:      	str	r0, [sp, #0x4]
+    1334:      	add	r0, sp, #0x30
+    1336:      	add	r2, sp, #0x4
+    1338:      	blx	0xfa4 <combine_pcm@plt> @ imm = #-0x398
+    133c:      	ldrd	r4, r1, [sp]
+    1340:      	mov	r2, r4
+    1342:      	blx	0xfb0 <pcmToWav@plt>    @ imm = #-0x394
+    1346:      	adr	r0, #52 <init_sound+0xb7>
+    1348:      	sub.w	r1, r7, #0x52
+    134c:      	add	r2, sp, #0x184
+    134e:      	mov	r3, r4
+    1350:      	blx	0xec0 <printf@plt>      @ imm = #-0x494
+    1354:      	b	0x135c <init_sound+0xbc> @ imm = #0x4
+    1356:      	adr	r0, #88 <init_sound+0xd0>
+    1358:      	blx	0xec0 <printf@plt>      @ imm = #-0x49c
+    135c:      	ldr	r0, [pc, #0x68]         @ 0x13c8 <init_sound+0x128>
+    135e:      	ldr	r1, [sp, #0x1e8]
+    1360:      	add	r0, pc
+    1362:      	ldr	r0, [r0]
+    1364:      	ldr	r0, [r0]
+    1366:      	subs	r0, r0, r1
+    1368:      	ittt	eq
+    136a:      	addeq	sp, #0x1ec
+    136c:      	popeq.w	{r8, r9, r10, r11}
+    1370:      	popeq	{r4, r5, r6, r7, pc}
+    1372:      	blx	0xf5c <__stack_chk_fail@plt> @ imm = #-0x418
+    1376:      	nop
+    1378:      	ldrb	r6, [r3, r1]
+    137a:      	movs	r0, r0
+    137c:      	ldr	r3, [r6, #0x74]
+    137e:      	ldr	r5, [r6, #0x64]
+    1380:      	movs	r0, #0x64
+    1382:      	ldr	r5, [r4, #0x64]
+    1384:      	ldr	r3, [r4, #0x74]
+    1386:      	str	r4, [r4, #0x54]
+    1388:      	strh	r0, [r4, r4]
+    138a:      	ldr	r1, [pc, #0x14c]        @ 0x14d8 <encodessid+0x10c>
+    138c:      	subs	r2, #0x44
+    138e:      	strb	r5, [r4, #0xc]
+    1390:      	str	r0, [r4, r0]
+    1392:      	add	r7, r10
+    1394:      	movs	r5, #0x3a
+    1396:      	movs	r0, #0x73
+    1398:      	ldr	r4, [r6, #0x74]
+    139a:      	str	r0, [r4, #0x60]
+    139c:      	ldr	r1, [r5, #0x44]
+    139e:      	subs	r2, #0x65
+    13a0:      	strb	r5, [r4, #0xc]
+    13a2:      	strb	r0, [r4, #0xc]
+    13a4:      	str	r5, [r6, #0x34]
+    13a6:      	str	r3, [r4, #0x54]
+    13a8:      	strb	r3, [r6, #0xd]
+    13aa:      	lsrs	r1, r4, #0x8
+    13ac:      	movs	r0, r0
+    13ae:      	movs	r0, r0
+    13b0:      	ldr	r5, [r4, #0x64]
+    13b2:      	ldr	r3, [r4, #0x74]
+    13b4:      	str	r4, [r4, #0x54]
+    13b6:      	ldrsh	r2, [r6, r5]
+    13b8:      	ldr	r4, [r6, #0x74]
+    13ba:      	strb	r7, [r3, #0x1]
+    13bc:      	ldr	r3, [r4, #0x54]
+    13be:      	str	r0, [r4, #0x50]
+    13c0:      	strb	r2, [r6, #0x9]
+    13c2:      	strb	r7, [r5, #0x9]
+    13c4:      	movs	r0, r0
+    13c6:      	movs	r0, r0
+    13c8:      	ldrh	r4, [r6, r6]
+    13ca:      	movs	r0, r0
 
 000013cc <encodessid>:
-    13cc:      	svcge	#0x3b5f0
-    13d0:      	svceq	#0xe92d
-    13d4:      	<unknown>
-    13d8:      	andls	r4, r3, #5832704
-    13dc:      	ldrbtmi	r4, [r8], #-1548
-    13e0:      	stmdavs	r0, {r11, sp, lr}
-    13e4:      	qsub16mi	r9, r8, r10
-    13e8:      	stcl	p7, c15, [r8, #1020]!
-    13ec:      	<unknown>
-    13f0:      	stclge	p4, c9, [r1], #-0
-    13f4:      	qsub16mi	r4, r11, r9
-    13f8:      	<unknown>
-    13fc:      	strtmi	lr, [r0], -r6, ror #27
-    1400:      	ldcl	p7, c15, [r12, #1020]
-    1404:      	<unknown>
-    1408:      	<unknown>
-    140c:      	stmdbmi	lr, {r1, r2, r5, r6, sp, lr} ^
-    1410:      	<unknown>
-    1414:      	<unknown>
-    1418:      	ldrbtmi	r7, [r9], #-2192
-    141c:      	bl	0x8562c                 @ imm = #0x84208
-    1420:      	andhs	r7, r1, #208, #20
-    1424:      	addeq	lr, r10, r10, lsl #22
-    1428:      	bl	0xfe952d88              @ imm = #-0x16ae6a8
-    142c:      	strbmi	r0, [r0], -r0, asr #8
-    1430:      	svclt	#0x182c00
-    1434:      	cdpne	p6, #0x7, c3, c3, c1, #0x0
-    1438:      	stcl	p7, c15, [r6, #1020]
-    143c:      	bleq	0xfee3d878              @ imm = #-0x11c3bcc
-    1440:      	ldrbmi	r4, [r8], -r1, asr #12
-    1444:      	ldc	p7, c15, [r0, #1020]
-    1448:      	blle	0x108c878               @ imm = #0x108b428
-    144c:      	strmi	lr, [r1], -sp, asr #19
-    1450:      	streq	pc, [r10], #-267
-    1454:      	ldcge	p14, c10, [r5, #-48]
-    1458:      	ldmdbeq	r2, {r0, r2, r3, r8, r12, sp, lr, pc}
-    145c:      	stmdaeq	r0, {r0, r1, r2, r3, r6, r12, sp, lr, pc}
-    1460:      	shsaxmi	r4, r1, r8
-    1464:      	<unknown>
-    1468:      	andhi	r8, r8, r0, lsl #16
-    146c:      	<unknown>
-    1470:      	qasxmi	r0, r8, r10
-    1474:      	<unknown>
-    1478:      	usub16mi	lr, r8, r8
-    147c:      	<unknown>
-    1480:      	ldmdbmi	r5!, {r2, r4, r5, r6, r8, r10, r11, sp, lr, pc}
-    1484:      	strbmi	r4, [r2], -r8, asr #12
-    1488:      	ldrbtmi	r4, [r9], #-1587
-    148c:      	ldc	p7, c15, [r12, #1020]
-    1490:      	<unknown>
-    1494:      	swphs	lr, r4, [r0]
-    1498:      	blle	0x1cb4a4                @ imm = #0x1ca004
-    149c:      	andseq	pc, r2, #1073741827
-    14a0:      	bllo	0x7f4f0                 @ imm = #0x7e048
-    14a4:      	blx	0x14cf4b0               @ imm = #0x14ce004
-    14a8:      	mvnsle	pc, r1, lsl #3
-    14ac:      	bl	0xff2123d8              @ imm = #-0xdef0dc
-    14b0:      	bls	0xc54d8                 @ imm = #0xc4020
-    14b4:      	stmdbmi	r9!, {r0, r1, r3, r6, r7, r9, r12, sp, pc}
-    14b8:      	subeq	lr, r0, r2, lsl #22
-    14bc:      	ldrbtmi	r4, [r9], #-1610
-    14c0:      	stc	p7, c15, [r2, #1020]
-    14c4:      	stmdaeq	r1, {r3, r8, r12, sp, lr, pc}
-    14c8:      	ldrdle	r4, r5, [r9, #80]
-    14cc:      	<unknown>
-    14d0:      	<unknown>
-    14d4:      	<unknown>
-    14d8:      	<unknown>
-    14dc:      	blge	0xb8252c                @ imm = #0xb81048
-    14e0:      	ldrbtmi	r4, [r9], #-1618
-    14e4:      	<unknown>
-    14e8:      	qsub16mi	lr, r0, r0
-    14ec:      	stcl	p7, c15, [r6, #-1020]!
-    14f0:      	blle	0x2cb4fc                @ imm = #0x2ca004
-    14f4:      	andseq	pc, r2, #1073741827
-    14f8:      	<unknown>
-    14fc:      	stmdalo	r1, {r0, r8, r9, r11, r12, sp}
-    1500:      	<unknown>
-    1504:      	bicmi	sp, r8, #1073741886
-    1508:      	and	r11, r0, r3, asr #5
-    150c:      	ldmdbmi	r0, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sp}
-    1510:      	andne	lr, r10, r10, asr #23
-    1514:      	ldrbtmi	r9, [r9], #-2563
-    1518:      	subeq	lr, r0, r2, lsl #22
-    151c:      	andseq	pc, r2, #1073741827
-    1520:      	ldcl	p7, c15, [r2, #-1020]
-    1524:      	ldmdbls	r10!, {r0, r1, r3, r11, lr} ^
-    1528:      	stmdavs	r0, {r3, r4, r5, r6, r10, lr}
-    152c:      	bne	0x101b534               @ imm = #0x101a000
-    1530:      	ldrtmi	r11, [r0], -r1, lsl #30
-    1534:      	pop	{r0, r1, r3, r4, r5, r6, r12, sp, pc}
-    1538:      	ldcllt	p15, c0, [r0, #0]!
-    153c:      	stc	p7, c15, [lr, #-1020]
-    1540:      	andeq	r5, r0, r6, lsr r11
-    1544:      	andeq	r4, r0, r8, asr #5
-    1548:      	andeq	r4, r0, r12, lsr #5
-    154c:      	andeq	r4, r0, pc, ror #3
-    1550:      	andeq	r4, r0, r2, asr #3
-    1554:      	andeq	r5, r0, r12, ror #19
-    1558:      	andeq	r4, r0, r7, asr #4
-    155c:      	andeq	r4, r0, r10, lsl r2
+    13cc:      	push	{r4, r5, r6, r7, lr}
+    13ce:      	add	r7, sp, #0xc
+    13d0:      	push.w	{r8, r9, r10, r11}
+    13d4:      	sub	sp, #0x1ec
+    13d6:      	mov	r5, r0
+    13d8:      	ldr	r0, [pc, #0x164]        @ 0x1540 <encodessid+0x174>
+    13da:      	str	r2, [sp, #0xc]
+    13dc:      	mov	r4, r1
+    13de:      	add	r0, pc
+    13e0:      	ldr	r0, [r0]
+    13e2:      	ldr	r0, [r0]
+    13e4:      	str	r0, [sp, #0x1e8]
+    13e6:      	mov	r0, r5
+    13e8:      	blx	0xfbc <strlen@plt>      @ imm = #-0x430
+    13ec:      	ldr	r1, [pc, #0x154]        @ 0x1544 <encodessid+0x178>
+    13ee:      	mov	r2, r0
+    13f0:      	str	r4, [sp]
+    13f2:      	add	r4, sp, #0x184
+    13f4:      	add	r1, pc
+    13f6:      	mov	r3, r5
+    13f8:      	mov	r0, r4
+    13fa:      	blx	0xfc8 <sprintf@plt>     @ imm = #-0x434
+    13fe:      	mov	r0, r4
+    1400:      	blx	0xfbc <strlen@plt>      @ imm = #-0x448
+    1404:      	adds	r5, r0, #0x2
+    1406:      	movw	r0, #0x6667
+    140a:      	movt	r0, #0x6666
+    140e:      	ldr	r1, [pc, #0x138]        @ 0x1548 <encodessid+0x17c>
+    1410:      	smmul	r0, r5, r0
+    1414:      	str	r4, [sp]
+    1416:      	add.w	r8, sp, #0x120
+    141a:      	add	r1, pc
+    141c:      	asrs	r2, r0, #0x2
+    141e:      	add.w	r10, r2, r0, lsr #31
+    1422:      	movs	r2, #0x1
+    1424:      	add.w	r0, r10, r10, lsl #2
+    1428:      	mov	r6, r10
+    142a:      	sub.w	r4, r5, r0, lsl #1
+    142e:      	mov	r0, r8
+    1430:      	cmp	r4, #0x0
+    1432:      	it	ne
+    1434:      	addne	r6, #0x1
+    1436:      	subs	r3, r6, #0x1
+    1438:      	blx	0xfc8 <sprintf@plt>     @ imm = #-0x474
+    143c:      	add.w	r11, sp, #0xb8
+    1440:      	mov	r1, r8
+    1442:      	mov	r0, r11
+    1444:      	blx	0xf68 <strcpy@plt>      @ imm = #-0x4e0
+    1448:      	cmp	r5, #0xa
+    144a:      	blt	0x14d2 <encodessid+0x106> @ imm = #0x84
+    144c:      	strd	r4, r6, [sp, #4]
+    1450:      	add.w	r4, r11, #0xa
+    1454:      	add	r6, sp, #0x30
+    1456:      	add	r5, sp, #0x54
+    1458:      	add.w	r9, sp, #0x12
+    145c:      	mov.w	r8, #0x0
+    1460:      	mov	r0, r11
+    1462:      	mov	r1, r6
+    1464:      	ldm	r0!, {r2, r3}
+    1466:      	stm	r1!, {r2, r3}
+    1468:      	ldrh	r0, [r0]
+    146a:      	strh	r0, [r1]
+    146c:      	movs	r0, #0x0
+    146e:      	strb.w	r0, [sp, #0x3a]
+    1472:      	mov	r0, r5
+    1474:      	mov	r1, r4
+    1476:      	blx	0xf68 <strcpy@plt>      @ imm = #-0x510
+    147a:      	mov	r0, r11
+    147c:      	mov	r1, r5
+    147e:      	blx	0xf68 <strcpy@plt>      @ imm = #-0x518
+    1482:      	ldr	r1, [pc, #0xd4]         @ 0x1558 <encodessid+0x18c>
+    1484:      	mov	r0, r9
+    1486:      	mov	r2, r8
+    1488:      	mov	r3, r6
+    148a:      	add	r1, pc
+    148c:      	blx	0xfc8 <sprintf@plt>     @ imm = #-0x4c8
+    1490:      	mov	r0, r9
+    1492:      	blx	0xfbc <strlen@plt>      @ imm = #-0x4d8
+    1496:      	movs	r1, #0x0
+    1498:      	cmp	r0, #0x1
+    149a:      	blt	0x14ac <encodessid+0xe0> @ imm = #0xe
+    149c:      	add.w	r2, sp, #0x12
+    14a0:      	ldrb	r3, [r2], #1
+    14a4:      	subs	r0, #0x1
+    14a6:      	uxtab	r1, r3, r1
+    14aa:      	bne	0x14a0 <encodessid+0xd4> @ imm = #-0xe
+    14ac:      	mvns	r1, r1
+    14ae:      	rsb	r0, r8, r8, lsl #4
+    14b2:      	ldr	r2, [sp, #0xc]
+    14b4:      	uxtb	r3, r1
+    14b6:      	ldr	r1, [pc, #0xa4]         @ 0x155c <encodessid+0x190>
+    14b8:      	add.w	r0, r2, r0, lsl #1
+    14bc:      	mov	r2, r9
+    14be:      	add	r1, pc
+    14c0:      	blx	0xfc8 <sprintf@plt>     @ imm = #-0x4fc
+    14c4:      	add.w	r8, r8, #0x1
+    14c8:      	cmp	r8, r10
+    14ca:      	bne	0x1460 <encodessid+0x94> @ imm = #-0x6e
+    14cc:      	ldrd	r4, r6, [sp, #4]
+    14d0:      	b	0x14d6 <encodessid+0x10a> @ imm = #0x2
+    14d2:      	mov.w	r10, #0x0
+    14d6:      	cbz	r4, 0x1524 <encodessid+0x158> @ imm = #0x4a
+    14d8:      	ldr	r1, [pc, #0x70]         @ 0x154c <encodessid+0x180>
+    14da:      	add.w	r4, sp, #0x12
+    14de:      	add	r3, sp, #0xb8
+    14e0:      	mov	r2, r10
+    14e2:      	add	r1, pc
+    14e4:      	mov	r0, r4
+    14e6:      	blx	0xfc8 <sprintf@plt>     @ imm = #-0x520
+    14ea:      	mov	r0, r4
+    14ec:      	blx	0xfbc <strlen@plt>      @ imm = #-0x534
+    14f0:      	cmp	r0, #0x1
+    14f2:      	blt	0x150c <encodessid+0x140> @ imm = #0x16
+    14f4:      	add.w	r2, sp, #0x12
+    14f8:      	movs	r1, #0x0
+    14fa:      	ldrb	r3, [r2], #1
+    14fe:      	subs	r0, #0x1
+    1500:      	uxtab	r1, r3, r1
+    1504:      	bne	0x14fa <encodessid+0x12e> @ imm = #-0xe
+    1506:      	mvns	r0, r1
+    1508:      	uxtb	r3, r0
+    150a:      	b	0x150e <encodessid+0x142> @ imm = #0x0
+    150c:      	movs	r3, #0xff
+    150e:      	ldr	r1, [pc, #0x40]         @ 0x1550 <encodessid+0x184>
+    1510:      	rsb	r0, r10, r10, lsl #4
+    1514:      	ldr	r2, [sp, #0xc]
+    1516:      	add	r1, pc
+    1518:      	add.w	r0, r2, r0, lsl #1
+    151c:      	add.w	r2, sp, #0x12
+    1520:      	blx	0xfc8 <sprintf@plt>     @ imm = #-0x55c
+    1524:      	ldr	r0, [pc, #0x2c]         @ 0x1554 <encodessid+0x188>
+    1526:      	ldr	r1, [sp, #0x1e8]
+    1528:      	add	r0, pc
+    152a:      	ldr	r0, [r0]
+    152c:      	ldr	r0, [r0]
+    152e:      	subs	r0, r0, r1
+    1530:      	itttt	eq
+    1532:      	moveq	r0, r6
+    1534:      	addeq	sp, #0x1ec
+    1536:      	popeq.w	{r8, r9, r10, r11}
+    153a:      	popeq	{r4, r5, r6, r7, pc}
+    153c:      	blx	0xf5c <__stack_chk_fail@plt> @ imm = #-0x5e4
+    1540:      	ldrh	r6, [r6, r4]
+    1542:      	movs	r0, r0
+    1544:      	cmn	r0, r1
+    1546:      	movs	r0, r0
+    1548:      	cmp	r4, r5
+    154a:      	movs	r0, r0
+    154c:      	rors	r7, r5
+    154e:      	movs	r0, r0
+    1550:      	rors	r2, r0
+    1552:      	movs	r0, r0
+    1554:      	ldr	r4, [r5, r7]
+    1556:      	movs	r0, r0
+    1558:      	rsbs	r7, r0, #0
+    155a:      	movs	r0, r0
+    155c:      	tst	r2, r3
+    155e:      	movs	r0, r0
 
 00001560 <encoder_to_pcm>:
-    1560:      	svcge	#0x3b5f0
-    1564:      	svceq	#0xe92d
-    1568:      	ldcvs	p5, c15, [r10, #692]
-    156c:      	strmi	r11, [r6], -r1, lsl #1
-    1570:      	strmi	r4, [r8], r0, asr #16
-    1574:      	stmdavs	r0, {r3, r4, r5, r6, r10, lr}
-    1578:      	<unknown>
-    157c:      	<unknown>
-    1580:      	strdls	r4, r5, [r3], -r10
-    1584:      	andls	r2, r2, r0, lsl #1
-    1588:      	andls	r2, r4, r1
-    158c:      	andls	r2, r5, sp
-    1590:      	stmib	sp, {sp} ^
-    1594:      	stmdage	r2, {r1, r2}
-    1598:      	stc	p7, c15, [r4], #1020
-    159c:      	<unknown>
-    15a0:      	suble	r0, r11, r0, lsl #30
-    15a4:      	<unknown>
-    15a8:      	strmi	lr, [r5], -r4, lsr #25
-    15ac:      	stc	p7, c15, [r6], #1020
-    15b0:      	<unknown>
-    15b4:      	strbmi	sp, [r8], -r5, asr #32
-    15b8:      	<unknown>
-    15bc:      	strhlo	lr, [r1], -lr
-    15c0:      	<unknown>
-    15c4:      	<unknown>
-    15c8:      	<unknown>
-    15cc:      	strhs	r0, [r0], -r0, lsl #20
-    15d0:      	stmdaeq	r0, {r0, r1, r2, r3, r6, r12, sp, lr, pc}
-    15d4:      	<unknown>
-    15d8:      	<unknown>
-    15dc:      	strmi	lr, [r6], -r2, lsr #25
-    15e0:      	<unknown>
-    15e4:      	strtmi	lr, [r1], -r12, lsl #25
-    15e8:      	<unknown>
-    15ec:      	<unknown>
-    15f0:      	strtmi	lr, [r10], #3284
-    15f4:      	stmdaeq	r1, {r3, r8, r12, sp, lr, pc}
-    15f8:      	svclt	#0x181c70
-    15fc:      	mvnle	r2, r1, lsl #28
-    1600:      	<unknown>
-    1604:      	<unknown>
-    1608:      	andls	r0, r1, r1, lsl #30
-    160c:      	<unknown>
-    1610:      	stmdbeq	r0, {r0, r1, r2, r3, r6, r12, sp, lr, pc}
-    1614:      	eormi	pc, r9, r11, asr r8
-    1618:      	qasxmi	r4, r10, r0
-    161c:      	<unknown>
-    1620:      	<unknown>
-    1624:      	ldcl	p7, c15, [r6], {255}
-    1628:      	stmdbeq	r1, {r0, r3, r8, r12, sp, lr, pc}
-    162c:      	strbmi	r4, [r1, #0x42e]
-    1630:      	stmdals	r0, {r4, r5, r6, r7, r8, r12, lr, pc}
-    1634:      	andge	pc, r0, r0, asr #17
-    1638:      	and	r9, r10, r1, lsl #16
-    163c:      	ldrbtmi	r4, [r8], #-2064
-    1640:      	stmdami	lr, {r2, sp, lr, pc}
-    1644:      	and	r4, r1, r8, ror r4
-    1648:      	ldrbtmi	r4, [r8], #-2059
-    164c:      	stc	p7, c15, [r0], {255}
-    1650:      	stmdbmi	r12, {sp}
-    1654:      	stmdavs	r10, {r0, r3, r4, r5, r6, r10, lr}
-    1658:      	stcne	p8, c15, [r0], #-348
-    165c:      	bne	0x145b6ac               @ imm = #0x145a048
-    1660:      	<unknown>
-    1664:      	mullt	r1, r10, sp
-    1668:      	svceq	#0xe8bd
-    166c:      	<unknown>
-    1670:      	svclt	#0xec76
-    1674:      	andeq	r5, r0, r0, lsr #19
-    1678:      	andeq	r4, r0, r2, lsl r1
-    167c:      	andeq	r4, r0, r8, lsr r1
-    1680:      	andeq	r4, r0, lr, asr r1
-    1684:      	andeq	r5, r0, r0, asr #17
+    1560:      	push	{r4, r5, r6, r7, lr}
+    1562:      	add	r7, sp, #0xc
+    1564:      	push.w	{r8, r9, r10, r11}
+    1568:      	sub.w	sp, sp, #0x4d0
+    156c:      	sub	sp, #0x4
+    156e:      	mov	r6, r0
+    1570:      	ldr	r0, [pc, #0x100]        @ 0x1674 <encoder_to_pcm+0x114>
+    1572:      	mov	r8, r1
+    1574:      	add	r0, pc
+    1576:      	ldr	r0, [r0]
+    1578:      	ldr	r0, [r0]
+    157a:      	str	r0, [r7, #-32]
+    157e:      	mov.w	r0, #0x7d00
+    1582:      	str	r0, [sp, #0xc]
+    1584:      	movs	r0, #0x80
+    1586:      	str	r0, [sp, #0x8]
+    1588:      	movs	r0, #0x1
+    158a:      	str	r0, [sp, #0x10]
+    158c:      	movs	r0, #0xd
+    158e:      	str	r0, [sp, #0x14]
+    1590:      	movs	r0, #0x0
+    1592:      	strd	r0, r0, [sp, #24]
+    1596:      	add	r0, sp, #0x8
+    1598:      	blx	0xee4 <encoder_create@plt> @ imm = #-0x6b8
+    159c:      	mov	r9, r0
+    159e:      	cmp.w	r9, #0x0
+    15a2:      	beq	0x163c <encoder_to_pcm+0xdc> @ imm = #0x96
+    15a4:      	mov	r0, r9
+    15a6:      	blx	0xef0 <encoder_getoutsize@plt> @ imm = #-0x6b8
+    15aa:      	mov	r5, r0
+    15ac:      	blx	0xefc <malloc@plt>      @ imm = #-0x6b4
+    15b0:      	mov	r4, r0
+    15b2:      	cmp	r4, #0x0
+    15b4:      	beq	0x1642 <encoder_to_pcm+0xe2> @ imm = #0x8a
+    15b6:      	mov	r0, r9
+    15b8:      	mov	r1, r6
+    15ba:      	blx	0xf38 <encoder_setinput@plt> @ imm = #-0x684
+    15be:      	adds	r0, #0x1
+    15c0:      	beq	0x1648 <encoder_to_pcm+0xe8> @ imm = #0x84
+    15c2:      	add.w	r11, sp, #0x20
+    15c6:      	str.w	r8, [sp]
+    15ca:      	mov.w	r10, #0x0
+    15ce:      	movs	r6, #0x0
+    15d0:      	mov.w	r8, #0x0
+    15d4:      	b	0x15f8 <encoder_to_pcm+0x98> @ imm = #0x20
+    15d6:      	mov	r0, r9
+    15d8:      	mov	r1, r4
+    15da:      	blx	0xf20 <encoder_getpcm@plt> @ imm = #-0x6bc
+    15de:      	mov	r6, r0
+    15e0:      	mov	r0, r5
+    15e2:      	blx	0xefc <malloc@plt>      @ imm = #-0x6e8
+    15e6:      	mov	r1, r4
+    15e8:      	mov	r2, r5
+    15ea:      	str.w	r0, [r11, r8, lsl #2]
+    15ee:      	blx	0xf98 <__aeabi_memcpy@plt> @ imm = #-0x658
+    15f2:      	add	r10, r5
+    15f4:      	add.w	r8, r8, #0x1
+    15f8:      	adds	r0, r6, #0x1
+    15fa:      	it	ne
+    15fc:      	cmpne	r6, #0x1
+    15fe:      	bne	0x15d6 <encoder_to_pcm+0x76> @ imm = #-0x2c
+    1600:      	mov	r0, r10
+    1602:      	blx	0xefc <malloc@plt>      @ imm = #-0x708
+    1606:      	cmp.w	r8, #0x1
+    160a:      	str	r0, [sp, #0x4]
+    160c:      	blt	0x1632 <encoder_to_pcm+0xd2> @ imm = #0x22
+    160e:      	ldr	r6, [sp, #0x4]
+    1610:      	mov.w	r9, #0x0
+    1614:      	ldr.w	r4, [r11, r9, lsl #2]
+    1618:      	mov	r0, r6
+    161a:      	mov	r2, r5
+    161c:      	mov	r1, r4
+    161e:      	blx	0xf98 <__aeabi_memcpy@plt> @ imm = #-0x688
+    1622:      	mov	r0, r4
+    1624:      	blx	0xfd4 <free@plt>        @ imm = #-0x654
+    1628:      	add.w	r9, r9, #0x1
+    162c:      	add	r6, r5
+    162e:      	cmp	r9, r8
+    1630:      	bne	0x1614 <encoder_to_pcm+0xb4> @ imm = #-0x20
+    1632:      	ldr	r0, [sp]
+    1634:      	str.w	r10, [r0]
+    1638:      	ldr	r0, [sp, #0x4]
+    163a:      	b	0x1652 <encoder_to_pcm+0xf2> @ imm = #0x14
+    163c:      	ldr	r0, [pc, #0x40]         @ 0x1680 <encoder_to_pcm+0x120>
+    163e:      	add	r0, pc
+    1640:      	b	0x164c <encoder_to_pcm+0xec> @ imm = #0x8
+    1642:      	ldr	r0, [pc, #0x38]         @ 0x167c <encoder_to_pcm+0x11c>
+    1644:      	add	r0, pc
+    1646:      	b	0x164c <encoder_to_pcm+0xec> @ imm = #0x2
+    1648:      	ldr	r0, [pc, #0x2c]         @ 0x1678 <encoder_to_pcm+0x118>
+    164a:      	add	r0, pc
+    164c:      	blx	0xf50 <puts@plt>        @ imm = #-0x700
+    1650:      	movs	r0, #0x0
+    1652:      	ldr	r1, [pc, #0x30]         @ 0x1684 <encoder_to_pcm+0x124>
+    1654:      	add	r1, pc
+    1656:      	ldr	r2, [r1]
+    1658:      	ldr	r1, [r7, #-32]
+    165c:      	ldr	r2, [r2]
+    165e:      	subs	r1, r2, r1
+    1660:      	itttt	eq
+    1662:      	addeq.w	sp, sp, #0x4d0
+    1666:      	addeq	sp, #0x4
+    1668:      	popeq.w	{r8, r9, r10, r11}
+    166c:      	popeq	{r4, r5, r6, r7, pc}
+    166e:      	blx	0xf5c <__stack_chk_fail@plt> @ imm = #-0x714
+    1672:      	nop
+    1674:      	ldr	r0, [r4, r6]
+    1676:      	movs	r0, r0
+    1678:      	asrs	r2, r2
+    167a:      	movs	r0, r0
+    167c:      	asrs	r0, r7
+    167e:      	movs	r0, r0
+    1680:      	adcs	r6, r3
+    1682:      	movs	r0, r0
+    1684:      	ldr	r0, [r0, r3]
+    1686:      	movs	r0, r0
 
 00001688 <combine_pcm>:
-    1688:      	svcge	#0x3b5f0
-    168c:      	svceq	#0xe92d
-    1690:      	strmi	r11, [r11], r1, lsl #1
-    1694:      	ldrmi	r4, [r0], r1, lsl #13
-    1698:      	andhs	r2, r0, r0, lsl #2
-    169c:      	eorhs	pc, r1, r11, asr r8
-    16a0:      	ldrmi	r11, [r0], #-290
-    16a4:      	stmdbhs	r9, {r1, r3, r6, r10, r11, r12}
-    16a8:      	blle	0xffdd2ef4              @ imm = #-0x22e7bc
-    16ac:      	stc	p7, c15, [r6], #-1020
-    16b0:      	strhs	r4, [r0, #-0x682]
-    16b4:      	<unknown>
-    16b8:      	cmplt	lr, r5, lsr #32
-    16bc:      	eorne	pc, r5, r9, asr r8
-    16c0:      	andeq	lr, r4, r10, lsl #22
-    16c4:      	<unknown>
-    16c8:      	stclne	p12, c14, [r8], #-416
-    16cc:      	stchs	p4, c4, [r9, #-208]
-    16d0:      	blle	0xffc12eec              @ imm = #-0x3ee7ec
-    16d4:      	andmi	pc, r0, r8, asr #17
-    16d8:      	andlt	r4, r1, r0, asr r6
-    16dc:      	svceq	#0xe8bd
-    16e0:      	strdeq	r11, r12, [r0], -r0
+    1688:      	push	{r4, r5, r6, r7, lr}
+    168a:      	add	r7, sp, #0xc
+    168c:      	push.w	{r8, r9, r10, r11}
+    1690:      	sub	sp, #0x4
+    1692:      	mov	r11, r1
+    1694:      	mov	r9, r0
+    1696:      	mov	r8, r2
+    1698:      	movs	r1, #0x0
+    169a:      	movs	r0, #0x0
+    169c:      	ldr.w	r2, [r11, r1, lsl #2]
+    16a0:      	cbz	r2, 0x16ac <combine_pcm+0x24> @ imm = #0x8
+    16a2:      	add	r0, r2
+    16a4:      	adds	r2, r1, #0x1
+    16a6:      	cmp	r1, #0x9
+    16a8:      	mov	r1, r2
+    16aa:      	blt	0x169c <combine_pcm+0x14> @ imm = #-0x12
+    16ac:      	blx	0xefc <malloc@plt>      @ imm = #-0x7b4
+    16b0:      	mov	r10, r0
+    16b2:      	movs	r5, #0x0
+    16b4:      	movs	r4, #0x0
+    16b6:      	ldr.w	r6, [r11, r5, lsl #2]
+    16ba:      	cbz	r6, 0x16d4 <combine_pcm+0x4c> @ imm = #0x16
+    16bc:      	ldr.w	r1, [r9, r5, lsl #2]
+    16c0:      	add.w	r0, r10, r4
+    16c4:      	mov	r2, r6
+    16c6:      	blx	0xf98 <__aeabi_memcpy@plt> @ imm = #-0x730
+    16ca:      	adds	r0, r5, #0x1
+    16cc:      	add	r4, r6
+    16ce:      	cmp	r5, #0x9
+    16d0:      	mov	r5, r0
+    16d2:      	blt	0x16b6 <combine_pcm+0x2e> @ imm = #-0x20
+    16d4:      	str.w	r4, [r8]
+    16d8:      	mov	r0, r10
+    16da:      	add	sp, #0x4
+    16dc:      	pop.w	{r8, r9, r10, r11}
+    16e0:      	pop	{r4, r5, r6, r7, pc}
+    16e2:      	movs	r0, r0
 
 000016e4 <pcmToWav>:
-    16e4:      	svcge	#0x3b5f0
-    16e8:      	bleq	0x3bba4                 @ imm = #0x3a4b4
-    16ec:      	<unknown>
-    16f0:      	strmi	r0, [r1], r12, lsr #10
-    16f4:      	qadd8mi	r4, r8, r0
-    16f8:      	<unknown>
-    16fc:      	<unknown>
-    1700:      	<unknown>
-    1704:      	<unknown>
-    1708:      	rscvs	r4, r0, r10, ror r1
-    170c:      	subsne	pc, r7, r4, asr #4
-    1710:      	subspl	pc, r6, r4, asr #5
-    1714:      	adcvs	r4, r0, r2, lsr r6
-    1718:      	subsne	pc, r2, r4, asr #12
-    171c:      	subvs	pc, r6, r4, asr #5
-    1720:      	<unknown>
-    1724:      	rsbvs	r0, r0, r4, lsr #32
-    1728:      	<unknown>
-    172c:      	andne	pc, r1, pc, asr #32
-    1730:      	<unknown>
-    1734:      	stmib	r4, {r1, r3, r4, r5, r6, r7, lr} ^
-    1738:      	andhs	r0, r2, r6, lsl #2
-    173c:      	andseq	pc, r0, r0, asr #5
-    1740:      	eorvs	r4, r0, #76546048
-    1744:      	rsbne	pc, r4, r6, asr #4
-    1748:      	rsbsne	pc, r4, r6, asr #5
-    174c:      	<unknown>
-    1750:      	adcvs	r0, r6, #44
-    1754:      	stc	p7, c15, [r0], #-1020
-    1758:      	strbmi	r10, [r0], -r10, lsl #2
-    175c:      	bl	0xff6bf760              @ imm = #-0x942004
-    1760:      	strtmi	r4, [r0], -r6, lsl #12
-    1764:      	strtmi	r2, [r10], -r1, lsl #2
-    1768:      	<unknown>
-    176c:      	ldrtmi	lr, [r0], -r0, ror #23
-    1770:      	bl	0xffa3f774              @ imm = #-0x5c2004
-    1774:      	pop	{r5, r9, r10, lr}
-    1778:      	pop	{r8, r9, r11}
-    177c:      	<unknown>
-    1780:      	svclt	#0xbd89
-    1784:      	andeq	r6, r0, r7, ror r2
+    16e4:      	push	{r4, r5, r6, r7, lr}
+    16e6:      	add	r7, sp, #0xc
+    16e8:      	push.w	{r8, r9, r11}
+    16ec:      	mov	r6, r1
+    16ee:      	add.w	r5, r6, #0x2c
+    16f2:      	mov	r9, r0
+    16f4:      	mov	r8, r2
+    16f6:      	mov	r0, r5
+    16f8:      	blx	0xefc <malloc@plt>      @ imm = #-0x800
+    16fc:      	mov	r4, r0
+    16fe:      	movw	r0, #0x6d66
+    1702:      	movt	r0, #0x2074
+    1706:      	mov.w	r1, #0xfa00
+    170a:      	str	r0, [r4, #0xc]
+    170c:      	movw	r0, #0x4157
+    1710:      	movt	r0, #0x4556
+    1714:      	mov	r2, r6
+    1716:      	str	r0, [r4, #0x8]
+    1718:      	movw	r0, #0x4952
+    171c:      	movt	r0, #0x4646
+    1720:      	str	r0, [r4]
+    1722:      	add.w	r0, r6, #0x24
+    1726:      	str	r0, [r4, #0x4]
+    1728:      	movs	r0, #0x10
+    172a:      	str	r0, [r4, #0x10]
+    172c:      	mov.w	r0, #0x10001
+    1730:      	str	r0, [r4, #0x14]
+    1732:      	mov.w	r0, #0x7d00
+    1736:      	strd	r0, r1, [r4, #24]
+    173a:      	movs	r0, #0x2
+    173c:      	movt	r0, #0x10
+    1740:      	mov	r1, r9
+    1742:      	str	r0, [r4, #0x20]
+    1744:      	movw	r0, #0x6164
+    1748:      	movt	r0, #0x6174
+    174c:      	str	r0, [r4, #0x24]
+    174e:      	add.w	r0, r4, #0x2c
+    1752:      	str	r6, [r4, #0x28]
+    1754:      	blx	0xf98 <__aeabi_memcpy@plt> @ imm = #-0x7c0
+    1758:      	adr	r1, #40 <pcmToWav+0x82>
+    175a:      	mov	r0, r8
+    175c:      	blx	0xf14 <fopen@plt>       @ imm = #-0x84c
+    1760:      	mov	r6, r0
+    1762:      	mov	r0, r4
+    1764:      	movs	r1, #0x1
+    1766:      	mov	r2, r5
+    1768:      	mov	r3, r6
+    176a:      	blx	0xf2c <fwrite@plt>      @ imm = #-0x840
+    176e:      	mov	r0, r6
+    1770:      	blx	0xf44 <fclose@plt>      @ imm = #-0x830
+    1774:      	mov	r0, r4
+    1776:      	pop.w	{r8, r9, r11}
+    177a:      	pop.w	{r4, r5, r6, r7, lr}
+    177e:      	b.w	0x5294 <encoder_getpcm+0x1d80> @ imm = #0x3b12
+    1782:      	nop
+    1784:      	str	r7, [r6, #0x24]
+    1786:      	movs	r0, r0
 
 00001888 <checkSum8>:
-    1888:      	stmdbhs	r1, {r9, sp}
-    188c:      	<unknown>
-    1890:      	stmdblo	r1, {r0, r8, r9, r11, r12, sp}
-    1894:      	<unknown>
-    1898:      	sbcslt	sp, r0, #1073741886
-    189c:      	andeq	r4, r0, r0, ror r7
+    1888:      	movs	r2, #0x0
+    188a:      	cmp	r1, #0x1
+    188c:      	blt	0x189a <checkSum8+0x12> @ imm = #0xa
+    188e:      	ldrb	r3, [r0], #1
+    1892:      	subs	r1, #0x1
+    1894:      	uxtab	r2, r3, r2
+    1898:      	bne	0x188e <checkSum8+0x6>  @ imm = #-0xe
+    189a:      	uxtb	r0, r2
+    189c:      	bx	lr
+    189e:      	movs	r0, r0
 
 000018a0 <encodessid1>:
-    18a0:      	svcge	#0x3b5f0
-    18a4:      	svceq	#0xe92d
-    18a8:      	<unknown>
-    18ac:      	ldrmi	r4, [r0], lr, asr #16
-    18b0:      	ldrbtmi	r4, [r8], #-1548
-    18b4:      	stmdavs	r0, {r11, sp, lr}
-    18b8:      	qsub16mi	r9, r8, r10
-    18bc:      	bl	0x1fbf8c0               @ imm = #0x1fbdffc
-    18c0:      	strmi	r4, [r2], -r10, asr #18
-    18c4:      	stclge	p4, c9, [r1], #-0
-    18c8:      	qsub16mi	r4, r11, r9
-    18cc:      	<unknown>
-    18d0:      	qsub16mi	lr, r0, r12
-    18d4:      	bl	0x1cbf8d8               @ imm = #0x1cbdffc
-    18d8:      	<unknown>
-    18dc:      	<unknown>
-    18e0:      	stmdbmi	r3, {r1, r2, r5, r6, sp, lr} ^
-    18e4:      	<unknown>
-    18e8:      	<unknown>
-    18ec:      	ldrbtmi	r7, [r9], #-2448
-    18f0:      	bl	0x85b00                 @ imm = #0x84208
-    18f4:      	andhs	r7, r1, #208, #20
-    18f8:      	addeq	lr, r10, r10, lsl #22
-    18fc:      	bl	0xfe95325c              @ imm = #-0x16ae6a8
-    1900:      	strbmi	r0, [r8], -r0, asr #8
-    1904:      	svclt	#0x182c00
-    1908:      	cdpne	p6, #0x7, c3, c3, c1, #0x0
-    190c:      	bl	0x173f910               @ imm = #0x173dffc
-    1910:      	bleq	0xfee3dd4c              @ imm = #-0x11c3bcc
-    1914:      	ldrbmi	r4, [r8], -r9, asr #12
-    1918:      	bl	0x9bf91c                @ imm = #0x9bdffc
-    191c:      	stmdbeq	r0, {r0, r1, r2, r3, r6, r12, sp, lr, pc}
-    1920:      	blle	0xb4cd50                @ imm = #0xb4b428
-    1924:      	strmi	lr, [r1], -sp, asr #19
-    1928:      	streq	pc, [r10, #-0x10b]
-    192c:      	<unknown>
-    1930:      	andhi	pc, r12, sp, asr #17
-    1934:      	<unknown>
-    1938:      	ldrbmi	r0, [r9], -r0, lsl #16
-    193c:      	stmdbgt	r12, {r4, r5, r9, r10, lr}
-    1940:      	stmdahi	r9, {r2, r3, lr, pc}
-    1944:      	andhs	r8, r0, r1
-    1948:      	eorseq	pc, r10, sp, lsl #17
-    194c:      	strtmi	r4, [r9], -r0, lsr #12
-    1950:      	bl	0x2bf954                @ imm = #0x2bdffc
-    1954:      	qsaxmi	r4, r1, r8
-    1958:      	bl	0x1bf95c                @ imm = #0x1bdffc
-    195c:      	strbmi	r4, [r8], -r8, lsr #18
-    1960:      	ldrtmi	r4, [r3], -r2, asr #12
-    1964:      	<unknown>
-    1968:      	<unknown>
-    196c:      	<unknown>
-    1970:      	strbmi	r0, [r2, #0x91e]
-    1974:      	<unknown>
-    1978:      	ldrbmi	r0, [r1], r4, lsl #16
-    197c:      	<unknown>
-    1980:      	ldmdbmi	r12, {r2, r5, r8, r9, r12, sp, pc}
-    1984:      	ldreq	pc, [r2, #-0x10d]
-    1988:      	strbmi	r10, [r10], -lr, lsr #22
-    198c:      	qsub16mi	r4, r8, r9
-    1990:      	bl	0x6bf994                @ imm = #0x6bdffc
-    1994:      	<unknown>
-    1998:      	stmdahs	r1, {r1, r4, r8, r9, r11, sp, lr, pc}
-    199c:      	<unknown>
-    19a0:      	<unknown>
-    19a4:      	bllo	0x7f9f4                 @ imm = #0x7e048
-    19a8:      	blx	0x14cf9b4               @ imm = #0x14ce004
-    19ac:      	mvnsle	pc, r1, lsl #3
-    19b0:      	sbclt	r4, r3, #200, #6
-    19b4:      	<unknown>
-    19b8:      	bl	0xff253dfc              @ imm = #-0xdadbc4
-    19bc:      	<unknown>
-    19c0:      	ldrbtmi	r0, [r9], #-530
-    19c4:      	subeq	lr, r0, r8, lsl #22
-    19c8:      	b	0xfffbf9cc              @ imm = #-0x42004
-    19cc:      	ldmdbls	r10!, {r0, r1, r3, r11, lr} ^
-    19d0:      	stmdavs	r0, {r3, r4, r5, r6, r10, lr}
-    19d4:      	bne	0x101b9dc               @ imm = #0x101a000
-    19d8:      	ldrtmi	r11, [r0], -r1, lsl #30
-    19dc:      	pop	{r0, r1, r3, r4, r5, r6, r12, sp, pc}
-    19e0:      	ldcllt	p15, c0, [r0, #0]!
-    19e4:      	b	0xfeebf9e8              @ imm = #-0x1142004
-    19e8:      	andeq	r5, r0, r2, ror #12
-    19ec:      	strdeq	r3, r4, [r0], -r4
-    19f0:      	ldrdeq	r3, r4, [r0], -r8
-    19f4:      	andeq	r3, r0, r5, asr #26
-    19f8:      	andeq	r3, r0, r6, lsl sp
-    19fc:      	andeq	r5, r0, r4, asr #10
-    1a00:      	andeq	r3, r0, sp, ror #26
+    18a0:      	push	{r4, r5, r6, r7, lr}
+    18a2:      	add	r7, sp, #0xc
+    18a4:      	push.w	{r8, r9, r10, r11}
+    18a8:      	sub	sp, #0x1ec
+    18aa:      	mov	r5, r0
+    18ac:      	ldr	r0, [pc, #0x138]        @ 0x19e8 <encodessid1+0x148>
+    18ae:      	mov	r8, r2
+    18b0:      	mov	r4, r1
+    18b2:      	add	r0, pc
+    18b4:      	ldr	r0, [r0]
+    18b6:      	ldr	r0, [r0]
+    18b8:      	str	r0, [sp, #0x1e8]
+    18ba:      	mov	r0, r5
+    18bc:      	blx	0xfbc <strlen@plt>      @ imm = #-0x904
+    18c0:      	ldr	r1, [pc, #0x128]        @ 0x19ec <encodessid1+0x14c>
+    18c2:      	mov	r2, r0
+    18c4:      	str	r4, [sp]
+    18c6:      	add	r4, sp, #0x184
+    18c8:      	add	r1, pc
+    18ca:      	mov	r3, r5
+    18cc:      	mov	r0, r4
+    18ce:      	blx	0xfc8 <sprintf@plt>     @ imm = #-0x908
+    18d2:      	mov	r0, r4
+    18d4:      	blx	0xfbc <strlen@plt>      @ imm = #-0x91c
+    18d8:      	adds	r5, r0, #0x2
+    18da:      	movw	r0, #0x6667
+    18de:      	movt	r0, #0x6666
+    18e2:      	ldr	r1, [pc, #0x10c]        @ 0x19f0 <encodessid1+0x150>
+    18e4:      	smmul	r0, r5, r0
+    18e8:      	str	r4, [sp]
+    18ea:      	add.w	r9, sp, #0x120
+    18ee:      	add	r1, pc
+    18f0:      	asrs	r2, r0, #0x2
+    18f2:      	add.w	r10, r2, r0, lsr #31
+    18f6:      	movs	r2, #0x1
+    18f8:      	add.w	r0, r10, r10, lsl #2
+    18fc:      	mov	r6, r10
+    18fe:      	sub.w	r4, r5, r0, lsl #1
+    1902:      	mov	r0, r9
+    1904:      	cmp	r4, #0x0
+    1906:      	it	ne
+    1908:      	addne	r6, #0x1
+    190a:      	subs	r3, r6, #0x1
+    190c:      	blx	0xfc8 <sprintf@plt>     @ imm = #-0x948
+    1910:      	add.w	r11, sp, #0xb8
+    1914:      	mov	r1, r9
+    1916:      	mov	r0, r11
+    1918:      	blx	0xf68 <strcpy@plt>      @ imm = #-0x9b4
+    191c:      	mov.w	r9, #0x0
+    1920:      	cmp	r5, #0xa
+    1922:      	blt	0x1980 <encodessid1+0xe0> @ imm = #0x5a
+    1924:      	strd	r4, r6, [sp, #4]
+    1928:      	add.w	r5, r11, #0xa
+    192c:      	add	r6, sp, #0x30
+    192e:      	add	r4, sp, #0x54
+    1930:      	str.w	r8, [sp, #0xc]
+    1934:      	mov	r9, r8
+    1936:      	mov.w	r8, #0x0
+    193a:      	mov	r1, r11
+    193c:      	mov	r0, r6
+    193e:      	ldm	r1!, {r2, r3}
+    1940:      	stm	r0!, {r2, r3}
+    1942:      	ldrh	r1, [r1]
+    1944:      	strh	r1, [r0]
+    1946:      	movs	r0, #0x0
+    1948:      	strb.w	r0, [sp, #0x3a]
+    194c:      	mov	r0, r4
+    194e:      	mov	r1, r5
+    1950:      	blx	0xf68 <strcpy@plt>      @ imm = #-0x9ec
+    1954:      	mov	r0, r11
+    1956:      	mov	r1, r4
+    1958:      	blx	0xf68 <strcpy@plt>      @ imm = #-0x9f4
+    195c:      	ldr	r1, [pc, #0xa0]         @ 0x1a00 <encodessid1+0x160>
+    195e:      	mov	r0, r9
+    1960:      	mov	r2, r8
+    1962:      	mov	r3, r6
+    1964:      	add	r1, pc
+    1966:      	blx	0xfc8 <sprintf@plt>     @ imm = #-0x9a0
+    196a:      	add.w	r8, r8, #0x1
+    196e:      	add.w	r9, r9, #0x1e
+    1972:      	cmp	r10, r8
+    1974:      	bne	0x193a <encodessid1+0x9a> @ imm = #-0x3e
+    1976:      	add.w	r8, sp, #0x4
+    197a:      	mov	r9, r10
+    197c:      	ldm.w	r8, {r4, r6, r8}
+    1980:      	cbz	r4, 0x19cc <encodessid1+0x12c> @ imm = #0x48
+    1982:      	ldr	r1, [pc, #0x70]         @ 0x19f4 <encodessid1+0x154>
+    1984:      	add.w	r5, sp, #0x12
+    1988:      	add	r3, sp, #0xb8
+    198a:      	mov	r2, r9
+    198c:      	add	r1, pc
+    198e:      	mov	r0, r5
+    1990:      	blx	0xfc8 <sprintf@plt>     @ imm = #-0x9cc
+    1994:      	mov	r0, r5
+    1996:      	blx	0xfbc <strlen@plt>      @ imm = #-0x9dc
+    199a:      	cmp	r0, #0x1
+    199c:      	blt	0x19b6 <encodessid1+0x116> @ imm = #0x16
+    199e:      	add.w	r2, sp, #0x12
+    19a2:      	movs	r1, #0x0
+    19a4:      	ldrb	r3, [r2], #1
+    19a8:      	subs	r0, #0x1
+    19aa:      	uxtab	r1, r3, r1
+    19ae:      	bne	0x19a4 <encodessid1+0x104> @ imm = #-0xe
+    19b0:      	mvns	r0, r1
+    19b2:      	uxtb	r3, r0
+    19b4:      	b	0x19b8 <encodessid1+0x118> @ imm = #0x0
+    19b6:      	movs	r3, #0xff
+    19b8:      	ldr	r1, [pc, #0x3c]         @ 0x19f8 <encodessid1+0x158>
+    19ba:      	rsb	r0, r9, r9, lsl #4
+    19be:      	add.w	r2, sp, #0x12
+    19c2:      	add	r1, pc
+    19c4:      	add.w	r0, r8, r0, lsl #1
+    19c8:      	blx	0xfc8 <sprintf@plt>     @ imm = #-0xa04
+    19cc:      	ldr	r0, [pc, #0x2c]         @ 0x19fc <encodessid1+0x15c>
+    19ce:      	ldr	r1, [sp, #0x1e8]
+    19d0:      	add	r0, pc
+    19d2:      	ldr	r0, [r0]
+    19d4:      	ldr	r0, [r0]
+    19d6:      	subs	r0, r0, r1
+    19d8:      	itttt	eq
+    19da:      	moveq	r0, r6
+    19dc:      	addeq	sp, #0x1ec
+    19de:      	popeq.w	{r8, r9, r10, r11}
+    19e2:      	popeq	{r4, r5, r6, r7, pc}
+    19e4:      	blx	0xf5c <__stack_chk_fail@plt> @ imm = #-0xa8c
+    19e8:      	ldrsb	r2, [r4, r1]
+    19ea:      	movs	r0, r0
+    19ec:      	subs	r5, #0xf4
+    19ee:      	movs	r0, r0
+    19f0:      	subs	r5, #0xd8
+    19f2:      	movs	r0, r0
+    19f4:      	subs	r5, #0x45
+    19f6:      	movs	r0, r0
+    19f8:      	subs	r5, #0x16
+    19fa:      	movs	r0, r0
+    19fc:      	strb	r4, [r0, r5]
+    19fe:      	movs	r0, r0
+    1a00:      	subs	r5, #0x6d
+    1a02:      	movs	r0, r0
 ~~~
 
 ### Relevant embedded strings
