@@ -86,12 +86,18 @@ jobs:
           ns = "{http://schemas.android.com/apk/res/android}"
           def attr(node, name):
               return node.get(ns + name, "")
+          import re
+          build_config = Path("recovered/jadx/sources/com/gurobot/BuildConfig.java").read_text(encoding="utf-8")
+          def build_value(name):
+              match = re.search(rf"public static final (?:String|int) {name} = (.*?);", build_config)
+              return match.group(1).strip().strip('"') if match else "not recovered"
           lines = [
               "# Decompiled APK metadata",
               "",
               f"- Package: `{root.get('package', 'unknown')}`",
-              f"- Version code: `{attr(root, 'versionCode') or 'not declared'}`",
-              f"- Version name: `{attr(root, 'versionName') or 'not declared'}`",
+              f"- Version code: `{build_value('VERSION_CODE')}`",
+              f"- Version name: `{build_value('VERSION_NAME')}`",
+              f"- Build flavor: `{build_value('FLAVOR')}`",
           ]
           uses = root.find("uses-sdk")
           if uses is not None:
@@ -99,6 +105,11 @@ jobs:
                   f"- minSdk: `{attr(uses, 'minSdkVersion') or 'not declared'}`",
                   f"- targetSdk: `{attr(uses, 'targetSdkVersion') or 'not declared'}`",
               ]
+          else:
+              lines += ["- SDK levels: no `uses-sdk` element in the decoded manifest; determine effective values from AAPT metadata/build history."]
+          app_node = root.find("application")
+          if app_node is not None:
+              lines.append(f"- Application class: `{attr(app_node, 'name') or 'default'}`")
           lines += ["", "## Permissions", ""]
           permissions = sorted({attr(n, 'name') for n in root.findall("uses-permission") if attr(n, 'name')})
           lines += [f"- `{p}`" for p in permissions] or ["- No uses-permission entries found."]
@@ -119,6 +130,29 @@ jobs:
           Path("recovered/reports/APK_METADATA.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY
 
+      - name: Recover readable JavaScript bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovered/javascript
+          cp recovered/apktool/assets/index.android.bundle recovered/javascript/index.android.bundle
+          npx --yes prettier@3.6.2 --parser babel --write recovered/javascript/index.android.bundle
+          node --check recovered/javascript/index.android.bundle
+          {
+            echo "# JavaScript bundle analysis"
+            echo
+            echo "- Original bundle: `assets/index.android.bundle`"
+            echo "- Size: $(wc -c < recovered/javascript/index.android.bundle) bytes"
+            echo "- Formatter: Prettier 3.6.2"
+            echo
+            echo "## Native bridge/API identifiers found"
+            echo
+            for symbol in YxgTools YxgWifiList YxgUdpManager NativeHttp YxgOpenSettings postHttp createUDPServer getWifiList initSound installApk setDeviceUuid getDeviceToken openNetworkSettings openLocationSettings; do
+              count="$(grep -oF "$symbol" recovered/javascript/index.android.bundle | wc -l)"
+              printf -- "- `%s`: %s occurrence(s)\n" "$symbol" "$count"
+            done
+          } > recovered/javascript/README.md
+
       - name: Record recovered source inventory
         shell: bash
         run: |
@@ -128,9 +162,12 @@ jobs:
             echo
             echo "Generated from GuRobot_1.0.1_APKPure.apk by JADX and Apktool."
             echo
-            echo "## Java/Kotlin source packages"
+            echo "- Java/Kotlin files: $(find recovered/jadx/sources -type f \( -name '*.java' -o -name '*.kt' \) | wc -l)"
+            echo "- Decompiled JavaScript bundle: `recovered/javascript/index.android.bundle`"
             echo
-            find recovered/jadx/sources -type f \( -name '*.java' -o -name '*.kt' \) | sort | sed 's#^#- `#; s#$#`#'
+            echo "## Java package counts"
+            echo
+            find recovered/jadx/sources -type f -name '*.java' | awk -F/ 'NF >= 5 { print $4 "/" $5 }' | sort | uniq -c | sort -nr | head -n 100 | awk '{ printf "- `%s`: %s file(s)\n", $2, $1 }'
             echo
             echo "## Resource directories"
             echo
