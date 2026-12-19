@@ -144,3 +144,8 @@ The ARMv7 `encoder_getpcm` trace now confirms low-nibble-first 4-bit symbol extr
 ### Reed–Solomon applicability correction (2026-12-19)
 
 The observed provisioning wrapper uses config `[128,32000,1,13,0,0]`. Because configuration word 4 is zero, `encoder_create` skips the conditional `init_rs_char` path and `encoder_getpcm` skips `encode_rs_char`. Reed–Solomon exists in the native library but is **not active in this traced provisioning mode**. Prior references to RS parameters describe the optional path only. This correction supersedes any implication that the standard acoustic provisioning call applies RS coding.
+
+
+## Credential record serializer update (2026-12-19)
+
+The read-only data section exposed the exact four packer format strings. The active serializer produces SSID-length-hex + SSID + password, adds a two-nibble header, then splits into 10-byte chunks. Each full output record is one hex index + 10 data characters + a two-digit one's-complement checksum (13 ASCII characters); the records are stored at 30-byte offsets. The record text is now substantially reconstructed, but receiver semantics and real-device interoperability remain unverified. See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
