@@ -2,7 +2,7 @@
 
 The original APK exposes three separate onboarding/binding paths. They must not be conflated.
 
-## 1. Hotspot / SoftAP provisioning (confirmed)
+## 1. Hotspot / SoftAP provisioning (confirmed in recovered application flow)
 
 1. Power on the robot.
 2. Hold its Wi-Fi button until it speaks that configuration mode is enabled.
@@ -63,3 +63,10 @@ The original SoftAP helper places the SSID and password in a local HTTP GET URL 
 - [ ] Physical-device acceptance tests for each path.
 
 See `INITIAL_DEVICE_PROVISIONING.md` for the detailed reverse-engineering evidence and test plan.
+
+
+## MQTT compatibility decision
+
+The original application uses Paho MQTT over an unencrypted WebSocket connection to `mqtt.aidoor.net:8083` (`useSSL: false`). This is a separate, post-provisioning communication channel; it does not carry the initial Wi-Fi credentials in the recovered onboarding flows.
+
+For the modern app, retain the legacy transport and protocol exactly for device compatibility unless a physical robot and broker are verified to support a secure alternative. Do not silently switch to TLS/WSS, change the WebSocket path/port, alter topics or QoS, or add authentication fields not present in the recovered contract. Treat the legacy channel as untrusted: do not log or publish Wi-Fi passwords, account passwords, access tokens, or other secrets through it. MQTT connectivity and full session behavior remain unverified; the current evidence proves only that TCP port 8083 accepts connections.
