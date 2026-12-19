@@ -13,6 +13,8 @@ Restore or obtain the application's source project and produce a maintainable An
 
 ## APK inventory — completed
 
+Detailed ABI and container findings: [APK_INVENTORY.md](APK_INVENTORY.md).
+
 The APK was fetched through the GitHub file API and its ZIP central directory was inspected without modifying the repository artifact.
 
 - ZIP entries: 768.
