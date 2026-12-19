@@ -45,8 +45,9 @@ The APK was fetched through the GitHub file API and its ZIP central directory wa
 ## Adaptation work
 
 - [x] Inventory APK container structure, DEX size, native library ABIs, and key native library names.
-- [ ] Decode and document manifest metadata and component declarations.
-- [ ] Obtain original source project or approve a reconstruction approach.
+- [ ] Decode and document manifest metadata and component declarations. (workflow queued)
+- [x] User authorized reconstruction from the existing APK; decompilation workflow added.
+- [ ] Inspect recovered Java sources, assets and resources; map screens, app flows and native integrations.
 - [ ] Identify React Native version and native-module dependency versions.
 - [ ] Choose a supported Android toolchain and Gradle/Android Gradle Plugin versions.
 - [ ] Update obsolete Android APIs and dependencies.
@@ -67,8 +68,8 @@ The APK was fetched through the GitHub file API and its ZIP central directory wa
 
 ## Current status
 
-**Partially unblocked: APK container inventory is complete; application metadata and runtime behavior remain unknown.** The repository still has no source project. No application code has been changed and no adapted APK has been built yet.
+**Reconstruction authorized; static recovery started.** The APK container inventory is complete. A reproducible Apktool/JADX workflow has been added and queued on `android-modernization`. The next gate is to inspect its output and map the original app architecture before creating a Gradle project. No adapted APK has been built yet.
 
 ## Next action
 
-Decode the manifest and inspect the DEX/resources, then locate the original source or decide whether to reconstruct the app. Do not create a speculative Gradle project until package metadata, framework version, and native dependencies are understood.
+Run `.github/workflows/decompile-apk.yml`; inspect `recovered/apktool`, `recovered/jadx`, and `recovered/reports`; document package/SDK/components, React Native version, app entry points, assets, and native integrations. Then reconstruct a Gradle project around verified findings. Do not guess missing metadata or copy incompatible 32-bit native libraries into an ARM64 build.
