@@ -345,3 +345,36 @@ Confirmed examples in this routine:
 
 This is a material constraint for a portable port: model the helper as a low-64-bit multiply **without changing carry**, then reproduce every caller instruction that sets or consumes carry in its original order. A high-level polynomial expression or a sequence of independently rounded Q15 multiplies is not bit-exact evidence. The mathematical approximation remains `x - x^3/6 + x^5/120`; exact output still requires a full instruction-level transcription and comparison with PCM emitted by the original library.
 
+
+
+
+### Expanded carry map for the Thumb polynomial (Build #83 disassembly artifact)
+
+The fresh Build #83 focused listing reproduces the same ARM ELF code and permits a more complete flag-lifetime audit. For this trace, the important architectural rule is that Thumb `MOVS`/register moves, loads/stores, `ORRS` without a shifted operand, and `BL` do not replace the carry flag; the ARM multiply helper and its veneer also do not set flags.
+
+The carry-producing/consuming sequence in the polynomial body is:
+
+| Address | Instruction | Carry significance |
+|---|---|---|
+| `0x37EC` | `LSLS r0,r1,#17` | Sets C from bit 15 of the original low word; this survives the call and feeds the first `ADCS`. |
+| `0x37FE` | `ADCS r4,r5` | Consumes the carry from `0x37EC` while completing the high word of the first product. |
+| `0x3800` | `ASRS r3,r4,#31` | Sets C from bit 30 of `r4`; survives the next helper call. |
+| `0x3810` | `ADCS r6,r5` | Consumes the carry from `0x3800`. |
+| `0x3812` | `ASRS r3,r6,#31` | Sets carry for the following 64-bit shift/reconstruction sequence. |
+| `0x3820` | `LSRS r2,r0,#15` | Sets C from bit 14 of `r0`. |
+| `0x3822` | `LSLS r0,r1,#17` | Replaces C with bit 15 of `r1`; this is the carry consumed next. |
+| `0x3826` | `ADCS r0,r5` | Consumes carry from `0x3822` when forming the shifted low word. |
+| `0x3828` | `ASRS r1,r0,#31` | Sets sign-extension carry for the next product. |
+| `0x3836` | `ADDS r0,r0,r2` | Sets the carry consumed by `0x3838`. |
+| `0x3838` | `ADCS r1,r5` | Completes the high-word addition after the rounding-bias addition. |
+| `0x383A` | `LSLS r1,r1,#17` | Sets C, but the following `LSRS` replaces it. |
+| `0x383C` | `LSRS r4,r0,#15` | Sets the carry retained through `ORRS`, moves, and the multiply helper. |
+| `0x384C` | `ADDS r0,r0,r2` | Sets the carry consumed by `0x3850`. |
+| `0x3850` | `ADCS r1,r5` | Completes the high-word rounding-bias addition. |
+| `0x3852` | `LSLS r1,r1,#17` | Sets C, then the following `LSRS` replaces it. |
+| `0x3854` | `LSRS r0,r0,#15` | Sets the carry retained through `ORRS`. |
+| `0x385A` | `ADDS r0,r1` | Starts final integer assembly; subsequent `ADDS`/negation set their own flags. |
+
+The trace distinguishes two kinds of rounding reconstruction. The coefficient multiplies explicitly add the Q15 bias `0x4000` to the low word and propagate its carry into the high word (the pairs around `0x3836–0x3838` and `0x384C–0x3850`), then reconstruct a signed arithmetic shift by 15 from the two result words. The earlier cubic/quadratic products use their own cross-word shifts and carry-in points; they are not equivalent to simply applying a standalone rounded Q15 multiply to each factor.
+
+This table is a flag-flow map, not yet a full algebraic transcription of every register pair. It should be used as a checklist when writing an instruction-faithful emulator. The source artifact is the Build #83 uploaded file `GuRobot-ARM-acoustic-disassembly-build83.zip`; the relevant Thumb window is `armeabi-acoustic-helper-window.txt`. No native PCM golden fixture is included in this artifact, so bit-exactness remains unproven.
