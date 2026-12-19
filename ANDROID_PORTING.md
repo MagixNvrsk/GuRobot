@@ -4,7 +4,7 @@
 
 - Default branch: `main`.
 - The repository contains only `GuRobot_1.0.1_APKPure.apk` (14,706,720 bytes, approximately 14.0 MiB).
-- No Android source project, Gradle files, wrapper, manifest source, or CI workflow is present.
+- No original Android source project, Gradle files, or Gradle wrapper is present. The binary manifest and DEX have been decoded; CI workflows now automate APK inspection and reconstruction.
 - The original APK is preserved unchanged on `main`.
 
 ## Goal
@@ -36,11 +36,11 @@ The APK was fetched through the GitHub file API and its ZIP central directory wa
 
 ## Required discovery before implementation
 
-1. Decode the binary manifest and record package name, version, minSdk, targetSdk, permissions, activities, services, receivers, and exported components.
-2. Inspect DEX metadata and bundled assets/resources to identify the app architecture, React Native version, and dependencies.
-3. Launch and exercise the original APK on a modern Android emulator/device; record crashes, blocked permissions, background execution issues, and UI problems.
-4. Determine whether source code is available from the original author/vendor or another trusted project location.
-5. If source is unavailable, assess whether a legally and technically viable reconstruction is possible. Do not claim that decompilation restores the original maintainable source.
+1. [x] Decode the manifest and record package/version/SDK/permissions/components.
+2. [x] Decompile DEX and enumerate the React Native host, native package registrations, and custom Java modules.
+3. Inspect the recovered JavaScript bundle and resources to identify screens, navigation, app APIs, and exact dependency versions.
+4. Launch and exercise the original APK on a modern Android emulator/device; record crashes, blocked permissions, background execution issues, and UI problems.
+5. Reconstruct the Gradle project and native integrations around verified behavior. Decompiled output is a reconstruction baseline, not the original maintainable source.
 
 ## Adaptation work
 
