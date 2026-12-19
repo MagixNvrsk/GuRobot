@@ -34,7 +34,8 @@ The original APK and reverse-engineering archive may retain original-language ev
 
 ### 1. Device onboarding and Wi-Fi provisioning
 
-- [x] Add a localized overview of the three recovered onboarding paths: Hotspot / Sound / Voice code (informational UI; transfer actions remain pending).\n- [ ] Add interactive onboarding method selection and working transfer flows.
+- [x] Add a localized overview of the three recovered onboarding paths: Hotspot / Sound / Voice code (informational UI; transfer actions remain pending).
+- [ ] Add interactive onboarding method selection and working transfer flows.
 - [ ] Implement SoftAP guidance and foreground SSID detection for `GuRobot_xxx` / `gurobot_`.
 - [ ] Implement legacy-compatible local HTTP transfer to `192.168.51.1`, with URL encoding, timeout, response validation, and strict credential redaction.
 - [ ] Investigate the discrepancy between the hard-coded gateway and the gateway-derived address in the original app; do not silently change the legacy endpoint.
