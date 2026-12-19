@@ -1,0 +1,83 @@
+# GuRobot — recovered JavaScript application map
+
+## Bundle status
+
+- Original Metro bundle: `recovered/apktool/assets/index.android.bundle` (1,934,240 bytes).
+- Readable/Prettier-formatted bundle: `recovered/javascript/index.android.bundle` (3,598,234 bytes).
+- The formatted file passes Node's JavaScript syntax check.
+- This is beautified bundled code, not original project source: module wrappers and minified identifiers remain, and no source map was found in the APK.
+- Bundle root registers the React Native component `gurobot`.
+
+## Runtime and product clues
+
+- Embedded React runtime reports React `16.4.1`; this aligns with the React Native 0.56-era dependency family. The exact React Native patch version is not yet proven.
+- App version: `1.0.1`; app-store build flag is enabled.
+- Default product: `yunxigu_gurobot`; another product flavor supported by the bundle is `loobot`.
+- Default locale: `en-US`; bundle includes English and Chinese locale resources and a language-selection screen.
+- Backend services referenced by the bundle: HTTP API host `api.en.gurobot.cn`, MQTT host `mqtt.aidoor.net`. Keep these as configurable endpoints in the reconstruction rather than scattering literals through UI code.
+
+## Navigation structure recovered from the bundle
+
+### Main tabs
+
+- `Home` — audio/content discovery and playback.
+- `Voicemail` — voice-message area.
+- `Device` — device management and settings.
+
+### Registered screens
+
+- `AlbumGroup`, `AlbumDetail`, `StoryPlayer`
+- `CollectAudio`, `DialogRecord`
+- `ChooseWiFi`, `WifiSettings`
+- `ApBindDevice`, `VoiceCodeBind`, `SoundBind`
+- `OtaUpgrade`, `DeviceInfo`, `DeviceSetting`
+- `FamilyCircle`, `InviteMember`
+- `AlarmClock`, `ChildrenLock`
+- `EditProfile`, `EmailAuth`
+- `MultipleLanguage`, `RegionSelect`
+- `MsgNofification` (original spelling in route registry)
+
+This gives a concrete screen inventory for rebuilding navigation and checking feature parity.
+
+## Recovered JS-to-native bridge contracts
+
+| JS module/method | Recovered behavior |
+|---|---|
+| `YxgTools.getProduct` | Reads selected product flavor during app startup. |
+| `YxgTools.setDeviceUuid` | Persists the currently bound device UUID in native preferences. |
+| `YxgTools.initSound(ssid, password, callback)` | Generates the sound-provisioning WAV file through JNI. |
+| `YxgTools.installApk(path)` | Starts installation of a downloaded app package. |
+| `YxgOpenSettings.openNetworkSettings` | Opens Android network/system settings. |
+| `YxgOpenSettings.openLocationSettings` | Opens Android location settings. |
+| `YxgOpenSettings.openLocServiceEnable` | Checks GPS/network location-provider state. |
+| `YxgWifiList.registerReceiver` / `getWifiList` | Scans Wi-Fi networks and returns serialized scan results. |
+| `YxgUdpManager.createUDPServer(12476, callback)` | Starts UDP discovery on port 12476; emits `YxgReceiveUdpData`. |
+| `NativeHttp.postHttp(url, json, callback)` | Sends JSON POST requests and returns response/error through callback. |
+| Native event `YxgMessage` | Delivers Firebase invitation data (UUID, sender ID, sender name) to JS. |
+
+## API and device behavior recovered
+
+- HTTP requests are built below `/web_api/{version}`, with app version and region-code query parameters.
+- Confirmed API paths include `v1/device/info/by_id` and `v1/device/app/version`. Other API calls still need to be catalogued before replacing the backend client.
+- The home/device flow loads the stored login profile, synchronizes its UUID to native preferences, queries device information, and starts MQTT messaging.
+- MQTT actions include device discovery/state synchronization and OTA-related notifications.
+- Wi-Fi onboarding checks location permission and location services before registering for scan-result broadcasts.
+- Sound binding passes the selected SSID/password into the native sound generator; the resulting WAV file is used by the acoustic provisioning flow.
+- UDP discovery expects JSON packets containing a `uuid` field and uses them during device binding.
+- Firebase invitation messages are forwarded to JS while the app is in the foreground; voice notifications are displayed when the app is in the background.
+
+## Security and modernization constraints
+
+1. The JS bundle contains a static API access token in the URL builder. It is intentionally not copied into this document or any new source. Treat it as exposed: rotate/revoke it with the service owner and replace it with server-issued, short-lived credentials.
+2. The old native HTTP bridge disables certificate-chain validation. Rebuild it with standard TLS trust and hostname verification.
+3. Do not copy Firebase/Google API configuration values from the decoded resource XML into new files without verifying ownership and restrictions.
+4. Keep API and MQTT endpoints configurable and use TLS where supported; document any legacy plaintext UDP discovery separately.
+5. The OTA flow must verify package authenticity, version policy, and installation consent using modern Android package-install APIs.
+
+## Next implementation order
+
+1. Confirm exact React Native version and dependency versions from the original build fingerprints.
+2. Recover a readable screen-by-screen map from the formatted bundle and extract reusable assets.
+3. Create a fresh Gradle/RN project with a modern supported RN version and a reproducible wrapper/CI.
+4. Reimplement native modules with modern APIs and tests, beginning with Wi-Fi discovery, UDP, secure HTTP, sound provisioning, and push messages.
+5. Connect each recovered screen to the new services, then validate the three main tabs and the binding/OTA flows against the original APK.
