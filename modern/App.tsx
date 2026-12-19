@@ -8,13 +8,14 @@ import {
   View,
 } from 'react-native';
 import {
-  DiscoveredDevice,
   isUdpDiscoveryAvailable,
   startUdpDiscovery,
   stopUdpDiscovery,
   subscribeToUdpDiscovery,
 } from './src/services/udpDiscovery';
-import {scanWifiNetworks, WifiNetwork} from './src/services/wifiNetworks';
+import type {DiscoveredDevice} from './src/services/udpDiscovery';
+import {scanWifiNetworks} from './src/services/wifiNetworks';
+import type {WifiNetwork} from './src/services/wifiNetworks';
 
 type TabName = 'Home' | 'Voicemail' | 'Device';
 
