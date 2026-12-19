@@ -139,3 +139,8 @@ Security note: the original native library logs SSID and password. Modern diagno
 ## Acoustic tone generator update (2026-12-19)
 
 The ARMv7 `encoder_getpcm` trace now confirms low-nibble-first 4-bit symbol extraction from the RS-coded byte stream, frequency lookup in `freq_point[mode*16 + symbol]`, and the active mode-1 second frequency bank. At 32 kHz, each generated tone block is 2048 signed 16-bit samples (4096 bytes), i.e. 64 ms. This materially narrows the codec, but sync/end framing, complete RS roots/padding, oscillator phase behavior and physical compatibility remain open. Details: [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
+
+
+### Reed–Solomon applicability correction (2026-12-19)
+
+The observed provisioning wrapper uses config `[128,32000,1,13,0,0]`. Because configuration word 4 is zero, `encoder_create` skips the conditional `init_rs_char` path and `encoder_getpcm` skips `encode_rs_char`. Reed–Solomon exists in the native library but is **not active in this traced provisioning mode**. Prior references to RS parameters describe the optional path only. This correction supersedes any implication that the standard acoustic provisioning call applies RS coding.
