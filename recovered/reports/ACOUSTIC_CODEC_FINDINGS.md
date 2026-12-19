@@ -288,3 +288,22 @@ The Build #80 ARM disassembly resolves the indirect veneer targets used by the T
 - `0x3A44` is a signed 32-bit division wrapper: it checks divisor zero, saves the operands, calls the unsigned magnitude division routine at `0x3970`, then restores the signed quotient. The veneer at `0x63F4` exposes this helper to Thumb code.
 
 This confirms the helper *semantics* at these call boundaries. It does not by itself prove the exact fixed-point polynomial result: each Thumb call's register-pair scaling, intermediate carry/rounding sequence, and final saturation still must be transcribed and tested. Keep the existing TypeScript modules isolated until that instruction-order port and native PCM fixture comparison are complete.
+
+
+### Build #80 ARMv5/ARMv7 sine reducer — reciprocal hypothesis removed
+
+A fresh instruction-by-instruction read of the actual `armeabi/libsound.so` Thumb listing at `0x3790` resolves the range-reduction algorithm and invalidates the earlier reciprocal-based TypeScript hypothesis.
+
+The routine begins with the literal period `0x32440` and calls the signed 32-bit division veneer `0x63F4` (target `0x3A44`). The helper returns the quotient in `r0` and signed remainder in `r1`. The caller then performs the following operations:
+
+1. `turns = truncTowardZero(inputAngle / 0x32440)`.
+2. Compute the signed remainder from the division result; if it is negative, add `0x32440` to normalize it into the non-negative period.
+3. If the normalized remainder is greater than `0x19220`, subtract `0x32440` to obtain the signed half-turn interval.
+4. If the resulting angle is at least `0xC911`, subtract `0x19220` and set the negate flag.
+5. Otherwise, if the angle is below `-0xC910`, add `0x19220` and set the negate flag.
+
+This is ordinary signed division and remainder normalization, not reciprocal multiplication, `SMMLA`, or quotient estimation. The constants and branch thresholds agree with the prior observations, but the algorithm that produces the turn count is now directly confirmed.
+
+The isolated TypeScript module `modern/src/services/acousticSineRange.ts` was corrected to mirror this control flow. The unsupported reciprocal constant and address attribution to `0x3706` were removed. Tests now include both signed 32-bit extremes and the asymmetric quadrant thresholds. These tests validate the recovered range-reduction stage only; they do not establish polynomial or PCM bit identity.
+
+**Important boundary:** the helper at `0x3790` calls the low-64-bit multiply helper repeatedly. Its operand construction, carry propagation, polynomial evaluation, and final sign/saturation path still need a separate exact transcription. No acoustic provisioning is enabled.
