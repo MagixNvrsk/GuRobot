@@ -8,6 +8,7 @@ on:
     paths:
       - ".github/workflows/build-modern.yml"
       - "modern/App.tsx"
+      - "modern/src/**"
       - "modern/package.json"
       - "modern/android/**"
 
@@ -75,6 +76,10 @@ jobs:
       - name: Install JavaScript dependencies
         working-directory: modern
         run: npm ci --no-audit --no-fund
+
+      - name: TypeScript validation
+        working-directory: modern
+        run: npx tsc --noEmit
 
       - name: Build debug APK
         working-directory: modern/android
