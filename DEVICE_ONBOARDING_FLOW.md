@@ -1,67 +1,65 @@
 # GuRobot new-device onboarding
 
-## Recovered setup mechanisms
+The original APK exposes three separate onboarding/binding paths. They must not be conflated.
 
-The APK contains two distinct stages that should not be confused:
+## 1. Hotspot / SoftAP provisioning (confirmed)
 
-1. **Credential provisioning before the device joins the home Wi-Fi.** The
-   original JS-to-native bridge exposes
-   `YxgTools.initSound(ssid, password, callback)`; the native implementation
-   calls `AudioSound.initSound(ssid, password, outputPath)` to generate an
-   audio file. The APK includes a `SoundBind` screen and `libsound.so`.
-   This is evidence of acoustic Wi-Fi provisioning for compatible devices.
-2. **LAN discovery after the device joins a network.** The app listens for UDP
-   datagrams on port 12476 using `YxgUdpManager.createUDPServer`. The legacy
-   native bridge forwards the raw datagram string through
-   `YxgReceiveUdpData`; the recovered JS expects JSON containing `uuid`.
+1. Power on the robot.
+2. Hold its Wi-Fi button until it speaks that configuration mode is enabled.
+3. In Android Wi-Fi settings, connect to the robot network named `GuRobot_xxx`.
+4. Return to the app. The original app checks the current SSID and routes to `ApBindDevice` when it starts with `gurobot_` or `GuRobot`.
+5. The app sends the selected home-router credentials to the robot's local service using GET `http://192.168.51.1/ssid=<escaped-SSID>&pwd=<escaped-password>`.
+6. The local HTTP response body is treated as the robot UUID.
+7. The app binds the UUID to the account using POST `/device/bind/by_uuid` with `user_id` and `uuid`.
 
-Thus a new device can be provisioned without already being on the home Wi-Fi,
-provided it supports the original sound-provisioning protocol, is in setup
-mode, and can hear the phone's speaker. UDP is not the mechanism that carries
-the Wi-Fi password in this flow.
+This explains why the temporary AP may not be visible during normal power-on: the documented procedure explicitly requires holding the Wi-Fi button to enter configuration mode. The robot's SoftAP is not described as permanently active.
 
-## Intended user journey
+## 2. Acoustic Wi-Fi provisioning (confirmed separate path)
 
-1. Ask the user to power on the device and put it into its documented setup
-   mode.
-2. Scan nearby Wi-Fi networks and let the user select the home SSID.
-3. Enter the Wi-Fi password securely; do not log or persist it unnecessarily.
-4. Recreate the original acoustic encoder from the legacy native library and
-   generate the compatible WAV signal.
-5. Play the signal and show clear placement/volume guidance.
-6. Wait for the device to connect to the router.
-7. Listen for its UDP announcement on port 12476.
-8. Verify the discovered UUID using the authenticated HTTPS API.
-9. Complete account binding only after server confirmation.
+1. Scan/select the home Wi-Fi network and enter its password.
+2. Put the robot into configuration mode as instructed by its voice prompt.
+3. The app calls `YxgTools.initSound(ssid, password, callback)`, loads the generated WAV, and plays it five times.
+4. During playback the app listens for UDP/12476.
+5. A JSON datagram containing `uuid` stops the sound sequence and provides the UUID.
+6. Bind the UUID using POST `/device/bind/by_uuid`.
 
-## Alternate setup paths
+This can provision a compatible robot before it joins the home Wi-Fi, but the proprietary codec is not yet fully reconstructed and must be validated on hardware. See `SOUND_PROVISIONING.md`.
 
-If a particular model/firmware does not support acoustic provisioning, a
-separate protocol may be required, such as a device SoftAP, BLE or Wi-Fi
-Direct. The current APK evidence documents the sound-provisioning route; it
-does not by itself prove that those alternate paths exist. Do not add them as
-working features without model/firmware evidence.
+## 3. Voice-code account binding (confirmed separate path)
 
-## Implementation status
+1. On the robot, hold the directory/menu key for two seconds.
+2. The robot speaks a numeric code.
+3. Enter the code in the app. The input is numeric and capped at five digits.
+4. The app sends POST `/device/bind` with `user_id` and `code`.
+5. On success, the server returns `data.uuid`; the app stores it in the account profile and native preferences and resets MQTT.
 
-- Wi-Fi scanning UI and Android native bridge: implemented, build/device test
-  pending.
-- UDP listener and event bridge: implemented, physical packet validation
-  pending.
-- Acoustic encoder and playback: not yet reconstructed; `libsound.so` needs
-  reverse engineering or replacement with a protocol-compatible implementation.
-- Credential form, acoustic playback UI, device binding API: not yet
-  implemented.
-- Device discovery is not authentication; the server must confirm ownership
-  and binding.
+This is a cloud account-binding method. The APK does not show the spoken code carrying Wi-Fi credentials. Whether this route requires the robot to be online already remains a hardware/backend question.
 
-## Acceptance tests
+## Device identity model
 
-- Scan results list SSID and signal strength on supported Android versions.
-- Password never appears in logs or analytics.
-- The generated sound is accepted by a factory-reset supported GuRobot device.
-- The device obtains an IP address from the home router.
-- UDP discovers exactly one entry per UUID and updates its last-seen time.
-- A spoofed UUID cannot be bound without authenticated server confirmation.
-- Failure and retry paths explain whether Wi-Fi scanning, audio provisioning,
-  LAN discovery or server binding failed.
+- UUID is the canonical identifier used by UDP discovery, account binding, MQTT and local app storage.
+- The five-digit voice code is a temporary binding credential; the cloud resolves it to a UUID.
+- A localized “Serial Number” label exists, but no traced call site proves that a printed serial number equals the UUID or must be entered manually.
+- Do not assume serial, UUID, MAC address and voice code are interchangeable.
+
+## Other transports
+
+A targeted review of the recovered JS bundle, native bridge inventory and decoded manifest found no Bluetooth/BLE setup bridge or permissions, no QR/barcode scanning route, and no Wi-Fi Direct setup flow. This supports SoftAP + acoustic provisioning + voice-code binding as the original app's paths, without proving that undocumented firmware modes cannot exist.
+
+## Security
+
+The original SoftAP helper places the SSID and password in a local HTTP GET URL and logs that URL. The modern app must redact credentials, never log the URL, validate the response, use timeouts and avoid persisting passwords. UDP UUID announcements are unauthenticated hints; cloud binding must confirm ownership.
+
+## Modern implementation status
+
+- [x] Wi-Fi scan bridge and UI scaffold.
+- [x] UDP listener on port 12476 and UUID extraction.
+- [ ] SoftAP setup flow and SSID-based transition.
+- [ ] Local HTTP credential transfer (legacy-compatible, with redacted logs).
+- [ ] Complete acoustic encoder and playback.
+- [ ] Five-digit voice-code binding UI/API.
+- [ ] UUID/serial distinction after physical inspection.
+- [ ] Cloud binding response validation and full retry/error states.
+- [ ] Physical-device acceptance tests for each path.
+
+See `INITIAL_DEVICE_PROVISIONING.md` for the detailed reverse-engineering evidence and test plan.
