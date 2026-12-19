@@ -22,7 +22,7 @@ The APK was fetched through the GitHub file API and its ZIP central directory wa
 - `classes.dex`: one DEX file, 6,495,556 bytes uncompressed.
 - Native libraries are present for `armeabi-v7a`, `armeabi`, `x86`, and legacy `mips`.
 - No `arm64-v8a` native-library directory was found in the APK inventory.
-- The native library names include `libreactnativejni.so`, `libjsc.so`, `libyoga.so`, `libfb.so`, `libfolly_json.so`, and image-pipeline libraries. This strongly indicates an older React Native-based application, but exact framework/version still needs confirmation.
+- The native library names include `libreactnativejni.so`, `libjsc.so`, `libyoga.so`, `libfb.so`, `libfolly_json.so`, and image-pipeline libraries. The JS bundle confirms React Native `0.56.0` and React `16.4.1`.
 - The APK includes legacy 32-bit native ABIs and a MIPS payload. This is a significant modernization risk: modern Android devices are commonly 64-bit, and some current devices/platform images do not support 32-bit applications.
 - The APK includes `resources.arsc` and Google Play signing metadata. No conclusion about original signing identity or update compatibility has been made.
 
