@@ -85,6 +85,6 @@ The application is not a simple WebView. The JavaScript bundle drives the UI and
 - [x] User authorization to reconstruct from the APK.
 - [x] Readable JavaScript bundle recovery and initial navigation/API/native-bridge map.
 - [ ] Determine React Native and third-party package versions.
-- [x] Generate a clean React Native 0.89.1 project scaffold with package com.gurobot, minSdk 24, targetSdk 37, Hermes and New Architecture.
+- [x] Generate a clean React Native 0.89.1 project scaffold with package com.gurobot, minSdk 24, compileSdk/targetSdk 36, Hermes and New Architecture.
 - [ ] Implement the recovered screens and modern native module replacements.
 - [ ] Complete CI debug build and test on current Android versions and 64-bit ABIs.
