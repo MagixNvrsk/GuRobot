@@ -1,0 +1,52 @@
+# GuRobot acoustic Wi-Fi provisioning
+
+## Evidence recovered from the original APK
+
+The original application exposes `YxgTools.initSound(ssid, password, callback)`.
+The recovered app map associates this native method with generating a WAV file
+for the sound-binding flow. The application includes a `SoundBind` screen and
+a native `AudioSound` class that loads `libsound.so`.
+
+This is evidence that the original product supports an acoustic provisioning
+path: the phone encodes Wi-Fi credentials into a sound signal and a compatible
+device receives that signal through its microphone. The phone can therefore
+provision a device before it joins the home Wi-Fi network, provided the exact
+device model and firmware support this protocol and are in provisioning mode.
+
+## Reconstructed onboarding sequence
+
+1. Scan nearby Wi-Fi networks using the Android Wi-Fi scan bridge.
+2. Let the user select an SSID and enter its password.
+3. Reproduce the original credential-to-audio encoding algorithm.
+4. Play the generated provisioning audio at a suitable volume.
+5. Wait for the device to join the router.
+6. Discover the device on the local network using UDP/12476.
+7. Confirm its UUID and complete authenticated account binding through HTTPS.
+
+## Current implementation status
+
+- Wi-Fi scanning is implemented in `GuRobotWifiModule.kt` and exposed through
+  `modern/src/services/wifiNetworks.ts`.
+- The Device tab now has a Wi-Fi scan panel.
+- The original `libsound.so` is available only for legacy ABIs in the APK
+  extraction. It is not safe to assume it can be loaded by the modern
+  multi-ABI application.
+- The old Java wrapper `AudioSound.initSound(String, String, String)` only
+  declares the JNI entry point; the actual codec/protocol is inside the native
+  library. The new implementation does not yet generate or play provisioning
+  audio.
+
+## Reverse-engineering and validation requirements
+
+1. Inspect the old library's exported JNI symbols and disassembly.
+2. Trace the JS call sites to determine generated WAV path, callback contract,
+   sample rate, duration, and playback sequence.
+3. Determine whether the audio protocol includes product/model identifiers,
+   checksums, retries, or encryption.
+4. Reimplement the encoder in portable Kotlin/C++ or another maintainable
+   component; do not copy opaque ABI-specific binaries into the modern app.
+5. Test against a physical device in factory/provisioning mode and verify that
+   incorrect passwords and interrupted playback fail safely.
+
+Do not invent an acoustic packet format. A generated WAV file that merely
+contains audible tones is not equivalent to a compatible provisioning signal.
