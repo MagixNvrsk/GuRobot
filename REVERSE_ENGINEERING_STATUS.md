@@ -127,3 +127,10 @@ Additional request schemas are now recorded in [API_ENDPOINTS.md](API_ENDPOINTS.
 A further review of the ARMv7 Thumb listing established that `checkSum8` is an additive modulo-256 byte sum, and confirmed a 30-byte internal destination-record stride in `encodessid`/`encodessid1`. The encoder state constructor allocates 0x4C bytes and branches on a mode field; `encoder_to_pcm` drains encoded output into PCM buffers. These findings are recorded in [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md) and [SOUND_PROVISIONING.md](SOUND_PROVISIONING.md).
 
 These are static-analysis findings only. The 30-byte stride is **not** claimed to be an over-the-air frame size, and credential serialization, Reed–Solomon parameters, preamble, symbol duration and hardware compatibility remain unresolved. Acoustic transmission is not implemented in the modern app.
+
+
+## Acoustic native call-chain update (2026-12-19)
+
+The ARMv7 JNI-to-WAV call chain is now traced: JNI receives SSID/password/output path; `init_sound` calls the credential packer; each 30-byte-stride record is converted to PCM; PCM chunks are concatenated; and a mono 32-kHz/16-bit WAV is written. The packer processes 10-byte text chunks and computes a one's-complement byte sum for each generated record. The encoder wrapper uses configuration `[128,32000,1,13,0,0]`; Reed–Solomon initialization visibly supplies 8-bit symbols, polynomial `0x11D`, first-root 1 and primitive step 1. Exact serialized text and complete RS roots/padding remain unresolved. See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
+
+Security note: the original native library logs SSID and password. Modern diagnostics must never persist these values or encoded credential records.
