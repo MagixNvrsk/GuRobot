@@ -1,0 +1,47 @@
+name: Analyze GuRobot sound provisioning library
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - android-modernization
+    paths:
+      - "tools/analyze_sound_library.sh"
+      - "recovered/apktool/lib/**/libsound.so"
+
+permissions:
+  contents: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout modernization branch
+        uses: actions/checkout@v4
+        with:
+          ref: android-modernization
+          fetch-depth: 0
+
+      - name: Install LLVM tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y llvm binutils
+
+      - name: Analyze native libraries
+        run: |
+          chmod +x tools/analyze_sound_library.sh
+          tools/analyze_sound_library.sh
+
+      - name: Commit analysis report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recovered/reports/SOUND_LIBRARY_DISASSEMBLY.md
+          if git diff --cached --quiet; then
+            echo "Analysis report is already current."
+            exit 0
+          fi
+          git commit -m "Add sound provisioning native disassembly report"
+          git fetch origin android-modernization
+          git rebase origin/android-modernization
+          git push origin HEAD:android-modernization
