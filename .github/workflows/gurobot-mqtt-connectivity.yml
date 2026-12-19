@@ -1,0 +1,27 @@
+name: GuRobot MQTT transport connectivity
+
+on:
+  push:
+    branches:
+      - android-modernization
+    paths:
+      - .github/workflows/gurobot-mqtt-connectivity.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Test recovered MQTT websocket TCP listener
+        shell: bash
+        run: |
+          echo "Original APK uses Paho MQTT at mqtt.aidoor.net:8083 with useSSL=false."
+          getent ahosts mqtt.aidoor.net || true
+          timeout 8 bash -c '</dev/tcp/mqtt.aidoor.net/8083'
+          rc=$?
+          echo "TCP_CONNECT_EXIT=$rc (0 means TCP listener accepted the connection)"
+          exit 0
