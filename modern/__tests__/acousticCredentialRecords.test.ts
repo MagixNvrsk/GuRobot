@@ -38,10 +38,10 @@ describe('buildAcousticCredentialRecords', () => {
     // MUTF-8 NUL is C0 80; the SSID byte length is 4, not JS length 3.
     expect(Array.from(withNul)).toContain(0xc0);
     expect(Array.from(withNul)).toContain(0x80);
-    expect(ascii(withNul).slice(1, 3)).toBe('10');
+    expect(ascii(withNul).slice(3, 5)).toBe('04');
     // A supplementary character is two UTF-16 surrogates, each encoded in 3 bytes.
     expect(Array.from(withEmoji)).toHaveLength(2 + 1 + 2 + 6 + 2);
-    expect(ascii(withEmoji).slice(1, 3)).toBe('06');
+    expect(ascii(withEmoji).slice(3, 5)).toBe('06');
   });
 
   it('rejects inputs exceeding the native ten-record capacity', () => {
