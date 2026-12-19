@@ -151,4 +151,6 @@ jobs:
             exit 0
           fi
           git commit -m "Add decompiled GuRobot APK reconstruction baseline"
+          git fetch origin android-modernization
+          git rebase origin/android-modernization
           git push origin HEAD:android-modernization
