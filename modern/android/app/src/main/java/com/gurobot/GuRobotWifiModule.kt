@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.provider.Settings
 import android.content.pm.PackageManager
 import android.net.wifi.WifiManager
 import android.os.Build
@@ -28,6 +29,37 @@ class GuRobotWifiModule(
   private var activePromise: Promise? = null
 
   override fun getName(): String = "GuRobotWifi"
+
+  @ReactMethod
+  fun getConnectedSsid(promise: Promise) {
+    try {
+      val wifiManager = appContext.applicationContext
+        .getSystemService(Context.WIFI_SERVICE) as? WifiManager
+      if (wifiManager == null || !wifiManager.isWifiEnabled) {
+        promise.resolve("")
+        return
+      }
+      @Suppress("DEPRECATION")
+      val rawSsid = wifiManager.connectionInfo?.ssid.orEmpty()
+      val ssid = rawSsid.removeSurrounding("\\\"").trim()
+      promise.resolve(if (ssid == "<unknown ssid>") "" else ssid)
+    } catch (error: SecurityException) {
+      promise.reject("E_WIFI_PERMISSION", "Location permission is required to read the connected Wi-Fi name", error)
+    } catch (error: Exception) {
+      promise.reject("E_WIFI_STATE", "Unable to read the connected Wi-Fi network", error)
+    }
+  }
+
+  @ReactMethod
+  fun openWifiSettings(promise: Promise) {
+    try {
+      val intent = Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+      appContext.startActivity(intent)
+      promise.resolve(true)
+    } catch (error: Exception) {
+      promise.reject("E_WIFI_SETTINGS", "Unable to open Android Wi-Fi settings", error)
+    }
+  }
 
   @ReactMethod
   fun scanNetworks(promise: Promise) {
