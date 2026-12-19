@@ -29,7 +29,7 @@ The original client treats `errcode` as the application-level result and `data` 
 Recovered methods include:
 
 - `/device/bind` — request body includes `user_id` and five-digit voice code.
-- `/device/bind/by_uuid` — binds an already-discovered UUID to a user; exact body fields must be taken from its call site before use.
+- `/device/bind/by_uuid` — exact body is `{user_id, uuid}`; binds an already-discovered UUID to a user.
 - `/device/info/by_id` — read-only device info query.
 - `/device/list` — read-only device list query.
 
