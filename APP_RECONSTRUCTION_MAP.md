@@ -110,6 +110,6 @@ A separate report, `INITIAL_DEVICE_PROVISIONING.md`, documents three distinct pa
 - Acoustic: `SoundBind` encodes SSID/password into a WAV, plays it five times and waits for UDP/12476 JSON containing UUID.
 - Voice-code binding: hold the directory/menu key for two seconds, enter the spoken five-digit code, then POST `user_id` + `code` to `/device/bind`; the server returns the canonical UUID.
 
-The voice code is not proven to be a serial number or a Wi-Fi credential. The localized “Serial Number” label has not yet been tied to the UUID field. No Bluetooth/BLE permissions or provisioning bridge, QR scanner route, or Wi-Fi Direct flow were found in the recovered APK review.
+The voice code is not a serial number or Wi-Fi credential. The Device Info screen's “Serial Number” row is populated from the UUID state, so the app itself displays the UUID under that label; a printed physical serial may differ. No Bluetooth/BLE permissions or provisioning bridge, QR scanner route, or Wi-Fi Direct flow were found in the recovered APK review.
 
 Security note: the original SoftAP helper sends credentials in a local HTTP GET URL and logs that URL. The modern client must never log this request or retain the password unnecessarily.
