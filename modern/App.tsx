@@ -121,6 +121,7 @@ export default function App() {
         {tab === 'Device' && (
           <>
             <WifiScanPanel t={t} />
+            <ProvisioningMethodsPanel t={t} />
             <DeviceDiscoveryPanel t={t} />
           </>
         )}
@@ -189,6 +190,28 @@ function WifiScanPanel({t}: {t: Translations}) {
         </View>
       ))}
       <Text style={styles.discoveryFootnote}>{t.wifiNext}</Text>
+    </View>
+  );
+}
+
+
+function ProvisioningMethodsPanel({t}: {t: Translations}) {
+  const methods = [
+    {title: t.softApTitle, description: t.softApDescription, status: t.softApStatus},
+    {title: t.acousticTitle, description: t.acousticDescription, status: t.acousticStatus},
+    {title: t.voiceCodeTitle, description: t.voiceCodeDescription, status: t.voiceCodeStatus},
+  ];
+
+  return (
+    <View style={styles.discoveryCard}>
+      <Text style={styles.discoveryTitle}>{t.provisioningMethods}</Text>
+      {methods.map(method => (
+        <View key={method.title} style={styles.methodBlock}>
+          <Text style={styles.methodTitle}>{method.title}</Text>
+          <Text style={styles.methodDescription}>{method.description}</Text>
+          <Text style={styles.methodStatus}>{method.status}</Text>
+        </View>
+      ))}
     </View>
   );
 }
@@ -298,6 +321,10 @@ const styles = StyleSheet.create({
   footerText: {fontSize: 11, color: '#8390A2'},
   discoveryCard: {backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, marginBottom: 20, borderWidth: 1, borderColor: '#DDE6F2'},
   discoveryTitle: {fontSize: 16, fontWeight: '700', color: '#17243A'},
+  methodBlock: {paddingTop: 13, marginTop: 13, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#E5EAF1'},
+  methodTitle: {fontSize: 13, fontWeight: '700', color: '#25344A'},
+  methodDescription: {fontSize: 12, lineHeight: 18, color: '#66758A', marginTop: 5},
+  methodStatus: {fontSize: 10, lineHeight: 15, color: '#8B96A6', marginTop: 6},
   discoveryDescription: {fontSize: 12, lineHeight: 18, color: '#66758A', marginTop: 6},
   discoveryButton: {backgroundColor: '#1C4E9A', borderRadius: 10, paddingVertical: 12, alignItems: 'center', marginTop: 14},
   discoveryButtonActive: {backgroundColor: '#8B3F36'},
