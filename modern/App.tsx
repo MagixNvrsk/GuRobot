@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {
   NativeModules,
+  PermissionsAndroid,
   Pressable,
   ScrollView,
   StatusBar,
@@ -37,6 +38,26 @@ export default function App() {
   const [language, setLanguage] = useState<AppLanguage>('ru');
   const [languageLoaded, setLanguageLoaded] = useState(false);
   const t = getTranslations(language);
+
+  useEffect(() => {
+    const errorUtils = (global as any).ErrorUtils;
+    const previousHandler = errorUtils?.getGlobalHandler?.();
+    if (errorUtils?.setGlobalHandler) {
+      errorUtils.setGlobalHandler((error: Error, isFatal?: boolean) => {
+        const details = error?.stack || error?.message || String(error);
+        NativeModules.GuRobotDiagnostics?.log(
+          `${isFatal ? 'FATAL' : 'ERROR'} ${details}`,
+          isFatal ? 'fatal' : 'error',
+        )?.catch(() => undefined);
+        previousHandler?.(error, isFatal);
+      });
+    }
+    return () => {
+      if (previousHandler && errorUtils?.setGlobalHandler) {
+        errorUtils.setGlobalHandler(previousHandler);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -120,6 +141,7 @@ export default function App() {
         <Text style={styles.description}>{t.recoveredRoutes}</Text>
         {tab === 'Device' && (
           <>
+            <DiagnosticsPanel t={t} />
             <WifiScanPanel t={t} />
             <SoftApConnectionPanel t={t} />
             <ProvisioningMethodsPanel t={t} />
@@ -145,6 +167,48 @@ export default function App() {
 }
 
 type Translations = ReturnType<typeof getTranslations>;
+
+function DiagnosticsPanel({t}: {t: Translations}) {
+  const [status, setStatus] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const exportLogs = async () => {
+    setBusy(true);
+    setStatus('');
+    try {
+      if (Number(String(NativeModules.PlatformConstants?.Version || 0)) < 29) {
+        const permission = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
+        );
+        if (permission !== PermissionsAndroid.RESULTS.GRANTED) {
+          throw new Error('LOG_PERMISSION_DENIED');
+        }
+      }
+      const path = await NativeModules.GuRobotDiagnostics.exportLogs();
+      setStatus(`${t.diagnosticsSaved}: ${path}`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      setStatus(message === 'LOG_PERMISSION_DENIED' ? t.diagnosticsPermission : t.diagnosticsError);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <View style={styles.discoveryCard}>
+      <Text style={styles.discoveryTitle}>{t.diagnosticsTitle}</Text>
+      <Text style={styles.discoveryDescription}>{t.diagnosticsDescription}</Text>
+      <Pressable
+        accessibilityRole="button"
+        onPress={exportLogs}
+        disabled={busy || !NativeModules.GuRobotDiagnostics?.exportLogs}
+        style={[styles.discoveryButton, busy && styles.discoveryButtonDisabled]}>
+        <Text style={styles.discoveryButtonText}>{busy ? t.diagnosticsWorking : t.diagnosticsExport}</Text>
+      </Pressable>
+      {status ? <Text style={styles.discoveryCount}>{status}</Text> : null}
+    </View>
+  );
+}
 
 function WifiScanPanel({t}: {t: Translations}) {
   const [networks, setNetworks] = useState<WifiNetwork[]>([]);
