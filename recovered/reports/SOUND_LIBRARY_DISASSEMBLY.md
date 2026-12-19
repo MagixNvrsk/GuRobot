@@ -8823,6 +8823,7 @@ Disassembly of section .text:
     65b2:      	<unknown>
 ~~~
 
+
 ### Relevant embedded strings (file offsets)
 ~~~text
     605 libsound.so
@@ -14732,6 +14733,160 @@ Disassembly of section .text:
     52b2:      	<unknown>
 ~~~
 
+### Focused local PCM synthesis disassembly (ARMv7 Thumb)
+
+~~~asm
+
+recovered/apktool/lib/armeabi-v7a/libsound.so:	file format elf32-littlearm
+
+Disassembly of section .text:
+
+00003514 <encoder_getpcm>:
+    3660:      	push	{r4, r5, r6, r7, lr}
+    3662:      	add	r7, sp, #0xc
+    3664:      	push.w	{r8, r9, r10, r11}
+    3668:      	sub	sp, #0xc
+    366a:      	mov	r4, r3
+    366c:      	mov	r11, r1
+    366e:      	mov	r9, r0
+    3670:      	cmp	r2, #0x1
+    3672:      	str	r2, [sp, #0x8]
+    3674:      	blt	0x36fe <encoder_getpcm+0x1ea> @ imm = #0x86
+    3676:      	ldr	r0, [sp, #0x8]
+    3678:      	mov.w	r8, #0x0
+    367c:      	mov.w	r10, #0x0
+    3680:      	subs	r0, #0x1
+    3682:      	str	r0, [sp, #0x4]
+    3684:      	movw	r0, #0x2440
+    3688:      	asr.w	r2, r10, #0x1f
+    368c:      	movt	r0, #0x3
+    3690:      	mov	r6, r0
+    3692:      	umull	r0, r1, r10, r6
+    3696:      	mla	r1, r2, r6, r1
+    369a:      	ldr	r2, [sp, #0x4]
+    369c:      	asrs	r3, r2, #0x1f
+    369e:      	blx	0x39dc <encoder_getpcm+0x4c8> @ imm = #0x33c
+    36a2:      	mov	r5, r0
+    36a4:      	umull	r0, r1, r8, r6
+    36a8:      	asr.w	r2, r8, #0x1f
+    36ac:      	asrs	r3, r4, #0x1f
+    36ae:      	mla	r1, r2, r6, r1
+    36b2:      	mov	r2, r4
+    36b4:      	blx	0x39dc <encoder_getpcm+0x4c8> @ imm = #0x324
+    36b8:      	bl	0x3706 <encoder_getpcm+0x1f2> @ imm = #0x4a
+    36bc:      	mov	r6, r4
+    36be:      	mov	r4, r0
+    36c0:      	movw	r0, #0xc910
+    36c4:      	subs	r0, r0, r5
+    36c6:      	bl	0x3706 <encoder_getpcm+0x1f2> @ imm = #0x3c
+    36ca:      	mov.w	r1, #0x4000
+    36ce:      	movs	r2, #0x0
+    36d0:      	movw	r5, #0x3ae1
+    36d4:      	add	r8, r11
+    36d6:      	smlal	r1, r2, r0, r5
+    36da:      	lsrs	r0, r1, #0xf
+    36dc:      	orr.w	r0, r0, r2, lsl #17
+    36e0:      	movw	r2, #0x451f
+    36e4:      	subs	r0, r2, r0
+    36e6:      	muls	r0, r4, r0
+    36e8:      	mov	r4, r6
+    36ea:      	add.w	r0, r0, #0x4000
+    36ee:      	lsrs	r0, r0, #0xf
+    36f0:      	strh.w	r0, [r9, r10, lsl #1]
+    36f4:      	add.w	r10, r10, #0x1
+    36f8:      	ldr	r0, [sp, #0x8]
+    36fa:      	cmp	r0, r10
+    36fc:      	bne	0x3684 <encoder_getpcm+0x170> @ imm = #-0x7c
+    36fe:      	add	sp, #0xc
+    3700:      	pop.w	{r8, r9, r10, r11}
+    3704:      	pop	{r4, r5, r6, r7, pc}
+    3706:      	push	{r4, r5, r6, r7, lr}
+    3708:      	add	r7, sp, #0xc
+    370a:      	str	r8, [sp, #-4]!
+    370e:      	movw	r1, #0x6525
+    3712:      	movw	r3, #0x9220
+    3716:      	movt	r1, #0xa2f9
+    371a:      	movw	r12, #0x8000
+    371e:      	smmla	r1, r1, r0, r0
+    3722:      	movt	r3, #0x1
+    3726:      	movt	r12, #0xffff
+    372a:      	asrs	r2, r1, #0x11
+    372c:      	add.w	r1, r2, r1, lsr #31
+    3730:      	movw	r2, #0x2440
+    3734:      	movt	r2, #0x3
+    3738:      	mls	r0, r1, r2, r0
+    373c:      	cmp	r0, #0x0
+    373e:      	it	lt
+    3740:      	addlt	r0, r0, r2
+    3742:      	sub.w	r1, r0, #0x30000
+    3746:      	cmp	r0, r3
+    3748:      	it	gt
+    374a:      	subgt.w	r0, r1, #0x2440
+    374e:      	movw	r2, #0xc911
+    3752:      	cmp	r0, r2
+    3754:      	blt	0x3764 <encoder_getpcm+0x250> @ imm = #0xc
+    3756:      	sub.w	r0, r0, #0x18000
+    375a:      	mov.w	lr, #0x1
+    375e:      	sub.w	r0, r0, #0x1220
+    3762:      	b	0x377a <encoder_getpcm+0x266> @ imm = #0x14
+    3764:      	movw	r1, #0x36f0
+    3768:      	mov.w	lr, #0x0
+    376c:      	movt	r1, #0xffff
+    3770:      	cmp	r0, r1
+    3772:      	itt	lt
+    3774:      	movlt.w	lr, #0x1
+    3778:      	addlt	r0, r0, r3
+    377a:      	lsls	r1, r0, #0x11
+    377c:      	asrs	r4, r0, #0x1f
+    377e:      	umull	r3, r2, r1, r0
+    3782:      	movw	r8, #0x111
+    3786:      	mla	r2, r1, r4, r2
+    378a:      	lsls	r4, r4, #0x11
+    378c:      	orr.w	r4, r4, r0, lsr #15
+    3790:      	adds.w	r3, r3, #0x80000000
+    3794:      	mla	r2, r4, r0, r2
+    3798:      	adc	r2, r2, #0x0
+    379c:      	umull	r3, r5, r1, r2
+    37a0:      	asrs	r6, r2, #0x1f
+    37a2:      	mla	r1, r1, r6, r5
+    37a6:      	movs	r6, #0x0
+    37a8:      	mov.w	r5, #0x4000
+    37ac:      	adds.w	r3, r3, #0x80000000
+    37b0:      	mla	r1, r4, r2, r1
+    37b4:      	mov.w	r4, #0x80000000
+    37b8:      	adc	r1, r1, #0x0
+    37bc:      	smull	r2, r3, r2, r1
+    37c0:      	lsls	r3, r3, #0x11
+    37c2:      	orr.w	r3, r3, r2, lsr #15
+    37c6:      	adds.w	r2, r4, r2, lsl #17
+    37ca:      	adc	r2, r3, #0x0
+    37ce:      	movs	r3, #0x0
+    37d0:      	mov.w	r4, #0x4000
+    37d4:      	cmp.w	lr, #0x0
+    37d8:      	smlal	r5, r6, r2, r8
+    37dc:      	movw	r2, #0xeaac
+    37e0:      	movt	r2, #0xffff
+    37e4:      	smlal	r4, r3, r1, r2
+    37e8:      	lsr.w	r1, r5, #0xf
+    37ec:      	orr.w	r1, r1, r6, lsl #17
+    37f0:      	lsr.w	r2, r4, #0xf
+    37f4:      	orr.w	r2, r2, r3, lsl #17
+    37f8:      	add	r0, r2
+    37fa:      	add	r0, r1
+    37fc:      	movw	r1, #0x7fff
+    3800:      	it	ne
+    3802:      	rsbne	r0, r0, #0
+    3804:      	cmp	r0, r12
+    3806:      	it	le
+    3808:      	movle	r0, r12
+    380a:      	cmp	r0, r1
+    380c:      	it	ge
+    380e:      	movge	r0, r1
+    3810:      	ldr	r8, [sp], #4
+    3814:      	pop	{r4, r5, r6, r7, pc}
+~~~
+
+
 ### Relevant embedded strings (file offsets)
 ~~~text
     605 libsound.so
@@ -19286,6 +19441,7 @@ Disassembly of section .text:
     581c:      	popl	%ebp
     581d:      	retl
 ~~~
+
 
 ### Relevant embedded strings (file offsets)
 ~~~text
@@ -24212,6 +24368,7 @@ Disassembly of section .text:
     6d0c:      	jr	$ra
 		...
 ~~~
+
 
 ### Relevant embedded strings (file offsets)
 ~~~text
