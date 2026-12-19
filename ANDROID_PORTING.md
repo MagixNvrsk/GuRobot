@@ -72,4 +72,4 @@ The APK was fetched through the GitHub file API and its ZIP central directory wa
 
 ## Next action
 
-Inspect `recovered/javascript/index.android.bundle` after the readable-bundle workflow completes; identify screens, navigation, state, API calls and native bridge contracts. Then establish the exact React Native/dependency versions and reconstruct a Gradle project around verified findings. The decoded manifest has no explicit `uses-sdk` element, but Apktool metadata records minSdk 16 and targetSdk 26. Do not copy incompatible 32-bit native libraries into an ARM64 build. See `RECONSTRUCTION_NOTES.md` for the recovered architecture and security findings.
+Establish exact React Native/dependency versions, then reconstruct a Gradle project around the verified screen, API and native-bridge contracts in `APP_RECONSTRUCTION_MAP.md`. The decoded manifest has no explicit `uses-sdk` element, but Apktool metadata records minSdk 16 and targetSdk 26. Do not copy incompatible 32-bit native libraries into an ARM64 build. See `RECONSTRUCTION_NOTES.md` for the recovered architecture and security findings.
