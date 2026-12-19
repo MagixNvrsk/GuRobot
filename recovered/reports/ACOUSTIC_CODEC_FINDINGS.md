@@ -329,3 +329,19 @@ This identifies the mathematical polynomial and its two coefficients, but it doe
 ### CI correction
 
 Build #82 exposed one JavaScript-only edge case in the new range-reducer tests: negative division by a positive period produced `-0`, while the native integer quotient is simply zero. The reducer now canonicalizes a zero quotient to positive `0`. The failed run's other checks passed: localization (67 matching RU/EN top-level keys) and five of six test suites. A fresh CI run is required to validate this correction.
+
+
+
+### Thumb polynomial: carry-flag trace across 64-bit multiply helper
+
+A register/flag trace of the Thumb body at `0x37E4–0x3878` narrows the fixed-point arithmetic further. The ARM helper reached through veneer `0x6594` (target `0x4A0C`) performs the low-64-bit product using `UMULL`, `MUL`, `MLA`, and non-flag-setting `ADD`. None of those helper instructions updates CPSR condition flags. The veneer also uses non-flag-setting instructions. Therefore, a carry consumed by a caller-side `ADCS` can survive the helper call and originate in an earlier Thumb instruction.
+
+Confirmed examples in this routine:
+
+- At `0x37EC`, `LSLS r0,r1,#17` sets the carry flag from the bit shifted out of the signed angle. The intervening stores, register moves, veneer, and multiply helper do not overwrite that flag. The `ADCS r4,r5` at `0x37FE` consumes it when forming the high word of the first intermediate product.
+- The next sign-extension operation `ASRS r3,r4,#31` at `0x3800` updates carry. The following helper call preserves it, and `ADCS r6,r5` at `0x3810` consumes that carry.
+- The third product is reconstructed with `LSRS r2,r0,#15`, `LSLS r0,r1,#17`, `ORRS`, then `ADCS r0,r5` at `0x3826`. The carry consumed here comes from the immediately preceding left shift, not from the multiply helper.
+- The coefficient stages similarly reconstruct shifted 64-bit results using explicit low/high words, `ADDS`/`ADCS`, and logical shifts. The positive coefficient literal is `0x111`; the negative coefficient is `0xFFFFEAAC`. The rounding/bit-discard behavior is consequently stage-specific and cannot safely be replaced by one generic `roundQ15` operation at every multiply.
+
+This is a material constraint for a portable port: model the helper as a low-64-bit multiply **without changing carry**, then reproduce every caller instruction that sets or consumes carry in its original order. A high-level polynomial expression or a sequence of independently rounded Q15 multiplies is not bit-exact evidence. The mathematical approximation remains `x - x^3/6 + x^5/120`; exact output still requires a full instruction-level transcription and comparison with PCM emitted by the original library.
+
