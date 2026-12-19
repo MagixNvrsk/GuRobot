@@ -124,3 +124,10 @@ This reconstructs the byte-level record layout from format strings and call-site
 
 
 The four format strings occur contiguously in both recovered ARM read-only data sections: at file offset 0x6830 in armeabi and 0x56c0 in armeabi-v7a. The updated analysis workflow records these offsets and the section bytes in SOUND_LIBRARY_DISASSEMBLY.md.
+
+
+## Initial fixed-tone sequence before credential symbols
+
+The state-machine branch at the start of ARMv7 encoder_getpcm is separate from the nibble-to-frequency path. While the encoder state flag is zero, it selects freq_point[mode] directly and emits a complete PCM tone block. The constructor initializes the repeat counter to zero and the repeat limit to one; the getpcm comparison is against repeat_limit * 2, so this initial block is emitted twice before the state switches to normal 4-bit symbol processing.
+
+For the observed mode 1, the selected entry is freq_point[1] = 2213 Hz (the second entry of the first frequency bank). At 64 ms per block, this is a **two-tone fixed-frequency lead-in of approximately 128 ms**, followed by the data symbols drawn from the mode-1 bank (8662–11500 Hz). This is consistent with a synchronization/preamble function, but the receiver-side meaning is not proven. The exported sync_word object (0x0F0F) is present in the library; this trace does not yet prove that the two lead-in tones encode that word.
