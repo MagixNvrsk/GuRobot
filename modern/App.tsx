@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   NativeModules,
   Pressable,
@@ -220,6 +220,11 @@ function DeviceDiscoveryPanel({t}: {t: Translations}) {
   const [active, setActive] = useState(false);
   const [devices, setDevices] = useState<DiscoveredDevice[]>([]);
   const [error, setError] = useState('');
+  const discoveryErrorRef = useRef(t.discoveryError);
+
+  useEffect(() => {
+    discoveryErrorRef.current = t.discoveryError;
+  }, [t.discoveryError]);
 
   useEffect(() => {
     const subscription = subscribeToUdpDiscovery(
@@ -230,7 +235,7 @@ function DeviceDiscoveryPanel({t}: {t: Translations}) {
           return Array.from(next.values()).sort((a, b) => b.receivedAt - a.receivedAt);
         });
       },
-      () => setError(t.discoveryError),
+      () => setError(discoveryErrorRef.current),
     );
     return () => {
       subscription.remove();
