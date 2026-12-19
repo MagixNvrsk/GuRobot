@@ -11,7 +11,7 @@
 - React Native root component name: `gurobot`
 - Android platform build metadata: build platform `26`, name `8.0.0` (Android 8.0-era toolchain)
 - Decoded manifest has no explicit `<uses-sdk>` element, but Apktool's decoded `apktool.yml` records minSdk 16 and targetSdk 26. Platform build metadata is API 26 / Android 8.0.0. These are distinct fields.
-- Recovered source snapshot: 2,689 Java files, Apktool-decoded resources/manifest, and the original Metro bundle.
+- Recovered source snapshot: 2,689 Java files across JADX source/resource outputs (2,658 in `sources/`), Apktool-decoded resources/manifest, and a readable Prettier-formatted Metro bundle.
 
 ## Recovered application architecture
 
