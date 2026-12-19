@@ -18,7 +18,7 @@ The original APK and reverse-engineering archive may retain original-language ev
 - [x] Add an in-app RU / EN language selector.
 - [x] Make Russian the initial language.
 - [x] Localize the currently visible navigation, Wi-Fi scan, UDP discovery, status, and screen-inventory text.
-- [ ] Persist language selection across app restarts using Android preferences.
+- [x] Persist language selection across app restarts using Android SharedPreferences through a native React Native bridge.
 - [ ] Replace all remaining hard-coded UI strings with translation keys.
 - [ ] Translate every recovered screen and every newly implemented screen into both Russian and English.
 - [x] Localize the Wi-Fi scan permission rationale and its Allow/Cancel actions in Russian and English.
