@@ -10,7 +10,7 @@
 
 ## Runtime and product clues
 
-- Embedded React runtime reports React `16.4.1`; this aligns with the React Native 0.56-era dependency family. The exact React Native patch version is not yet proven.
+- The bundle embeds `reactNativeVersion = { major: 0, minor: 56, patch: 0 }`, confirming React Native `0.56.0`. The React runtime reports React `16.4.1`, which is consistent with that release.
 - App version: `1.0.1`; app-store build flag is enabled.
 - Default product: `yunxigu_gurobot`; another product flavor supported by the bundle is `loobot`.
 - Default locale: `en-US`; bundle includes English and Chinese locale resources and a language-selection screen.
