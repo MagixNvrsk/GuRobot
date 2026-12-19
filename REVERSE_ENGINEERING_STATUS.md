@@ -134,3 +134,8 @@ These are static-analysis findings only. The 30-byte stride is **not** claimed t
 The ARMv7 JNI-to-WAV call chain is now traced: JNI receives SSID/password/output path; `init_sound` calls the credential packer; each 30-byte-stride record is converted to PCM; PCM chunks are concatenated; and a mono 32-kHz/16-bit WAV is written. The packer processes 10-byte text chunks and computes a one's-complement byte sum for each generated record. The encoder wrapper uses configuration `[128,32000,1,13,0,0]`; Reed–Solomon initialization visibly supplies 8-bit symbols, polynomial `0x11D`, first-root 1 and primitive step 1. Exact serialized text and complete RS roots/padding remain unresolved. See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
 
 Security note: the original native library logs SSID and password. Modern diagnostics must never persist these values or encoded credential records.
+
+
+## Acoustic tone generator update (2026-12-19)
+
+The ARMv7 `encoder_getpcm` trace now confirms low-nibble-first 4-bit symbol extraction from the RS-coded byte stream, frequency lookup in `freq_point[mode*16 + symbol]`, and the active mode-1 second frequency bank. At 32 kHz, each generated tone block is 2048 signed 16-bit samples (4096 bytes), i.e. 64 ms. This materially narrows the codec, but sync/end framing, complete RS roots/padding, oscillator phase behavior and physical compatibility remain open. Details: [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
