@@ -206,7 +206,7 @@ function SoftApConnectionPanel({t}: {t: Translations}) {
     setChecking(true);
     setError('');
     try {
-      const current = await getConnectedWifiSsid();
+      const current = await getConnectedWifiSsid(t);
       setSsid(current);
     } catch {
       setError(t.softApWaiting);
