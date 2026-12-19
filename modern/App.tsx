@@ -16,6 +16,7 @@ import {
 import type {DiscoveredDevice} from './src/services/udpDiscovery';
 import {scanWifiNetworks} from './src/services/wifiNetworks';
 import type {WifiNetwork} from './src/services/wifiNetworks';
+import {getTranslations, type AppLanguage} from './src/i18n';
 
 type TabName = 'Home' | 'Voicemail' | 'Device';
 
@@ -23,34 +24,50 @@ const screens: Record<TabName, string[]> = {
   Home: ['AlbumGroup', 'AlbumDetail', 'StoryPlayer', 'CollectAudio'],
   Voicemail: ['DialogRecord', 'InviteMember', 'MsgNofification'],
   Device: [
-    'DeviceInfo',
-    'ChooseWiFi',
-    'WifiSettings',
-    'ApBindDevice',
-    'VoiceCodeBind',
-    'SoundBind',
-    'OtaUpgrade',
-    'FamilyCircle',
-    'AlarmClock',
-    'ChildrenLock',
-    'EmailAuth',
-    'MultipleLanguage',
-    'RegionSelect',
-    'DeviceSetting',
-    'EditProfile',
+    'DeviceInfo', 'ChooseWiFi', 'WifiSettings', 'ApBindDevice',
+    'VoiceCodeBind', 'SoundBind', 'OtaUpgrade', 'FamilyCircle',
+    'AlarmClock', 'ChildrenLock', 'EmailAuth', 'MultipleLanguage',
+    'RegionSelect', 'DeviceSetting', 'EditProfile',
   ],
 };
 
 export default function App() {
   const [tab, setTab] = useState<TabName>('Home');
+  const [language, setLanguage] = useState<AppLanguage>('ru');
+  const t = getTranslations(language);
+
+  const tabLabels: Record<TabName, string> = {
+    Home: t.tabHome,
+    Voicemail: t.tabVoicemail,
+    Device: t.tabDevice,
+  };
 
   return (
     <View style={styles.root}>
       <StatusBar barStyle="dark-content" />
       <View style={styles.header}>
-        <Text style={styles.eyebrow}>RECOVERED APPLICATION</Text>
-        <Text style={styles.title}>GuRobot</Text>
-        <Text style={styles.subtitle}>Modern Android reconstruction · RN 0.89.1</Text>
+        <Text style={styles.eyebrow}>{t.appEyebrow}</Text>
+        <Text style={styles.title}>{t.appTitle}</Text>
+        <Text style={styles.subtitle}>{t.appSubtitle}</Text>
+        <View style={styles.languageRow}>
+          <Text style={styles.languageLabel}>{t.language}</Text>
+          <View style={styles.languageSwitch}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{selected: language === 'ru'}}
+              onPress={() => setLanguage('ru')}
+              style={[styles.languageOption, language === 'ru' && styles.languageOptionActive]}>
+              <Text style={[styles.languageText, language === 'ru' && styles.languageTextActive]}>RU</Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{selected: language === 'en'}}
+              onPress={() => setLanguage('en')}
+              style={[styles.languageOption, language === 'en' && styles.languageOptionActive]}>
+              <Text style={[styles.languageText, language === 'en' && styles.languageTextActive]}>EN</Text>
+            </Pressable>
+          </View>
+        </View>
       </View>
 
       <View style={styles.tabs}>
@@ -60,22 +77,19 @@ export default function App() {
             onPress={() => setTab(item)}
             style={[styles.tab, tab === item && styles.tabActive]}>
             <Text style={[styles.tabText, tab === item && styles.tabTextActive]}>
-              {item}
+              {tabLabels[item]}
             </Text>
           </Pressable>
         ))}
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.sectionTitle}>{tab}</Text>
-        <Text style={styles.description}>
-          Recovered route inventory. Screen behavior and backend integration are being
-          rebuilt from the original APK.
-        </Text>
+        <Text style={styles.sectionTitle}>{tabLabels[tab]}</Text>
+        <Text style={styles.description}>{t.recoveredRoutes}</Text>
         {tab === 'Device' && (
           <>
-            <WifiScanPanel />
-            <DeviceDiscoveryPanel />
+            <WifiScanPanel t={t} />
+            <DeviceDiscoveryPanel t={t} />
           </>
         )}
         {screens[tab].map((screen, index) => (
@@ -83,22 +97,22 @@ export default function App() {
             <View style={styles.number}>
               <Text style={styles.numberText}>{String(index + 1).padStart(2, '0')}</Text>
             </View>
-            <Text style={styles.screenName}>{screen}</Text>
-            <Text style={styles.status}>PENDING</Text>
+            <Text style={styles.screenName}>{t.screens[screen as keyof typeof t.screens]}</Text>
+            <Text style={styles.status}>{t.pending}</Text>
           </View>
         ))}
       </ScrollView>
 
       <View style={styles.footer}>
-        <Text style={styles.footerText}>Original APK: 1.0.1 · Package: com.gurobot</Text>
+        <Text style={styles.footerText}>{t.footer}</Text>
       </View>
     </View>
   );
 }
 
+type Translations = ReturnType<typeof getTranslations>;
 
-
-function WifiScanPanel() {
+function WifiScanPanel({t}: {t: Translations}) {
   const [networks, setNetworks] = useState<WifiNetwork[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -112,7 +126,7 @@ function WifiScanPanel() {
       setNetworks(result.networks);
       setScanUpdated(result.updated);
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Wi-Fi scan failed');
+      setError(reason instanceof Error ? reason.message : t.scanError);
     } finally {
       setLoading(false);
     }
@@ -120,42 +134,34 @@ function WifiScanPanel() {
 
   return (
     <View style={styles.discoveryCard}>
-      <Text style={styles.discoveryTitle}>Wi-Fi setup</Text>
-      <Text style={styles.discoveryDescription}>
-        Scan nearby networks before sending the selected network credentials to a new device.
-      </Text>
+      <Text style={styles.discoveryTitle}>{t.wifiSetup}</Text>
+      <Text style={styles.discoveryDescription}>{t.wifiDescription}</Text>
       <Pressable
         accessibilityRole="button"
         onPress={scan}
         disabled={loading}
         style={[styles.discoveryButton, loading && styles.discoveryButtonDisabled]}>
-        <Text style={styles.discoveryButtonText}>
-          {loading ? 'Scanning…' : 'Scan Wi-Fi networks'}
-        </Text>
+        <Text style={styles.discoveryButtonText}>{loading ? t.scanning : t.scanWifi}</Text>
       </Pressable>
       {error ? <Text style={styles.discoveryError}>{error}</Text> : null}
-      {scanUpdated === false ? (
-        <Text style={styles.discoveryFootnote}>Android returned cached scan results; try again in a moment for a fresh scan.</Text>
-      ) : null}
-      <Text style={styles.discoveryCount}>{networks.length} network(s) found</Text>
+      {scanUpdated === false ? <Text style={styles.discoveryFootnote}>{t.cachedResults}</Text> : null}
+      <Text style={styles.discoveryCount}>{t.networksFound}: {networks.length}</Text>
       {networks.map(network => (
         <View key={network.bssid || network.ssid} style={styles.deviceResult}>
           <View style={styles.deviceResultText}>
             <Text style={styles.deviceUuid}>{network.ssid}</Text>
             <Text style={styles.deviceAddress}>
-              {network.capabilities || 'Security not reported'} · Signal {network.level} dBm
+              {network.capabilities || t.securityNotReported} · {t.signal} {network.level} {t.dbm}
             </Text>
           </View>
         </View>
       ))}
-      <Text style={styles.discoveryFootnote}>
-        Network scanning is implemented. Credential entry and acoustic provisioning are the next steps.
-      </Text>
+      <Text style={styles.discoveryFootnote}>{t.wifiNext}</Text>
     </View>
   );
 }
 
-function DeviceDiscoveryPanel() {
+function DeviceDiscoveryPanel({t}: {t: Translations}) {
   const [active, setActive] = useState(false);
   const [devices, setDevices] = useState<DiscoveredDevice[]>([]);
   const [error, setError] = useState('');
@@ -188,17 +194,15 @@ function DeviceDiscoveryPanel() {
         setActive(true);
       }
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Unable to start UDP discovery');
+      setError(reason instanceof Error ? reason.message : t.discoveryError);
       setActive(false);
     }
   };
 
   return (
     <View style={styles.discoveryCard}>
-      <Text style={styles.discoveryTitle}>Local device discovery</Text>
-      <Text style={styles.discoveryDescription}>
-        Listens for GuRobot devices on UDP port 12476. Devices must be on the same local network.
-      </Text>
+      <Text style={styles.discoveryTitle}>{t.localDiscovery}</Text>
+      <Text style={styles.discoveryDescription}>{t.localDiscoveryDescription}</Text>
       <Pressable
         accessibilityRole="button"
         onPress={toggleDiscovery}
@@ -210,15 +214,13 @@ function DeviceDiscoveryPanel() {
         ]}>
         <Text style={styles.discoveryButtonText}>
           {!isUdpDiscoveryAvailable()
-            ? 'Android native module unavailable'
-            : active
-              ? 'Stop discovery'
-              : 'Search for devices'}
+            ? t.nativeUnavailable
+            : active ? t.stopDiscovery : t.searchDevices}
         </Text>
       </Pressable>
       {error ? <Text style={styles.discoveryError}>{error}</Text> : null}
       <Text style={styles.discoveryCount}>
-        {active ? 'Listening' : 'Not searching'} · {devices.length} device(s) found
+        {active ? t.listening : t.searchDevices} · {t.devicesFound}: {devices.length}
       </Text>
       {devices.map(device => (
         <View key={device.uuid} style={styles.deviceResult}>
@@ -226,22 +228,27 @@ function DeviceDiscoveryPanel() {
             <Text style={styles.deviceUuid}>{device.uuid}</Text>
             <Text style={styles.deviceAddress}>{device.address}:{device.port}</Text>
           </View>
-          <Text style={styles.deviceFound}>FOUND</Text>
+          <Text style={styles.deviceFound}>{t.found}</Text>
         </View>
       ))}
-      <Text style={styles.discoveryFootnote}>
-        Discovery is not authentication. Device binding will be confirmed by the secure account API.
-      </Text>
+      <Text style={styles.discoveryFootnote}>{t.discoveryNotAuth}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: {flex: 1, backgroundColor: '#F4F6FA'},
-  header: {paddingHorizontal: 24, paddingTop: 28, paddingBottom: 20},
+  header: {paddingHorizontal: 24, paddingTop: 28, paddingBottom: 16},
   eyebrow: {fontSize: 11, letterSpacing: 1.6, fontWeight: '700', color: '#66758A'},
   title: {fontSize: 32, fontWeight: '800', color: '#17243A', marginTop: 8},
   subtitle: {fontSize: 13, color: '#66758A', marginTop: 5},
+  languageRow: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16},
+  languageLabel: {fontSize: 13, fontWeight: '600', color: '#53657D'},
+  languageSwitch: {flexDirection: 'row', padding: 3, borderRadius: 10, backgroundColor: '#E8EDF5'},
+  languageOption: {minWidth: 48, paddingVertical: 7, alignItems: 'center', borderRadius: 8},
+  languageOptionActive: {backgroundColor: '#FFFFFF'},
+  languageText: {fontSize: 12, fontWeight: '700', color: '#66758A'},
+  languageTextActive: {color: '#1C4E9A'},
   tabs: {flexDirection: 'row', marginHorizontal: 20, padding: 5, borderRadius: 14, backgroundColor: '#E8EDF5'},
   tab: {flex: 1, alignItems: 'center', paddingVertical: 11, borderRadius: 10},
   tabActive: {backgroundColor: '#FFFFFF'},
