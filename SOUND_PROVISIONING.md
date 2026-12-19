@@ -209,3 +209,14 @@ The next pass over the ARMv7 Thumb listing confirms a few details that can be st
 No byte-level credential packet, field order, Reed–Solomon parameters/block layout, preamble, symbol duration, or receiver-side acceptance rule is considered recovered yet. In particular, do not infer a 30-byte on-air packet from the 30-byte pointer stride, and do not implement a transmitter based only on the frequency table. A compatible encoder still requires resolving the helper functions/data tables and testing generated audio against a physical robot in provisioning mode.
 
 The modern application therefore continues to treat acoustic provisioning as **research in progress**; it does not transmit the Wi-Fi password acoustically yet.
+ 
+
+## Confirmed JNI-to-WAV pipeline (ARMv7)
+
+The native bridge takes three Java strings: SSID, password, and output WAV path. `init_sound` calls `encodessid(ssid,password,...)`, processes the returned records with `encoder_to_pcm` at a 30-byte input stride, stores each PCM chunk, concatenates the chunks with `combine_pcm`, and writes a WAV file through `pcmToWav`. The string packer visibly divides its formatted credential text into 10-byte chunks, computes a one's-complement byte sum for each generated record, and stores each output record in a 30-byte slot. The exact format strings and complete record serialization remain unresolved.
+
+The observed `encoder_to_pcm` configuration is `[128, 32000, 1, 13, 0, 0]`. The Reed–Solomon initializer is called with `symsize=8`, `gfpoly=0x11D`, `fcr=1`, and `prim=1`; roots/padding are derived from state and still need full mapping. WAV output is mono, 32000 Hz, 16-bit PCM (64000 bytes/s).
+
+**Security warning:** the original JNI/native entry point logs SSID and password. The modern app must not do this. Its diagnostics must never store credentials, encoded credential records, or complete sensitive request payloads.
+
+See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md) for instruction-level evidence and remaining unknowns.
