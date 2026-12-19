@@ -1,0 +1,39 @@
+name: GuRobot API connectivity check
+
+on:
+  push:
+    branches:
+      - android-modernization
+    paths:
+      - .github/workflows/gurobot-api-connectivity.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Probe legacy API origin (read-only GET)
+        shell: bash
+        run: |
+          set +e
+          for url in "https://api.en.gurobot.cn/" "https://api.en.gurobot.cn/web_api/v1/"; do
+            echo "===== $url ====="
+            curl --silent --show-error --location --max-time 20 \
+              --connect-timeout 8 --dump-header /tmp/headers.txt \
+              --output /tmp/body.txt --write-out '\nCURL_HTTP_STATUS=%{http_code}\nREMOTE_IP=%{remote_ip}\nTLS_VERIFY=%{ssl_verify_result}\nTOTAL_SECONDS=%{time_total}\n' \
+              "$url"
+            rc=$?
+            echo "CURL_EXIT=$rc"
+            if [ -f /tmp/headers.txt ]; then
+              sed -n '1,12p' /tmp/headers.txt
+            fi
+            if [ -f /tmp/body.txt ]; then
+              head -c 1200 /tmp/body.txt
+              echo
+            fi
+            rm -f /tmp/headers.txt /tmp/body.txt
+          done
