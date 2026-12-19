@@ -57,7 +57,7 @@ The application is not a simple WebView. The JavaScript bundle drives the UI and
 6. **APK installation:** modern package installation requires PackageInstaller flows and user-granted unknown-source permission; legacy VIEW intents are not sufficient.
 7. **Native ABI gap:** original bundled native libraries have no arm64-v8a or x86_64 payload. Every retained native module must be rebuilt or replaced with 64-bit-capable versions; 32-bit libraries cannot be renamed or reused as 64-bit libraries.
 8. **Credentials/configuration:** Firebase/Google service identifiers and an API key are embedded in decoded resources, as is common in APKs. Do not copy these values into new source files or logs. Verify ownership and restrictions, rotate/restrict exposed keys where appropriate, and use app-specific Firebase configuration.
-9. **Manifest compatibility:** the decoded manifest has no uses-sdk declaration, despite platform build metadata indicating Android 8.0-era tools. Determine the actual effective SDK policy before setting Gradle values.
+9. **Manifest compatibility:** the decoded manifest has no explicit uses-sdk declaration, but Apktool metadata records minSdk 16 and targetSdk 26. The modernization build must raise targetSdk after API compatibility work.
 
 ## Reconstruction strategy
 
