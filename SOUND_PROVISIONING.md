@@ -131,3 +131,48 @@ separated bands. This is a strong working hypothesis, not yet a complete
 modulation specification. The mapping from input bits/bytes to these tones,
 symbol duration, framing, and the role of each filter parameter still need
 to be traced through the encoder routines and checked against a device.
+
+
+## Expanded encoder disassembly (analysis workflow run #4)
+
+The expanded Thumb report now includes `init_sound`, `encodessid1`,
+`encoder_create`, `encoder_setinput`, `encoder_getpcm`,
+`encoder_getoutsize` and `encoder_reset`.
+
+Additional conclusions from the ARMv7 control flow:
+
+- `encoder_getpcm` extracts a 4-bit value (a nibble, masked with `0x0F`)
+  from the input bitstream and uses it as an index into a 16-entry frequency
+  table. The encoder therefore uses a **16-symbol tone alphabet** at this
+  stage, rather than a simple two-frequency bit-at-a-time scheme.
+- The table lookup selects a 64-byte group based on an encoder mode field,
+  then indexes one of 16 32-bit frequency entries. This matches the three
+  16-frequency groups recovered from `freq_point`.
+- Both `str2pcm` and `encoder_to_pcm` construct an encoder configuration
+  with values `[128, 32000, 1, 13, 0, 0]`. The field at offset +8 is passed
+  through as the table-group/mode selector; its value is `1` in these paths.
+  Therefore the second frequency group (8,662–11,500 Hz) is selected in
+  those paths. The meanings of the other configuration fields still need
+  confirmation from the full call graph.
+- `init_sound` and `encodessid1` advance their output pointer in 30-byte
+  increments while processing chunks. This is a confirmed internal chunk
+  stride, but it is not yet enough to define the complete over-the-air frame
+  format.
+- The WAV path remains mono 16-bit PCM at 32 kHz. The 16-entry lookup and
+  frequency-group selection are codec facts; they do not establish symbol
+  duration, preamble layout, checksum placement, Reed–Solomon block sizes,
+  or how the receiver synchronizes.
+
+This supports describing the native codec as a 16-tone / 4-bit-symbol
+frequency-based acoustic modem. Avoid claiming a fully recovered 16-FSK
+wire protocol until symbol timing, tone transitions, frame layout and
+receiver compatibility have been verified.
+
+## Relationship to other onboarding paths
+
+The acoustic path is only one of the original app's three setup/binding
+options. The Wi-Fi selection screen routes either to the SoftAP path
+(`WifiSettings`) or the acoustic path (`SoundBind`). A third path,
+`VoiceCodeBind`, accepts a five-digit code spoken by the robot and binds
+the device through the cloud; it does not transmit the home Wi-Fi password.
+See `INITIAL_DEVICE_PROVISIONING.md`.
