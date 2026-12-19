@@ -225,7 +225,7 @@ The two call sites in the synthesis loop now identify the exact operands:
 
 The 64-bit products are formed with `UMULL` plus `MLA` sign correction before the division call. `sampleIndex` is the loop counter; `phaseAccumulator` starts at zero and is incremented by the selected frequency once per sample. For the observed configuration, the divisor in the second expression is 32000 and the block contains 2048 samples.
 
-This resolves the integer angle-scaling operation at the call sites, including the signed 64-bit division semantics. It does **not** by itself prove a bit-identical TypeScript/Java/Kotlin implementation: the division helper, sine helper, signed shifts, multiply-accumulate rounding and final sample conversion must still be ported and checked against a PCM fixture emitted by the original native library. Do not enable credential transmission or acoustic provisioning based on static disassembly alone.
+This resolves the integer angle-scaling operation at the call sites, including the signed 64-bit division semantics. The angle arithmetic and outer Q15 window/multiply stages now have isolated TypeScript reference code with unit tests. The sine helper, its exact reciprocal-based range reduction, and the complete assembled PCM output still require an instruction-faithful port and comparison with a PCM fixture emitted by the original native library. Do not enable credential transmission or acoustic provisioning based on static disassembly alone.
 
 ### Executable Q15 outer PCM stages
 
@@ -239,3 +239,15 @@ The outer sample-combination stages from `0x36D0–0x36F0` are now represented i
 Deterministic tests cover positive and negative multiply rounding, the edge/centre window coefficients, final multiply, saturation, and invalid input domains. The code remains isolated from UI, audio I/O, and provisioning. These tests validate the reconstructed arithmetic stage, not end-to-end waveform compatibility.
 
 CI was also updated so changes under `modern/__tests__/**` and `modern/tsconfig.json` trigger the Android build/test workflow; previously the path filter omitted test-only changes.
+
+### Sine helper range reduction — instruction-level control flow
+
+Further reading of the Thumb helper at `0x3706` clarifies the branch thresholds after the initial whole-turn reduction:
+
+1. Estimate the whole-turn quotient from the signed input using the reciprocal constant `0xA2F96525`; the helper then corrects the quotient sign toward truncation semantics, subtracts `quotient * 0x32440`, and normalizes a negative remainder by adding `0x32440`.
+2. For a normalized remainder above `0x19220` (102944, the Q15 π constant), subtract `0x32440` to obtain the signed half-turn interval.
+3. If the result is at least `0xC911` (51473), subtract `0x19220` (π) and set the output sign flag.
+4. Otherwise, if the result is below `0xFFFF36F0` (−51472), add `0x19220` (π) and set the output sign flag.
+5. The polynomial stage therefore receives an angle folded into the central interval around zero; the sign flag is applied after the polynomial calculation.
+
+The reciprocal multiply is not interchangeable with a generic floating-point modulo when bit identity matters: its exact signed high-word multiply and quotient correction must be retained. The polynomial constants remain `−0x1554` (−5460) and `0x0111` (273), with the native 64-bit multiply/round sequence still to be transcribed instruction-for-instruction.
