@@ -64,3 +64,24 @@ The modern client was corrected to match this wire format while still requiring 
 
 - [Read-only method probe](https://github.com/MagixNvrsk/GuRobot/actions/runs/50472760134)
 - [API origin and app-version probe](https://github.com/MagixNvrsk/GuRobot/actions/runs/50472727735)
+
+
+## MQTT transport check
+
+On 2026-12-19, a GitHub Actions runner resolved `mqtt.aidoor.net` to `47.104.230.220` and successfully opened a TCP connection to port `8083` (`/dev/tcp` returned exit code 0).
+
+This confirms DNS and TCP listener availability only. It does not establish a successful MQTT WebSocket upgrade, MQTT CONNECT acceptance, authentication, subscription, or message exchange.
+
+Recovered original client configuration from the bundled JavaScript:
+
+- Paho MQTT JavaScript client, constructed as `new Paho.MQTT.Client("mqtt.aidoor.net", 8083, clientId)`.
+- `clientId = "App_" + uuid + "_" + Math.floor(Date.now())`.
+- `timeout: 5`, `keepAliveInterval: 60`, `useSSL: false`, `cleanSession: true`.
+- No username or password is supplied in the visible `connect()` options.
+- Successful connection subscribes to `storybox/<uuid>/app` at QoS 0.
+- App publishes to `storybox/<uuid>/server` at QoS 2.
+- Paho's WebSocket client is used; TCP port 8083 alone does not tell us the WebSocket path or broker authorization policy.
+
+Security note: the original transport is unencrypted. Do not send credentials, private messages, or real device commands during diagnostic tests. A production replacement should use verified TLS (WSS) if the broker supports it; compatibility must be established separately.
+
+Workflow: https://github.com/MagixNvrsk/GuRobot/actions/runs/50472846953
