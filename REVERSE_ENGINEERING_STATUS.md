@@ -100,3 +100,18 @@ The current app is a reconstruction scaffold, not yet feature-complete parity wi
 ## Handover
 
 Start with [REVERSE_ENGINEERING_INDEX.md](REVERSE_ENGINEERING_INDEX.md), then read this status ledger, the relevant protocol document and the source files referenced there. Preserve the forensic `recovered/` snapshot as read-only evidence; implement changes under `modern/`.
+
+
+## MQTT call-site trace update (2026-12-19)
+
+The original bundle's MQTT builder module (Metro module 806) and connection class (module 810) have now been traced beyond identifier enumeration. The exact outbound envelope, play payload, generic control payload, state-query messages, OTA notification fields and audio-download notification fields are documented in [MQTT_PROTOCOL.md](MQTT_PROTOCOL.md).
+
+Additional APK-confirmed details:
+- Paho connect options: timeout 5 s, keepalive 60 s, clean session true, plaintext WebSocket, no explicit username/password in the visible options object.
+- Client ID uses `App_<uuid>_<Math.floor(Date.now())>`.
+- Reconnect delay is 5 seconds when the user remains logged in and a UUID exists.
+- UI control event strings are `forward`, `backward`, `resume`, `pause`, `volume`, `bodylock`, and `sleeptime`.
+- Incoming state handler reads battery/firmware, online status/version, volume, body-lock and playback fields. It also handles voice events and account removal notifications.
+- Full schemas for offline voice list, ACK and song-list messages remain unknown.
+
+This is still client-side evidence only. Broker CONNECT, subscription, physical robot command execution and acknowledgements have not been verified. See the safe test plan in [MQTT_PROTOCOL.md](MQTT_PROTOCOL.md).
