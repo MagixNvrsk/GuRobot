@@ -84,3 +84,6 @@ The original native entry point logs SSID/password values. This behavior is unsa
 
 
 The 32-kHz/mode-1 path converts RS-coded bytes into 4-bit symbols, low nibble first, then indexes the second 16-entry frequency bank. Each tone block is 2048 mono 16-bit samples (4096 bytes), corresponding to 64 ms at 32 kHz. See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
+
+
+**RS clarification:** although the native library exports generic Reed–Solomon functions, the observed provisioning wrapper passes `[128,32000,1,13,0,0]`; its zero RS-enable/configuration word bypasses both RS initialization and RS encoding. Treat RS as an optional library capability, not part of the traced active provisioning stream.
