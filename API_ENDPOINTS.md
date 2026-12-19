@@ -117,3 +117,66 @@ These tests prove route reachability and validation behavior only. They do not p
 ## Required contract work
 
 For each endpoint, eventually record: API version, method, query parameters, JSON request keys/types, success response, application-level error codes, side effects, auth requirement, and whether it has been tested against a controlled account. Keep credentials and personal data out of examples and CI logs.
+
+
+## Additional request contracts recovered from call sites
+
+The following request bodies and API versions were read directly from the original bundle (device API module 706; messaging/family module 808; family module 809). These are stronger evidence than path enumeration alone.
+
+### Device endpoints
+
+| Path | API version | JSON body |
+|---|---|---|
+| `/device/bind` | v1 | `{user_id, code}` |
+| `/device/bind/by_uuid` | v1 | `{user_id, uuid}` |
+| `/device/unbind` | v1 | `{user_id}` |
+| `/device/list` | v1 | `{user_id}` |
+| `/device/ota/new_version/by_uuid` | v1 | `{uuid}` |
+| `/device/aivoice/list` | v1 | `{uuid, create_at, type, page_size:20}` |
+| `/device/reminder/list` | v1 | `{uuid, latest_id, page_size:20}` |
+| `/device/reminder/remove` | v1 | `{uuid, reminder_id}` |
+| `/device/info/by_id` | v1 | `{user_id}` |
+| `/device/app/version` | v1 | `{user_id, uuid, app_version, extra}` |
+
+### Account endpoints
+
+| Path | API version | JSON body |
+|---|---|---|
+| `/mobile/user/signin` | v1 | `{account, password}` |
+| `/mobile/user/signup` | v1 | `{account, password, name}` |
+| `/mobile/user/account/check` | v1 | `{account}` |
+| `/mobile/user/edit` | v1 | `{name}` |
+
+The original profile-edit helper references a `callback` identifier not defined in its visible function arguments. Treat this as a possible legacy defect; the intended body `{name}` is clear, but successful callback behavior needs validation.
+
+### Voice and messaging endpoints
+
+| Path | API version | JSON body |
+|---|---|---|
+| `/mobile/chat/voice/list` | v1 | `{uuid, voice_id, page_size, user_id}` |
+| `/mobile/message/count` | v2 | `{user_id}` |
+| `/mobile/familycircle/user/list` | v1 | `{uuid}` |
+| `/mobile/familycircle/user/remove` | v1 | `{uuid, user_id}` |
+| `/mobile/familycircle/user/invite` | v2 | `{from_user_id, to_user_id, from_nick_name, uuid}` |
+| `/mobile/user/push_token/add` | v1 | `{user_id, platform, push_token}` |
+
+The family invitation helper obtains `from_user_id`, `nickName` and `uuid` from the locally stored signed-in user and takes `to_user_id` as its argument. The family removal helper uses the robot UUID plus the target member's user ID.
+
+### Upload endpoint (multipart, not JSON)
+
+The original `uploadVoice` helper builds a `FormData` body with a file part named `file` and sets request headers `uuid` and `userid`. It posts to `/mobile/voice/upload` using v1. The source also passes a local audio URI and filename. Exact server-side accepted media types, size limits and response schema are not yet established. Do not copy personal voice recordings into test fixtures.
+
+## API version usage established so far
+
+- Device binding, device info/list, OTA lookup, reminders and AI voice list use v1.
+- Account sign-in/sign-up/check/profile update use v1.
+- Family list/remove use v1; family invitation uses v2.
+- Message count uses v2.
+- Voice-message list and upload use v1.
+- Album group/list APIs include v2 while album detail uses v1 (see the media API call sites).
+
+## Important implementation notes
+
+- The original wrapper sends POST JSON for the contracts above; voice upload is multipart with identity in headers.
+- A function name is not a guarantee of correct legacy behavior. In particular, inspect the original `unbindDevice` response mapping and profile-edit callback before porting them verbatim.
+- These schemas are client-side recovered contracts. They do not establish that the current server accepts the request, that the account is authorized, or that a real robot will react.
