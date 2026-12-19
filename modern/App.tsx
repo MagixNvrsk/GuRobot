@@ -46,7 +46,7 @@ export default function App() {
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="dark-content" backgroundColor="#F4F6FA" />
+      <StatusBar barStyle="dark-content" />
       <View style={styles.header}>
         <Text style={styles.eyebrow}>RECOVERED APPLICATION</Text>
         <Text style={styles.title}>GuRobot</Text>
