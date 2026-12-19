@@ -132,3 +132,13 @@ This correction removes the unverified `0xA2F96525` reciprocal from executable c
 The Build #80 `armeabi/libsound.so` Thumb listing at `0x3790` reveals Q15 polynomial coefficients `+273` (`0x0111), `-5460` (`0xFFFFEAAC)), and the `0x4000` rounding bias on the coefficient multiplies. The recovered mathematical form is consistent with `x - x³/6 + x⁵/120`; the function then applies the quadrant sign and saturates to signed 16-bit output. The low-64-bit multiply and carry sequence is still not ported as a bit-exact implementation, so this is a mathematical reconstruction, not PCM equivalence.
 
 CI run #82 failed one test because JavaScript represented the zero quotient of a negative input as `-0`. The range reducer now normalizes zero to `0`. Localization and the other five test suites passed in that failed run. Await the fresh run before treating the correction as verified.
+
+
+
+### Thumb carry propagation audit — Build #80 ARM disassembly
+
+A further trace of `0x37E4–0x3878` confirms that the low-64-bit multiply helper at `0x4A0C` and its veneer preserve CPSR flags: the helper uses non-flag-setting `UMULL`, `MUL`, `MLA`, `MOV`, and `ADD`. Caller-side `ADCS` instructions therefore consume carry values set by earlier shifts/additions, not by the multiply itself. In particular, the first `ADCS` at `0x37FE` consumes carry from `LSLS r0,r1,#17` at `0x37EC`; later stages have their own distinct carry producers and consumers.
+
+The detailed instruction/carry trace is recorded in `recovered/reports/ACOUSTIC_CODEC_FINDINGS.md`. This rules out a generic implementation that independently rounds every polynomial multiply. Exact sine output remains unimplemented pending full register-pair transcription and comparison against native PCM. Acoustic provisioning remains disabled.
+
+CI run #83: localization, unit tests, and TypeScript validation passed; Android debug APK build is still running. No artifact is declared available until the workflow and uploaded APK are verified.
