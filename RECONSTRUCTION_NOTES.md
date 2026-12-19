@@ -83,7 +83,7 @@ The application is not a simple WebView. The JavaScript bundle drives the UI and
 - [x] JADX DEX decompilation (2,689 Java files).
 - [x] Initial application metadata and native module inventory.
 - [x] User authorization to reconstruct from the APK.
-- [ ] Readable JavaScript bundle recovery and inspection.
+- [x] Readable JavaScript bundle recovery and initial navigation/API/native-bridge map.
 - [ ] Determine React Native and third-party package versions.
 - [ ] Reconstruct Gradle project and modern native module implementations.
 - [ ] Build and test on current Android versions and 64-bit ABIs.
