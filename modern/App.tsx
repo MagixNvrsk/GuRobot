@@ -84,6 +84,7 @@ export default function App() {
           <View style={styles.languageSwitch}>
             <Pressable
               accessibilityRole="button"
+              disabled={!languageLoaded}
               accessibilityState={{selected: language === 'ru'}}
               onPress={() => changeLanguage('ru')}
               style={[styles.languageOption, language === 'ru' && styles.languageOptionActive]}>
@@ -91,6 +92,7 @@ export default function App() {
             </Pressable>
             <Pressable
               accessibilityRole="button"
+              disabled={!languageLoaded}
               accessibilityState={{selected: language === 'en'}}
               onPress={() => changeLanguage('en')}
               style={[styles.languageOption, language === 'en' && styles.languageOptionActive]}>
