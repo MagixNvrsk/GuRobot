@@ -251,3 +251,11 @@ Further reading of the Thumb helper at `0x3706` clarifies the branch thresholds 
 5. The polynomial stage therefore receives an angle folded into the central interval around zero; the sign flag is applied after the polynomial calculation.
 
 The reciprocal multiply is not interchangeable with a generic floating-point modulo when bit identity matters: its exact signed high-word multiply and quotient correction must be retained. The polynomial constants remain `−0x1554` (−5460) and `0x0111` (273), with the native 64-bit multiply/round sequence still to be transcribed instruction-for-instruction.
+
+### ARMv7 sine helper reciprocal reduction — executable reference
+
+The helper at `0x3706` now has an isolated TypeScript range-reduction implementation in `modern/src/services/acousticSineRange.ts`. The initial `SMMLA` uses the signed constant whose bit pattern is `0xA2F96525`; its result is combined with the original signed input, then shifted by 17 with the ARM sign correction equivalent to division truncated toward zero. The resulting turn count is multiplied by `0x32440` and removed with 32-bit `MLS` semantics. The implementation uses BigInt for the signed high-word product and explicitly restores 32-bit wraparound for the remainder.
+
+The subsequent native folds are represented literally: normalize a negative remainder by adding `0x32440`; fold values above `0x19220` by subtracting one period; then apply the asymmetric quadrant thresholds `>= 0xC911` and `< -0xC910`, adjusting by `0x19220` and returning a separate negate flag. Tests cover full-turn boundaries, both quadrant thresholds, signed turns, large signed-32-bit inputs, and invalid domains.
+
+This closes the range-reduction/control-flow portion of the sine helper, not the polynomial itself. The 64-bit polynomial multiply/round sequence and sign application still need instruction-level transcription. No PCM generation or provisioning connection has been enabled; bit-exact compatibility still requires a native-generated PCM fixture.
