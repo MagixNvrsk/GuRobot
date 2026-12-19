@@ -142,3 +142,11 @@ A further trace of `0x37E4–0x3878` confirms that the low-64-bit multiply helpe
 The detailed instruction/carry trace is recorded in `recovered/reports/ACOUSTIC_CODEC_FINDINGS.md`. This rules out a generic implementation that independently rounds every polynomial multiply. Exact sine output remains unimplemented pending full register-pair transcription and comparison against native PCM. Acoustic provisioning remains disabled.
 
 CI run #83: localization, unit tests, and TypeScript validation passed; Android debug APK build is still running. No artifact is declared available until the workflow and uploaded APK are verified.
+
+
+
+### Build #83 — successful APK and expanded ARM carry audit
+
+CI run #83 (`50515694554`, source commit `5956195d0f64fcfbff15d0b00ca4bf4f0d3fd11d`) completed successfully. Localization, unit tests, TypeScript validation, Android debug APK build, and artifact upload all passed. The uploaded artifact contains standalone APKs for `arm64-v8a`, `armeabi-v7a`, `x86`, and `x86_64`. The `arm64-v8a` APK is 38,948,336 bytes and includes `assets/index.android.bundle`; SHA-256: `6e119e2474056abba42efc3e9188fbea7c21937c97f917eb29a56547096291d9`. This is the build suitable for the user's POCO X7 Pro.
+
+The Build #83 ARM disassembly artifact was also re-opened and the carry-flow map for the polynomial body was expanded through `0x385A`. The full address-by-address map is in `recovered/reports/ACOUSTIC_CODEC_FINDINGS.md`. This remains reverse-engineering evidence, not proof of bit-exact PCM; a native-generated golden PCM fixture is still required. Provisioning stays disabled pending that comparison and physical robot testing.
