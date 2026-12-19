@@ -1,0 +1,154 @@
+name: Decompile GuRobot APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - android-modernization
+    paths:
+      - ".github/workflows/decompile-apk.yml"
+      - "GuRobot_1.0.1_APKPure.apk"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gurobot-apk-decompile-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout modernization branch
+        uses: actions/checkout@v4
+        with:
+          ref: android-modernization
+          fetch-depth: 0
+
+      - name: Install APK decompiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y apktool unzip curl jq default-jre-headless
+          mkdir -p "$RUNNER_TEMP/jadx"
+          release="$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest)"
+          tag="$(jq -r '.tag_name' <<< "$release")"
+          asset_url="$(jq -r '.assets[] | select(.name | test("^jadx-[0-9.]+\\.zip$")) | .browser_download_url' <<< "$release" | head -n 1)"
+          test -n "$tag"
+          test -n "$asset_url"
+          curl -fL "$asset_url" -o "$RUNNER_TEMP/jadx.zip"
+          unzip -q "$RUNNER_TEMP/jadx.zip" -d "$RUNNER_TEMP/jadx"
+          chmod +x "$RUNNER_TEMP/jadx/bin/jadx"
+          apktool --version
+          "$RUNNER_TEMP/jadx/bin/jadx" --version
+
+      - name: Decode resources and Android manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="GuRobot_1.0.1_APKPure.apk"
+          mkdir -p recovered/apktool recovered/reports
+          sha256sum "$APK" | tee recovered/reports/apk-sha256.txt
+          apktool d -f -o recovered/apktool "$APK" 2>&1 | tee recovered/reports/apktool.log
+          test -s recovered/apktool/AndroidManifest.xml
+          cp recovered/apktool/AndroidManifest.xml recovered/reports/AndroidManifest.xml
+
+      - name: Decompile DEX to Java sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovered/jadx recovered/reports
+          set +e
+          "$RUNNER_TEMP/jadx/bin/jadx" --show-bad-code --deobf -d recovered/jadx GuRobot_1.0.1_APKPure.apk 2>&1 | tee recovered/reports/jadx.log
+          jadx_status=${PIPESTATUS[0]}
+          set -e
+          echo "$jadx_status" > recovered/reports/jadx-exit-code.txt
+          java_count="$(find recovered/jadx -type f -name '*.java' | wc -l)"
+          echo "java_sources=$java_count" | tee recovered/reports/source-count.txt
+          if [ "$java_count" -eq 0 ]; then
+            echo "JADX did not produce Java sources" >&2
+            exit 1
+          fi
+
+      - name: Summarize manifest and application components
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          path = Path("recovered/apktool/AndroidManifest.xml")
+          root = ET.parse(path).getroot()
+          ns = "{http://schemas.android.com/apk/res/android}"
+          def attr(node, name):
+              return node.get(ns + name, "")
+          lines = [
+              "# Decompiled APK metadata",
+              "",
+              f"- Package: `{root.get('package', 'unknown')}`",
+              f"- Version code: `{attr(root, 'versionCode') or 'not declared'}`",
+              f"- Version name: `{attr(root, 'versionName') or 'not declared'}`",
+          ]
+          uses = root.find("uses-sdk")
+          if uses is not None:
+              lines += [
+                  f"- minSdk: `{attr(uses, 'minSdkVersion') or 'not declared'}`",
+                  f"- targetSdk: `{attr(uses, 'targetSdkVersion') or 'not declared'}`",
+              ]
+          lines += ["", "## Permissions", ""]
+          permissions = sorted({attr(n, 'name') for n in root.findall("uses-permission") if attr(n, 'name')})
+          lines += [f"- `{p}`" for p in permissions] or ["- No uses-permission entries found."]
+          app = root.find("application")
+          lines += ["", "## Application", ""]
+          if app is not None:
+              lines += [
+                  f"- label: `{attr(app, 'label') or 'not declared'}`",
+                  f"- theme: `{attr(app, 'theme') or 'not declared'}`",
+                  f"- allowBackup: `{attr(app, 'allowBackup') or 'platform default'}`",
+              ]
+              for tag in ("activity", "activity-alias", "service", "receiver", "provider"):
+                  nodes = app.findall(tag)
+                  if nodes:
+                      lines += ["", f"### {tag.title()} declarations", ""]
+                      for node in nodes:
+                          lines.append(f"- `{attr(node, 'name') or 'unnamed'}` exported=`{attr(node, 'exported') or 'implicit'}`")
+          Path("recovered/reports/APK_METADATA.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: Record recovered source inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "# Decompiled source inventory"
+            echo
+            echo "Generated from GuRobot_1.0.1_APKPure.apk by JADX and Apktool."
+            echo
+            echo "## Java/Kotlin source packages"
+            echo
+            find recovered/jadx/sources -type f \( -name '*.java' -o -name '*.kt' \) | sort | sed 's#^#- `#; s#$#`#'
+            echo
+            echo "## Resource directories"
+            echo
+            find recovered/apktool/res -mindepth 1 -maxdepth 1 -type d | sort | sed 's#^#- `#; s#$#`#'
+          } > recovered/README.md
+
+      - name: Commit decompiled project snapshot
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recovered/
+          if git diff --cached --quiet; then
+            echo "No decompilation changes to commit."
+            exit 0
+          fi
+          git commit -m "Add decompiled GuRobot APK reconstruction baseline"
+          git push origin HEAD:android-modernization
