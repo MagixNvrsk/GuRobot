@@ -115,3 +115,8 @@ Additional APK-confirmed details:
 - Full schemas for offline voice list, ACK and song-list messages remain unknown.
 
 This is still client-side evidence only. Broker CONNECT, subscription, physical robot command execution and acknowledgements have not been verified. See the safe test plan in [MQTT_PROTOCOL.md](MQTT_PROTOCOL.md).
+
+
+## HTTP API call-site trace update (2026-12-19)
+
+Additional request schemas are now recorded in [API_ENDPOINTS.md](API_ENDPOINTS.md): device reminders and AI voice list, family circle/invite/remove, push token registration, chat voice list, album/audio browse/search/detail, favourites/collections, playback history and device audio download. The media endpoint inventory now distinguishes API v1 and v2 per call site. These are recovered request contracts; successful response schemas and current backend behavior remain partially unknown.
