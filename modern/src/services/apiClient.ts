@@ -8,7 +8,7 @@ const DEFAULT_TIMEOUT_MS = 15000;
 
 export type ApiRequestOptions = {
   accessToken: string;
-  regionCode?: string;
+  queryParams?: Record<string, string>;
   timeoutMs?: number;
 };
 
@@ -45,10 +45,10 @@ export async function postApi<TResponse, TBody extends object>(
     throw new Error('API path must be an absolute path within the configured API origin');
   }
 
-  const query = new URLSearchParams({
-    app_version: '1.1.0',
-    region_code: options.regionCode || '',
-  });
+  // Query parameter names are deliberately caller-supplied: the legacy bundle
+  // shows version/region parameters, but their exact wire names still need
+  // call-site verification before they are hard-coded here.
+  const query = new URLSearchParams(options.queryParams || {});
   const url = `${API_ORIGIN}/web_api/${API_VERSION}${path}?${query.toString()}`;
   const controller = new AbortController();
   const timeout = setTimeout(
