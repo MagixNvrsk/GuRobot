@@ -81,3 +81,22 @@ This gives a concrete screen inventory for rebuilding navigation and checking fe
 3. Create a fresh Gradle/RN project with a modern supported RN version and a reproducible wrapper/CI.
 4. Reimplement native modules with modern APIs and tests, beginning with Wi-Fi discovery, UDP, secure HTTP, sound provisioning, and push messages.
 5. Connect each recovered screen to the new services, then validate the three main tabs and the binding/OTA flows against the original APK.
+
+## HTTP API surface enumerated from the bundle
+
+The following path strings are present in the recovered JS bundle (the API wrapper prepends `/web_api/{v1|v2}`):
+
+- Collections: `/collect/album/add`, `/collect/album/remove`, `/collect/audio/add`, `/collect/audio/count`, `/collect/audio/list`, `/collect/audio/remove`
+- Device: `/device/aivoice/list`, `/device/app/version`, `/device/audio/download/add`, `/device/audio/download/status`, `/device/bind`, `/device/bind/by_uuid`, `/device/info/by_id`, `/device/list`, `/device/ota/new_version/by_uuid`, `/device/reminder/list`, `/device/reminder/remove`, `/device/unbind`
+- Media: `/mobile/album/detail`, `/mobile/album/grouplist`, `/mobile/album/list`, `/mobile/album/search`, `/mobile/audio/collect/remove/list`, `/mobile/audio/detail`, `/mobile/audio/list`, `/mobile/audio/play/record`, `/mobile/audio/search`, `/mobile/group/album/list`
+- Messaging/family: `/mobile/chat/voice/list`, `/mobile/familycircle/user/info`, `/mobile/familycircle/user/invite`, `/mobile/familycircle/user/list`, `/mobile/familycircle/user/remove`, `/mobile/message/count`, `/mobile/message/list`, `/mobile/message/remove`, `/mobile/message/update`
+- Account/configuration: `/mobile/region/list`, `/mobile/user/account/check`, `/mobile/user/edit`, `/mobile/user/email/auth`, `/mobile/user/email/code`, `/mobile/user/push_token/add`, `/mobile/user/signin`, `/mobile/user/signup`, `/mobile/version/check`, `/mobile/voice/upload`, `/mobile/banner/list`
+
+## MQTT message identifiers enumerated from the bundle
+
+The bundle includes message IDs for heartbeat, online status/address, device volume, body lock, playback status/song lists, device commands, firmware upgrade, voice playback, family-member removal, offline voice lists, and device download notifications. Exact identifiers recovered include:
+
+- Device-to-server: `MQTT_D2S_SEND_HEART_BEAT`, `MQTT_D2S_ONLINE_STATUS`, `MQTT_D2S_ONLINE_ADDRESS`, `MQTT_D2S_SET_VOLUME`, `MQTT_D2S_SET_BODY_LOCK`, `MQTT_D2S_SET_PLAY_STATUS`, `MQTT_D2S_GET_PLAY_SONG`, `MQTT_D2S_GET_SONG_LISTS`, `MQTT_D2S_GET_UPGRADE`, `MQTT_D2S_SEND_SLEEP_TIME`.
+- Server-to-device/app: `MQTT_S2D_COMMAND`, `MQTT_S2D_GET_VOLUME`, `MQTT_S2D_GET_BODY_LOCK`, `MQTT_S2D_GET_PLAY_STATUS`, `MQTT_S2D_GET_LINE_STATUS`, `MQTT_S2D_SET_PLAY_SONG`, `MQTT_S2D_SET_SONG_LISTS`, `MQTT_S2D_SET_UPGRADE`, `MQTT_S2D_SEND_OFFLINE_VOICE_LIST`, `MQTT_S2D_SEND_DEIVCE_DOWNLOAD`, `MQTT_S2D_SERVER_DEVICE_ACK`, `MQTT_S2A_PLAY_VOICE`, `MQTT_S2A_REMOVE_FAMILY_CIRCLE_USER`.
+
+This endpoint/message inventory is a starting point for API contract tests; request/response payloads, MQTT topics, authentication, and QoS still need to be traced from the surrounding call sites and verified against the service.
