@@ -113,3 +113,16 @@ A separate report, `INITIAL_DEVICE_PROVISIONING.md`, documents three distinct pa
 The voice code is not a serial number or Wi-Fi credential. The Device Info screen's “Serial Number” row is populated from the UUID state, so the app itself displays the UUID under that label; a printed physical serial may differ. No Bluetooth/BLE permissions or provisioning bridge, QR scanner route, or Wi-Fi Direct flow were found in the recovered APK review.
 
 Security note: the original SoftAP helper sends credentials in a local HTTP GET URL and logs that URL. The modern client must never log this request or retain the password unnecessarily.
+
+
+## MQTT call-site trace — exact builders
+
+The formatted bundle contains a dedicated message builder module (Metro module 806), command string constants (module 807), and MQTT connection implementation (module 810). Full recovered structures and numeric IDs are maintained in [MQTT_PROTOCOL.md](MQTT_PROTOCOL.md).
+
+Confirmed outbound shapes:
+- Audio playback: `head.id=33541`, `head.cmd="setPlaySong"`, body data includes `trackListId`, `trackId`, `duration`, `url`, `trackName`, `type`.
+- Generic control: `head.id=33545`, `head.cmd="command"`, body `command:{cmd,data}`; supported action strings include `forward`, `backward`, `resume`, `pause`, `volume`, `bodylock`, `sleeptime`.
+- State queries: `getLineStatus` (33552), `getVolume` (33538), `getPlayStatus` (33539), `getBodyLock` (33543), `getShutdown` (36866).
+- OTA notification: `setUpgrade` (33282); audio download notification: `setDownloadAudios` (36865).
+
+Connection options and incoming body fields are documented in [MQTT_PROTOCOL.md](MQTT_PROTOCOL.md). These are recovered client contracts, not proof of broker or firmware acceptance.
