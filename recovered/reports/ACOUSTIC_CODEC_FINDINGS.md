@@ -154,3 +154,22 @@ Consequently the defensible output of this pass is the **four-argument synthesis
 - The 32-kHz wrapper configuration and 4096-byte output block are established in the earlier sections of this report.
 - The optional Reed–Solomon branch is separate and disabled for the observed wrapper configuration; its large helper path must not be mistaken for normal tone generation.
 - The native routine's exact sample formula remains **unresolved**. No frequency-only sine approximation is being represented as bit-compatible.
+
+
+## ARMv7 PCM oscillator — fixed-point sine path partially recovered
+
+The `armeabi-v7a` build preserves a much clearer local-code sequence after the exported `encoder_getpcm` symbol. The synthesis routine begins at `0x3660`; a local helper at `0x3706` performs angle reduction/quadrant handling and a fixed-point polynomial calculation, then clamps its result to signed 16-bit limits. This is strong evidence that the observed path uses a software fixed-point sine approximation rather than a table lookup or floating-point `sin()` call.
+
+The outer sample loop provides these observations:
+
+- A phase accumulator starts at zero and is advanced by the selected frequency once per output sample.
+- The accumulated phase is scaled by the reciprocal of the sample rate before being passed to the sine helper. This is consistent with the standard discrete-time phase relation \(2\pi f n/F_s\).
+- The helper's angle-reduction constant is `0x00032440` (205888), numerically matching \(2\pi \times 32768\) to fixed-point rounding. The quarter-turn constant `0x0000c910` (51472) matches \((\pi/2) \times 32768\).
+- A second angle is derived from the sample index and block length, passed through the same helper, and combined with the tone result before the final signed-16-bit sample is stored.
+- The final path uses integer multiply/rounding and saturates to the signed 16-bit range.
+
+This is a meaningful advance, but the **exact final amplitude/window equation is not yet asserted**. The second, block-position-dependent term and constant `0x451f` participate in the final multiply; their intended envelope and scaling need to be independently reconstructed and tested. The sample-loop phase accumulator is local to this synthesis call (initialized to zero at routine entry), so the evidence currently points to phase restarting for each generated tone block rather than carrying phase between calls. This should still be confirmed by comparing native PCM from adjacent blocks.
+
+### Compatibility implications
+
+A faithful independent implementation should reproduce the native fixed-point arithmetic, angle wrapping, quadrant folding, polynomial coefficients, rounding, saturation, and block-position multiplier. A plain floating-point sine wave with a guessed amplitude/window is not bit-compatible. The routine is still not wired into the app; the next validation target is a native-generated reference WAV (or a small captured PCM fixture) for a known frequency, followed by sample-by-sample comparison against a port.
