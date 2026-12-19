@@ -68,7 +68,7 @@ The APK was fetched through the GitHub file API and its ZIP central directory wa
 
 ## Current status
 
-**Reconstruction authorized; static recovery completed.** Apktool decoded the manifest/resources and JADX recovered 2,689 Java files. Confirmed package/version/root component and custom native integrations are documented in `RECONSTRUCTION_NOTES.md`. The next gate is to inspect the recovered JavaScript bundle and establish exact dependency versions before creating a Gradle project. No adapted APK has been built yet.
+**Static recovery completed.** Apktool decoded the manifest/resources, JADX recovered 2,689 Java files, and the Metro bundle has been formatted and checked. The screen/navigation map, API paths, MQTT message IDs and native bridge contracts are documented in `APP_RECONSTRUCTION_MAP.md`. React 16.4.1 points to a React Native 0.56-era build, but the exact RN patch and npm dependency versions still need confirmation. No Gradle project or modern APK has been built yet.
 
 ## Next action
 
