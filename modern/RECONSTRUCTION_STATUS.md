@@ -65,3 +65,8 @@
 - Acoustic provisioning evidence and reverse-engineering tasks: see `SOUND_PROVISIONING.md`.
 - UDP listener now acquires/releases an Android Wi-Fi multicast lock while active and declares `CHANGE_WIFI_MULTICAST_STATE`.
 - The legacy raw UDP event remains available; the modern UI consumes a second enriched event with sender address and port.
+
+
+- Added a reproducible native-library analysis workflow. The generated report is `recovered/reports/SOUND_LIBRARY_DISASSEMBLY.md`; it includes architecture-aware Thumb disassembly and recovered codec symbols/constants.
+- The sound module's WAV writer was confirmed to emit mono 16-bit PCM at 32 kHz. A 48-entry frequency table and sync/filter constants were recovered; the exact bit-to-tone mapping is still under analysis.
+- The first TypeScript CI check exposed two RN 0.89 typing issues (StatusBar prop and native event callback). Both were corrected; the subsequent TypeScript validation step passed. Android Gradle assembly is still running for the newer revision.
