@@ -73,7 +73,7 @@ The wrapper `encoder_to_pcm` creates an encoder with this six-word configuration
 - next parameter: 13;
 - two remaining words: zero.
 
-The encoder constructor selects a mode-specific path for the 32000-Hz sample rate. Its Reed–Solomon initialization call visibly supplies `symsize=8`, `gfpoly=0x11D`, `fcr=1`, and `prim=1`; the remaining roots/padding arguments are taken from the encoder state and are not yet fully interpreted. The observed primitive polynomial is therefore confirmed, but the complete RS code parameters and resulting parity length are not.
+The encoder constructor selects a mode-specific path for the 32000-Hz sample rate. The generic optional Reed–Solomon setup uses `symsize=8`, `gfpoly=0x11D`, `fcr=1`, and `prim=1`; its remaining roots/padding arguments are state-derived. However, the actual wrapper passes `[128,32000,1,13,0,0]`, so the RS-enable field is zero and this setup is skipped in the observed provisioning invocation.
 
 ### WAV output
 
@@ -92,7 +92,7 @@ A focused trace of `encoder_getpcm` resolves the next layer of the modem:
 - The symbol is masked with `0x0F`, then used as an index into a 16-entry frequency bank. The bank base is selected by the encoder mode: `freq_point + mode * 16` entries. Thus the 48-entry table is three selectable 16-tone banks, not one 48-symbol alphabet.
 - The observed wrapper sets mode 1, so it selects the **second bank** (the 16 values previously recorded from 8662 to 11500 Hz).
 - For the 32000-Hz configuration, the constructor sets the PCM output block size to 4096 bytes. `encoder_getoutsize` returns this byte count; `encoder_getpcm` passes half that value (2048) to the sample generator, which writes 2048 signed 16-bit samples. One generated tone block is therefore 2048 / 32000 = **0.064 seconds (64 ms)**, or 4096 bytes.
-- `encoder_getpcm` invokes `encode_rs_char` on the buffered bitstream before consuming symbols when the RS state is enabled. The observed 4-bit symbol stream is therefore downstream of the RS-coded bytes, not a direct mapping of the original text characters.
+- `encoder_getpcm` invokes `encode_rs_char` only when the optional RS state is enabled. That condition is false for the observed provisioning configuration; its 4-bit symbols are taken from the buffered credential-record bytes without RS coding.
 
 This establishes a concrete per-symbol timing and the active frequency bank for the wrapper's 32-kHz/mode-1 path. It does not yet establish the exact initial sync framing, the complete RS roots/padding values, whether a special end marker is emitted, or the full waveform phase/reset behavior.
 
