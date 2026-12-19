@@ -18,7 +18,7 @@ Detailed ABI and container findings: [APK_INVENTORY.md](APK_INVENTORY.md).
 The APK was fetched through the GitHub file API and its ZIP central directory was inspected without modifying the repository artifact.
 
 - ZIP entries: 768.
-- `AndroidManifest.xml`: present as compressed Android binary XML (10,536 bytes uncompressed). Its package name, version, SDK levels, permissions, and component declarations have **not** yet been decoded.
+- `AndroidManifest.xml`: decoded by Apktool. Package is `com.gurobot`; version is `1.0.1` (code 6); Apktool metadata records minSdk 16 and targetSdk 26. Permissions and components are documented in `recovered/reports/APK_METADATA.md`.
 - `classes.dex`: one DEX file, 6,495,556 bytes uncompressed.
 - Native libraries are present for `armeabi-v7a`, `armeabi`, `x86`, and legacy `mips`.
 - No `arm64-v8a` native-library directory was found in the APK inventory.
