@@ -34,7 +34,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: modern/package-lock.json
+          cache-dependency-path: modern/package.json
 
       - name: Set up Java
         uses: actions/setup-java@v4
