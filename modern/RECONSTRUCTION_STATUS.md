@@ -125,3 +125,10 @@ The 64-bit multiply helper computes `(A*B) mod 2^64` for register pairs `A=(r1:r
 A direct reread of the `armeabi` Thumb routine at `0x3790` disproved the old reciprocal-multiply implementation hypothesis. The native code calls the signed 32-bit division helper through `0x63F4`, normalizes a negative remainder by adding period `0x32440`, folds values above `0x19220`, and reflects at `+0xC911) / `-0xC910`. The TypeScript range-reduction module and its tests now follow this recovered division-based sequence.
 
 This correction removes the unverified `0xA2F96525` reciprocal from executable code. It does not finish the sine helper: the sequence of 64-bit multiplies at `0x3790` still requires exact operand/carry analysis, followed by a native PCM fixture comparison. Keep the module isolated from provisioning.
+
+
+## ARM sine polynomial body and CI follow-up
+
+The Build #80 `armeabi/libsound.so` Thumb listing at `0x3790` reveals Q15 polynomial coefficients `+273` (`0x0111), `-5460` (`0xFFFFEAAC)), and the `0x4000` rounding bias on the coefficient multiplies. The recovered mathematical form is consistent with `x - x³/6 + x⁵/120`; the function then applies the quadrant sign and saturates to signed 16-bit output. The low-64-bit multiply and carry sequence is still not ported as a bit-exact implementation, so this is a mathematical reconstruction, not PCM equivalence.
+
+CI run #82 failed one test because JavaScript represented the zero quotient of a negative input as `-0`. The range reducer now normalizes zero to `0`. Localization and the other five test suites passed in that failed run. Await the fresh run before treating the correction as verified.
