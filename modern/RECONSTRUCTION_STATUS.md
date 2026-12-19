@@ -78,3 +78,10 @@
 - Added Jest coverage for single/multi-record splitting, one's-complement checksum, Modified UTF-8 NUL/supplementary characters, and the ten-record native capacity.
 - The function returns sensitive credential bytes. It is not connected to the UI, audio playback, diagnostic logs, or network transport. Do not log or persist its output.
 - This does not yet generate PCM audio and has not been validated against a physical robot. The original native implementation remains the compatibility reference until hardware testing is completed.
+
+
+### Acoustic PCM generator investigation
+- Traced both ARM `encoder_getpcm` call sites into the internal PCM synthesis routine and documented its four-argument call contract: destination buffer, selected frequency, sample count, and sample rate.
+- Confirmed observed values for the active wrapper: 2048 signed 16-bit samples per block at 32000 Hz, with frequency selected either from the fixed lead-in entry or the mode-1 symbol bank.
+- The internal routine's complete waveform formula, phase continuity/reset, amplitude envelope, and clipping behavior are not yet established. No approximate oscillator has been connected to the provisioning flow.
+- Evidence and limitations: `recovered/reports/ACOUSTIC_CODEC_FINDINGS.md`.
