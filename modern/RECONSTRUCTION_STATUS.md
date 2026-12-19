@@ -45,3 +45,17 @@
 - Recover/reimplement the acoustic encoder and playback path; validate with a physical device.
 - Verify Android Wi-Fi scan permission and location-services behavior across supported OS versions.
 - Confirm UDP announcement format and the full authenticated binding API contract.
+
+
+## Secure API transport (in progress)
+
+- Added `modern/src/services/apiClient.ts` with HTTPS-only JSON POST requests, caller-supplied access token, timeout handling and structured HTTP errors.
+- The legacy static API token and permissive TLS trust manager are not copied.
+- Endpoint names are recorded from the recovered bundle, but authentication headers, query parameter names and request/response payloads remain unverified. The client therefore leaves query parameters caller-supplied and does not yet invoke device binding.
+- Added `SECURE_API_CLIENT.md` documenting the security boundary and remaining contract-recovery work.
+
+## CI coverage
+
+- Updated `.github/workflows/build-modern.yml` to watch `modern/src/**` as well as native Android files.
+- Added a TypeScript validation step before Gradle assembly.
+- A new workflow run is queued for the current implementation; successful compilation has not yet been confirmed.
