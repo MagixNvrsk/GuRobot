@@ -15,3 +15,4 @@
 4. Rebuild UDP discovery on port 12476 with lifecycle-safe socket management.
 5. Replace the old sound-provisioning JNI library with a 64-bit implementation.
 6. Restore media, voicemail, family, alarms, child-lock and OTA flows.
+- The debug build uses the generated Android debug key. It cannot update the APKPure-installed app in place because the signing identity differs; uninstall the old app before installing this debug build. A production release requires the original signing key or a new, securely managed release key.
