@@ -95,3 +95,8 @@ A focused trace of `encoder_getpcm` resolves the next layer of the modem:
 - `encoder_getpcm` invokes `encode_rs_char` on the buffered bitstream before consuming symbols when the RS state is enabled. The observed 4-bit symbol stream is therefore downstream of the RS-coded bytes, not a direct mapping of the original text characters.
 
 This establishes a concrete per-symbol timing and the active frequency bank for the wrapper's 32-kHz/mode-1 path. It does not yet establish the exact initial sync framing, the complete RS roots/padding values, whether a special end marker is emitted, or the full waveform phase/reset behavior.
+
+
+## Correction: Reed–Solomon is present but disabled in the observed wrapper configuration
+
+The constructor's call to `init_rs_char` is conditional. In `encoder_create`, the state field at offset `+0x18` (copied from configuration word 4, byte offset 16) is checked before the RS setup path. The observed `encoder_to_pcm` wrapper initializes its six-word config as `[128, 32000, 1, 13, 0, 0]`; therefore that field is zero, the RS setup branch is skipped, and `encoder_getpcm` also skips its conditional `encode_rs_char` call. Consequently **the actual SSID/password-to-WAV path traced here does not apply Reed–Solomon coding**. The library contains a generic RS implementation and a conditional RS path for other configurations, but it is not active in this observed provisioning mode. The earlier section describing the RS initializer arguments applies only to that optional path, not to the observed provisioning invocation.
