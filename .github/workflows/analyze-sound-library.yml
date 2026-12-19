@@ -29,8 +29,7 @@ jobs:
 
       - name: Analyze native libraries
         run: |
-          chmod +x tools/analyze_sound_library.sh
-          tools/analyze_sound_library.sh
+          bash tools/analyze_sound_library.sh
 
       - name: Commit analysis report
         run: |
