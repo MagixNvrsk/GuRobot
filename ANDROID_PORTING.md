@@ -68,7 +68,7 @@ The APK was fetched through the GitHub file API and its ZIP central directory wa
 
 ## Current status
 
-**Static recovery completed.** Apktool decoded the manifest/resources, JADX recovered 2,689 Java files, and the Metro bundle has been formatted and checked. The screen/navigation map, API paths, MQTT message IDs and native bridge contracts are documented in `APP_RECONSTRUCTION_MAP.md`. The JS bundle confirms React Native `0.56.0` and React `16.4.1`; exact npm package versions for the remaining native integrations still need confirmation. No Gradle project or modern APK has been built yet.
+**Static recovery completed.** Apktool decoded the manifest/resources, JADX recovered 2,689 Java files, and the Metro bundle has been formatted and checked. The screen/navigation map, API paths, MQTT message IDs and native bridge contracts are documented in `APP_RECONSTRUCTION_MAP.md`. The JS bundle confirms React Native `0.56.0` and React `16.4.1`; exact npm package versions for the remaining native integrations still need confirmation. A clean React Native 0.89.1 project scaffold now exists in `modern/` (minSdk 24, targetSdk 37, app ID `com.gurobot`, version code 7). The debug build workflow is being validated; the UI is currently only a route-inventory shell.
 
 ## Next action
 
