@@ -85,3 +85,5 @@
 - Confirmed observed values for the active wrapper: 2048 signed 16-bit samples per block at 32000 Hz, with frequency selected either from the fixed lead-in entry or the mode-1 symbol bank.
 - The internal routine's complete waveform formula, phase continuity/reset, amplitude envelope, and clipping behavior are not yet established. No approximate oscillator has been connected to the provisioning flow.
 - Evidence and limitations: `recovered/reports/ACOUSTIC_CODEC_FINDINGS.md`.
+
+- Deeper ARMv7 inspection found a local fixed-point sine approximation, phase accumulation by the selected frequency, angle scaling consistent with 2π·f·n/Fs, and signed-16-bit saturation. A second block-position-dependent multiplier remains unresolved, so this is not yet a complete PCM port.
