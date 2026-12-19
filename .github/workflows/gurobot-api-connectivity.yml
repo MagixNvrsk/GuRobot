@@ -16,24 +16,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Probe legacy API origin (read-only GET)
+      - name: Probe legacy API origin (read-only)
         shell: bash
         run: |
           set +e
           for url in "https://api.en.gurobot.cn/" "https://api.en.gurobot.cn/web_api/v1/"; do
-            echo "===== $url ====="
-            curl --silent --show-error --location --max-time 20 \
-              --connect-timeout 8 --dump-header /tmp/headers.txt \
-              --output /tmp/body.txt --write-out '\nCURL_HTTP_STATUS=%{http_code}\nREMOTE_IP=%{remote_ip}\nTLS_VERIFY=%{ssl_verify_result}\nTOTAL_SECONDS=%{time_total}\n' \
-              "$url"
-            rc=$?
-            echo "CURL_EXIT=$rc"
-            if [ -f /tmp/headers.txt ]; then
-              sed -n '1,12p' /tmp/headers.txt
-            fi
-            if [ -f /tmp/body.txt ]; then
-              head -c 1200 /tmp/body.txt
-              echo
-            fi
+            echo "===== GET $url ====="
+            curl --silent --show-error --location --max-time 20 --connect-timeout 8 \
+              --dump-header /tmp/headers.txt --output /tmp/body.txt \
+              --write-out '\nHTTP_STATUS=%{http_code}\nREMOTE_IP=%{remote_ip}\nTLS_VERIFY=%{ssl_verify_result}\nTOTAL_SECONDS=%{time_total}\n' "$url"
+            echo "CURL_EXIT=$?"
+            sed -n '1,12p' /tmp/headers.txt 2>/dev/null
+            head -c 1200 /tmp/body.txt 2>/dev/null
+            echo
             rm -f /tmp/headers.txt /tmp/body.txt
           done
+
+          echo "===== POST read-only app-version endpoint (no credentials) ====="
+          curl --silent --show-error --max-time 20 --connect-timeout 8 \
+            --dump-header /tmp/post-headers.txt --output /tmp/post-body.txt \
+            --write-out '\nHTTP_STATUS=%{http_code}\nREMOTE_IP=%{remote_ip}\nTLS_VERIFY=%{ssl_verify_result}\nTOTAL_SECONDS=%{time_total}\n' \
+            --request POST \
+            --header "Accept: application/json" \
+            --header "Content-Type: application/json" \
+            --data '{}' \
+            "https://api.en.gurobot.cn/web_api/v1/device/app/version"
+          echo "CURL_EXIT=$?"
+          sed -n '1,12p' /tmp/post-headers.txt 2>/dev/null
+          head -c 1600 /tmp/post-body.txt 2>/dev/null
+          echo
