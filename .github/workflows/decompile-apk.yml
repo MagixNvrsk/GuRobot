@@ -149,7 +149,7 @@ jobs:
           {
             echo "# JavaScript bundle analysis"
             echo
-            echo "- Original bundle: `assets/index.android.bundle`"
+            echo '- Original bundle: `assets/index.android.bundle`'
             echo "- Size: $(wc -c < recovered/javascript/index.android.bundle) bytes"
             echo "- Formatter: Prettier 3.6.2"
             echo
@@ -171,7 +171,7 @@ jobs:
             echo "Generated from GuRobot_1.0.1_APKPure.apk by JADX and Apktool."
             echo
             echo "- Java/Kotlin files: $(find recovered/jadx/sources -type f \( -name '*.java' -o -name '*.kt' \) | wc -l)"
-            echo "- Decompiled JavaScript bundle: `recovered/javascript/index.android.bundle`"
+            echo '- Decompiled JavaScript bundle: `recovered/javascript/index.android.bundle`'
             echo
             echo "## Java package counts"
             echo
