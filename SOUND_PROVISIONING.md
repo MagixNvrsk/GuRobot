@@ -242,6 +242,6 @@ The ARMv7 read-only data dump reveals the packer's format strings. The observed 
 - SSID text;
 - password text.
 
-It then prepends two one-digit hexadecimal fields: constant 1 and the final block index/count-minus-one. The resulting text is split into blocks of up to 10 bytes. Each output record contains a one-digit hexadecimal block index, the 10-byte block (or shorter final block), and a two-digit lowercase hexadecimal one's-complement checksum of the preceding record text. A full record is therefore 13 ASCII characters plus its NUL terminator. Records are stored at 30-byte offsets in the output buffer; 30 is not the serialized record length.
+It then prepends two one-digit hexadecimal fields: constant 1 and the final block index/count-minus-one. The resulting text is split into blocks of up to 10 bytes. Each output record contains a one-digit hexadecimal block index, the 10-byte block (or shorter final block), and a two-digit lowercase hexadecimal one's-complement checksum of the preceding record text. A full record is therefore 13 bytes (hex index + up to 10 raw Modified-UTF-8 credential bytes + two hex checksum digits), plus its NUL terminator. Records are stored at 30-byte offsets in the output buffer; 30 is not the serialized record length.
 
 This record layout is inferred from exact .rodata format strings and the corresponding sprintf arguments. Receiver interpretation and end-of-message behavior still require physical-device validation. Full trace: [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
