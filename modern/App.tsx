@@ -15,7 +15,7 @@ import {
   subscribeToUdpDiscovery,
 } from './src/services/udpDiscovery';
 import type {DiscoveredDevice} from './src/services/udpDiscovery';
-import {scanWifiNetworks} from './src/services/wifiNetworks';
+import {getConnectedWifiSsid, isGuRobotHotspot, openAndroidWifiSettings, scanWifiNetworks} from './src/services/wifiNetworks';
 import type {WifiNetwork} from './src/services/wifiNetworks';
 import {getTranslations, type AppLanguage} from './src/i18n';
 
@@ -121,6 +121,7 @@ export default function App() {
         {tab === 'Device' && (
           <>
             <WifiScanPanel t={t} />
+            <SoftApConnectionPanel t={t} />
             <ProvisioningMethodsPanel t={t} />
             <DeviceDiscoveryPanel t={t} />
           </>
@@ -194,6 +195,65 @@ function WifiScanPanel({t}: {t: Translations}) {
   );
 }
 
+
+
+function SoftApConnectionPanel({t}: {t: Translations}) {
+  const [ssid, setSsid] = useState('');
+  const [checking, setChecking] = useState(false);
+  const [error, setError] = useState('');
+
+  const checkConnection = async () => {
+    setChecking(true);
+    setError('');
+    try {
+      const current = await getConnectedWifiSsid();
+      setSsid(current);
+    } catch {
+      setError(t.softApWaiting);
+    } finally {
+      setChecking(false);
+    }
+  };
+
+  const openSettings = async () => {
+    setError('');
+    try {
+      await openAndroidWifiSettings();
+    } catch {
+      setError(t.softApSettingsError);
+    }
+  };
+
+  const isRobotNetwork = ssid.length > 0 && isGuRobotHotspot(ssid);
+
+  return (
+    <View style={styles.discoveryCard}>
+      <Text style={styles.discoveryTitle}>{t.softApTitle}</Text>
+      <Text style={styles.discoveryDescription}>{t.softApDescription}</Text>
+      <Pressable accessibilityRole="button" onPress={openSettings} style={styles.discoveryButton}>
+        <Text style={styles.discoveryButtonText}>{t.softApConnectSettings}</Text>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        onPress={checkConnection}
+        disabled={checking}
+        style={[styles.discoveryButton, styles.secondaryButton, checking && styles.discoveryButtonDisabled]}>
+        <Text style={[styles.discoveryButtonText, styles.secondaryButtonText]}>
+          {checking ? t.scanning : t.softApCheck}
+        </Text>
+      </Pressable>
+      {ssid ? (
+        <Text style={isRobotNetwork ? styles.softApSuccess : styles.discoveryFootnote}>
+          {isRobotNetwork ? t.softApDetected : t.softApWrongNetwork}{ssid}
+        </Text>
+      ) : (
+        <Text style={styles.discoveryFootnote}>{t.softApNoNetwork}</Text>
+      )}
+      {error ? <Text style={styles.discoveryError}>{error}</Text> : null}
+      {isRobotNetwork ? <Text style={styles.discoveryFootnote}>{t.softApTransferPending}</Text> : null}
+    </View>
+  );
+}
 
 function ProvisioningMethodsPanel({t}: {t: Translations}) {
   const methods = [
@@ -326,6 +386,9 @@ const styles = StyleSheet.create({
   footerText: {fontSize: 11, color: '#8390A2'},
   discoveryCard: {backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, marginBottom: 20, borderWidth: 1, borderColor: '#DDE6F2'},
   discoveryTitle: {fontSize: 16, fontWeight: '700', color: '#17243A'},
+  secondaryButton: {backgroundColor: '#E8EDF5', marginTop: 8},
+  secondaryButtonText: {color: '#1C4E9A'},
+  softApSuccess: {fontSize: 12, fontWeight: '700', color: '#26734D', marginTop: 12},
   methodBlock: {paddingTop: 13, marginTop: 13, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#E5EAF1'},
   methodTitle: {fontSize: 13, fontWeight: '700', color: '#25344A'},
   methodDescription: {fontSize: 12, lineHeight: 18, color: '#66758A', marginTop: 5},
