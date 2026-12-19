@@ -50,7 +50,7 @@ function hex(value: number, width = 1): number[] {
  *   record text = %01x%s (record index, up to 10 framed bytes)
  *   record = %s%02hhx (record text, one's-complement checksum)
  *
- * A full record is 13 ASCII/UTF-8 bytes. A partial final record is shorter.
+ * A full record is 13 bytes: one ASCII hex index, up to 10 raw Modified-UTF-8 credential bytes, and two ASCII hex checksum digits. A partial final record is shorter.
  * The native 30-byte output stride is not part of the serialized record.
  */
 export function buildAcousticCredentialRecords(
