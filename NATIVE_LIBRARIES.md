@@ -92,3 +92,6 @@ The 32-kHz/mode-1 path converts RS-coded bytes into 4-bit symbols, low nibble fi
 ## Recovered credential serialization
 
 The native string packer uses four exact format strings: `%02lx%s%s`, `%01x%01x%s`, `%01x%s`, and `%s%02hhx`. These produce a source text containing SSID-length hex + SSID + password, a two-nibble header (constant 1 and chunk-count-minus-one), then 10-byte chunks encoded as index + chunk + two-digit one's-complement checksum. Full records are 13 bytes (including raw Modified-UTF-8 bytes where needed); the 30-byte stride is only the output-slot spacing. See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
+
+
+The encoder also emits a two-block fixed-frequency lead-in before the credential symbols. In mode 1 this uses freq_point[1] = 2213 Hz twice (about 128 ms total at 64 ms per block), then switches to the 16-tone mode-1 data bank. This likely serves synchronization, but the receiver-side meaning and any relationship to sync_word=0x0F0F remain unverified. Details: [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
