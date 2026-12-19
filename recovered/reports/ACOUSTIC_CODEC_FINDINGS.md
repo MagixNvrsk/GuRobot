@@ -114,7 +114,7 @@ The updated native-analysis workflow now dumps the read-only data section and re
 Matching these formats to the argument registers/stack slots at the sprintf call sites reconstructs the active encodessid layout:
 
 1. Build one source text string as %02lx%s%s: the first argument is the SSID byte length formatted as at least two lowercase hexadecimal digits, followed by the SSID and then the password.
-2. Add a two-character header with %01x%01x%s: constant type/version nibble 1, then the final-chunk index/count-minus-one nibble, then the source text. The string is split into 10-byte blocks; the code computes the block count from the source length plus these two header characters.
+2. Add a two-character header with %01x%01x%s: constant nibble 1 (protocol meaning unknown), then the final-chunk index/count-minus-one nibble, then the source text. The string is split into 10-byte blocks; the code computes the block count from the source length plus these two header characters.
 3. For each block, form %01x%s: one hexadecimal block index followed by up to 10 bytes from the header+credential text.
 4. Calculate the one's-complement of the sum of those record-text bytes (excluding the C NUL terminator), then append it using %s%02hhx. Thus a full block becomes a 13-byte record: 1 ASCII hex index + 10 raw credential-text bytes (JNI Modified UTF-8 where applicable) + 2 ASCII hex checksum digits. The final partial record is shorter. Each record is placed in a 30-byte output slot; the 30-byte stride is allocation/index spacing, not the record's transmitted string length.
 
