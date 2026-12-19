@@ -168,8 +168,30 @@ The outer sample loop provides these observations:
 - A second angle is derived from the sample index and block length, passed through the same helper, and combined with the tone result before the final signed-16-bit sample is stored.
 - The final path uses integer multiply/rounding and saturates to the signed 16-bit range.
 
-This is a meaningful advance, but the **exact final amplitude/window equation is not yet asserted**. The second, block-position-dependent term and constant `0x451f` participate in the final multiply; their intended envelope and scaling need to be independently reconstructed and tested. The sample-loop phase accumulator is local to this synthesis call (initialized to zero at routine entry), so the evidence currently points to phase restarting for each generated tone block rather than carrying phase between calls. This should still be confirmed by comparing native PCM from adjacent blocks.
+The final multiply can now be reconstructed from the ARMv7 instructions at `0x36c0–0x36f0`. The two trigonometric terms have distinct roles:
+
+- The tone term is the fixed-point sine of the phase accumulator. The accumulator is initialized to zero at routine entry and advanced by the selected frequency once per sample. Its angle is scaled by `0x32440 / sampleRate`, so the phase restarts for each call to the synthesis routine.
+- The block-position term is `sin(0xc910 - positionAngle)`, where `positionAngle` is derived from the current sample index over the block span. Since `0xc910` is the Q15 quarter-turn constant, this is a cosine-shaped window over the block.
+
+The instructions at `0x36d0–0x36f0` implement the following Q15 structure (the exact integer rounding order matters):
+
+```text
+positionAngle = angle_from_sample_position(n, sampleCount - 1)
+windowQ15     = sinQ15(0xc910 - positionAngle)
+toneQ15       = sinQ15(phaseAccumulator * 0x32440 / sampleRate)
+
+windowScaleQ15 = 0x451f - roundQ15(windowQ15 * 0x3ae1)
+sampleQ15      = roundQ15(toneQ15 * windowScaleQ15)
+output[n]      = signed_16_bit(sampleQ15)
+phaseAccumulator += frequency
+```
+
+Here `roundQ15(x)` follows the native multiply-accumulate sequence: add `0x4000`, then take the signed 64-bit product shifted right by 15. The native code uses `SMLAL` and explicit high/low-word reconstruction; a port must preserve its overflow and signed-shift behavior rather than substituting floating-point arithmetic.
+
+The constants show the intended window shape. `0x451f` is about 0.5405 in Q15 and `0x3ae1` is about 0.4600. Thus the multiplier is approximately `0.5405 - 0.4600*cos(2πn/(N-1))`: it is around 0.0805 at the block edges and reaches approximately 1.0 at the centre. This is a raised-cosine-like amplitude window with a non-zero edge floor, not a simple fade to zero.
+
+The helper at `0x3706` still needs a bit-exact port of its range reduction, quadrant folding, polynomial coefficients and rounding. The position-angle division helper at `0x39dc` also needs to be represented with the same integer semantics. The outer envelope equation is now understood, but **the complete PCM generator is not yet bit-compatible** until those helpers are ported and the output is compared sample-for-sample against the original native library.
 
 ### Compatibility implications
 
-A faithful independent implementation should reproduce the native fixed-point arithmetic, angle wrapping, quadrant folding, polynomial coefficients, rounding, saturation, and block-position multiplier. A plain floating-point sine wave with a guessed amplitude/window is not bit-compatible. The routine is still not wired into the app; the next validation target is a native-generated reference WAV (or a small captured PCM fixture) for a known frequency, followed by sample-by-sample comparison against a port.
+Do not connect this analysis to the provisioning UI or transmit credentials yet. The next safe step is a standalone fixed-point reference implementation plus deterministic tests for known sample rates, frequencies and block lengths. A native-generated reference WAV/PCM fixture is still required to prove exact compatibility, including phase reset between consecutive tone blocks and the final signed-16-bit saturation.
