@@ -176,3 +176,18 @@ options. The Wi-Fi selection screen routes either to the SoftAP path
 `VoiceCodeBind`, accepts a five-digit code spoken by the robot and binds
 the device through the cloud; it does not transmit the home Wi-Fi password.
 See `INITIAL_DEVICE_PROVISIONING.md`.
+
+
+## Original SoundBind UI lifecycle — additional exact findings
+
+The recovered `SoundBind` screen:
+
+- starts a UDP listener on port `12476` when mounted;
+- subscribes to native event `YxgReceiveUdpData`;
+- generates the WAV only on the first play action by calling `YxgTools.initSound(ssid,password,callback)`;
+- plays the generated file five times in a nested callback sequence, then releases the player;
+- accepts a JSON payload containing a non-empty `uuid` only while its state indicates that provisioning audio is playing;
+- releases audio and advances to the UUID/bind confirmation state when a valid UUID arrives;
+- closes the UDP server and removes the event listener when the screen unmounts.
+
+This means a random UDP packet containing a `uuid` field should not be considered sufficient evidence outside the active provisioning window. The modern app should additionally validate sender/network context and require explicit confirmation before binding.
