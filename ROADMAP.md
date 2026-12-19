@@ -21,7 +21,8 @@ The original APK and reverse-engineering archive may retain original-language ev
 - [ ] Persist language selection across app restarts using Android preferences.
 - [ ] Replace all remaining hard-coded UI strings with translation keys.
 - [ ] Translate every recovered screen and every newly implemented screen into both Russian and English.
-- [ ] Translate permission rationales, native Android dialogs, notification channels, background-service messages, accessibility labels, empty states, loading states, validation messages, and all error/retry states.
+- [x] Localize the Wi-Fi scan permission rationale and its Allow/Cancel actions in Russian and English.
+- [ ] Translate remaining permission rationales, native Android dialogs, notification channels, background-service messages, accessibility labels, empty states, loading states, validation messages, and all error/retry states.
 - [ ] Translate onboarding instructions for SoftAP, acoustic provisioning, voice-code binding, account registration/sign-in, and device recovery.
 - [ ] Localize date/time/number formatting and plural forms; keep UUIDs, serials, MAC addresses, SSIDs, firmware identifiers, and protocol values unchanged.
 - [ ] Add automated checks that detect unlocalized visible strings and prohibit Chinese characters in shipped app resources and user-facing source strings.
