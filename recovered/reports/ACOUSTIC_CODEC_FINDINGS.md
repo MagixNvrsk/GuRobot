@@ -38,3 +38,47 @@ Branch: `android-modernization`
 ## Product status
 
 The modern Android app does not yet generate or play compatible acoustic provisioning audio. The findings here are static reverse-engineering evidence, not an end-to-end provisioning test.
+
+
+## Call-chain reconstruction from JNI through WAV output (ARMv7)
+
+The ARMv7 listing provides a much stronger end-to-end view of the native audio-generation path:
+
+1. `Java_com_gurobot_AudioSound_initSound` obtains three Java strings and passes them to `init_sound`. From the JNI argument positions and the JavaScript/native bridge contract, these are SSID, password, and output-file path. The native entry point also logs a formatted message containing the SSID and password. This is a confirmed privacy flaw in the original library; the modern app must never copy that logging behavior.
+2. `init_sound` copies the SSID and password into native buffers, calls `encodessid(ssid, password, output_buffer)`, and uses the returned record count. It then calls `encoder_to_pcm` once for each record, advancing the input pointer by exactly 30 bytes per record. The resulting PCM chunks and their individual lengths are stored in arrays.
+3. `combine_pcm` concatenates the non-null PCM chunks (up to ten slots in this implementation) and returns the combined byte length.
+4. `pcmToWav` wraps the combined PCM in a RIFF/WAVE PCM file and writes it to the supplied path.
+
+### Credential-string chunking details
+
+The ARMv7 `encodessid` and `encodessid1` functions:
+
+- call `strlen` on the first input string and pass the first string, its length, and the second input string as arguments to a formatting operation;
+- calculate the number of records using a divisor of 10, including a possible final partial record;
+- copy/process exactly 10 bytes for each full record (the listing copies 8 bytes and then 2 bytes);
+- calculate a one-byte one's-complement of the sum of the generated per-record text bytes (the loop excludes the terminating NUL) and pass it to another formatting operation;
+- write each resulting record at a 30-byte destination stride. The final partial record has a separate path.
+
+This confirms **10-byte text chunks inside a 30-byte output-record stride**, but not the exact serialized text: the format-string literals are referenced through PC-relative data and are not reliably decoded in the current listing. It is not yet safe to claim the exact prefix, index representation, checksum textual representation, or wire framing.
+
+The exported `checkSum8` function is a separate primitive that returns the ordinary sum of the requested bytes modulo 256. The per-record path visible in `encodessid`/`encodessid1` performs a one's-complement of its own accumulated sum; do not conflate these two operations.
+
+### Encoder configuration and Reed–Solomon setup
+
+The wrapper `encoder_to_pcm` creates an encoder with this six-word configuration on the observed path:
+
+- first parameter: 128;
+- sample rate: 32000 Hz;
+- mode: 1;
+- next parameter: 13;
+- two remaining words: zero.
+
+The encoder constructor selects a mode-specific path for the 32000-Hz sample rate. Its Reed–Solomon initialization call visibly supplies `symsize=8`, `gfpoly=0x11D`, `fcr=1`, and `prim=1`; the remaining roots/padding arguments are taken from the encoder state and are not yet fully interpreted. The observed primitive polynomial is therefore confirmed, but the complete RS code parameters and resulting parity length are not.
+
+### WAV output
+
+The native WAV writer sets PCM format 1, mono channel count 1, 32000 samples/second, 64000 bytes/second, block alignment 2, and 16 bits/sample. The header is written with the concatenated PCM payload. This independently confirms the mono 32-kHz signed 16-bit PCM format used by the acoustic encoder.
+
+### Security implication
+
+The original native entry point prints SSID and password values to Android logging. Modern diagnostics must redact these values and must never persist credentials or generated credential records to the Downloads log file. Only non-sensitive state, timings, error codes, record counts, and output-file metadata may be logged.
