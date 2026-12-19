@@ -215,7 +215,7 @@ The modern application therefore continues to treat acoustic provisioning as **r
 
 The native bridge takes three Java strings: SSID, password, and output WAV path. `init_sound` calls `encodessid(ssid,password,...)`, processes the returned records with `encoder_to_pcm` at a 30-byte input stride, stores each PCM chunk, concatenates the chunks with `combine_pcm`, and writes a WAV file through `pcmToWav`. The string packer visibly divides its formatted credential text into 10-byte chunks, computes a one's-complement byte sum for each generated record, and stores each output record in a 30-byte slot. The exact format strings and complete record serialization remain unresolved.
 
-The observed `encoder_to_pcm` configuration is `[128, 32000, 1, 13, 0, 0]`. The Reed–Solomon initializer is called with `symsize=8`, `gfpoly=0x11D`, `fcr=1`, and `prim=1`; roots/padding are derived from state and still need full mapping. WAV output is mono, 32000 Hz, 16-bit PCM (64000 bytes/s).
+The observed `encoder_to_pcm` configuration is `[128, 32000, 1, 13, 0, 0]`. The zero RS-enable word disables Reed–Solomon initialization and encoding in this path. The library's optional RS branch uses `symsize=8`, `gfpoly=0x11D`, `fcr=1`, and `prim=1`, but is not active here. WAV output is mono, 32000 Hz, 16-bit PCM (64000 bytes/s).
 
 **Security warning:** the original JNI/native entry point logs SSID and password. The modern app must not do this. Its diagnostics must never store credentials, encoded credential records, or complete sensitive request payloads.
 
@@ -224,7 +224,7 @@ See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md) f
 
 ## Tone generation details (ARMv7, 32-kHz wrapper path)
 
-The encoder consumes the RS-coded byte stream as 4-bit symbols, starting with the low nibble of the first byte and advancing four bits per symbol. Each nibble selects one of 16 frequencies in the bank indexed by encoder mode. The wrapper configures mode 1, which selects the second 16-frequency bank (8662–11500 Hz in the recovered table). At 32 kHz the output block is 4096 bytes = 2048 signed 16-bit samples, giving **64 ms per tone**. The Reed–Solomon encoder is called before the byte stream is converted into tone symbols.
+The encoder consumes the buffered credential-record byte stream (without Reed–Solomon coding in this configuration) as 4-bit symbols, starting with the low nibble of the first byte and advancing four bits per symbol. Each nibble selects one of 16 frequencies in the bank indexed by encoder mode. The wrapper configures mode 1, which selects the second 16-frequency bank (8662–11500 Hz in the recovered table). At 32 kHz the output block is 4096 bytes = 2048 signed 16-bit samples, giving **64 ms per tone**.
 
 This timing and bank selection are static-disassembly findings; the exact sync/end framing and physical receiver compatibility still need hardware validation. See [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
 
