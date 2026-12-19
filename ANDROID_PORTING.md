@@ -72,4 +72,4 @@ The APK was fetched through the GitHub file API and its ZIP central directory wa
 
 ## Next action
 
-Implement the recovered screen/navigation structure and replace the old native bridge modules in `modern/`, then complete the Android 37 debug build and functional tests. The original source APK remains unchanged on `main`. The decoded manifest has no explicit `uses-sdk` element, but Apktool metadata records minSdk 16 and targetSdk 26. Do not copy incompatible 32-bit native libraries into an ARM64 build. See `RECONSTRUCTION_NOTES.md` for the recovered architecture and security findings.
+Implement the recovered screen/navigation structure and replace the old native bridge modules in `modern/`, then complete the Android 16 (API 36) debug build and functional tests. The original source APK remains unchanged on `main`. The decoded manifest has no explicit `uses-sdk` element, but Apktool metadata records minSdk 16 and targetSdk 26. Do not copy incompatible 32-bit native libraries into an ARM64 build. See `RECONSTRUCTION_NOTES.md` for the recovered architecture and security findings.
