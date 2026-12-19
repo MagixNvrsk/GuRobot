@@ -3,7 +3,7 @@
 ## Current repository state
 
 - Default branch: `main`.
-- The repository currently contains only `GuRobot_1.0.1_APKPure.apk` (about 14 MB).
+- The repository contains only `GuRobot_1.0.1_APKPure.apk` (14,706,720 bytes, approximately 14.0 MiB).
 - No Android source project, Gradle files, wrapper, manifest source, or CI workflow is present.
 - The original APK is preserved unchanged on `main`.
 
@@ -11,17 +11,41 @@
 
 Restore or obtain the application's source project and produce a maintainable Android build compatible with modern Android devices (initial target: Android 14–16; final minimum/target SDK must be selected after inspecting the original app and its dependencies).
 
+## APK inventory — completed
+
+The APK was fetched through the GitHub file API and its ZIP central directory was inspected without modifying the repository artifact.
+
+- ZIP entries: 768.
+- `AndroidManifest.xml`: present as compressed Android binary XML (10,536 bytes uncompressed). Its package name, version, SDK levels, permissions, and component declarations have **not** yet been decoded.
+- `classes.dex`: one DEX file, 6,495,556 bytes uncompressed.
+- Native libraries are present for `armeabi-v7a`, `armeabi`, `x86`, and legacy `mips`.
+- No `arm64-v8a` native-library directory was found in the APK inventory.
+- The native library names include `libreactnativejni.so`, `libjsc.so`, `libyoga.so`, `libfb.so`, `libfolly_json.so`, and image-pipeline libraries. This strongly indicates an older React Native-based application, but exact framework/version still needs confirmation.
+- The APK includes legacy 32-bit native ABIs and a MIPS payload. This is a significant modernization risk: modern Android devices are commonly 64-bit, and some current devices/platform images do not support 32-bit applications.
+- The APK includes `resources.arsc` and Google Play signing metadata. No conclusion about original signing identity or update compatibility has been made.
+
+### Consequences
+
+1. Repackaging this APK or changing only its target SDK is not a proper modernization path.
+2. A source project is strongly preferred, especially because the app appears to bundle React Native and multiple native modules.
+3. If source cannot be obtained, reconstruction must include an explicit inventory of screens, assets, APIs, native modules, and runtime behavior. Decompiled output is not equivalent to the original source project.
+4. ARM64 support cannot be assumed. It must be supplied by compatible native dependencies or by replacing/rebuilding those dependencies from source.
+5. The original APK should be retained as a behavioral reference and regression baseline.
+
 ## Required discovery before implementation
 
-1. Inspect the APK package name, version, minSdk, targetSdk, permissions, activities, services, receivers, native ABIs, and bundled libraries.
-2. Launch and exercise the original APK on a modern Android emulator/device; record crashes, blocked permissions, background execution issues, and UI problems.
-3. Determine whether source code is available from the original author/vendor or another trusted project location.
-4. If source is unavailable, assess whether a legally and technically viable reconstruction is possible. Do not claim that decompilation restores the original maintainable source.
+1. Decode the binary manifest and record package name, version, minSdk, targetSdk, permissions, activities, services, receivers, and exported components.
+2. Inspect DEX metadata and bundled assets/resources to identify the app architecture, React Native version, and dependencies.
+3. Launch and exercise the original APK on a modern Android emulator/device; record crashes, blocked permissions, background execution issues, and UI problems.
+4. Determine whether source code is available from the original author/vendor or another trusted project location.
+5. If source is unavailable, assess whether a legally and technically viable reconstruction is possible. Do not claim that decompilation restores the original maintainable source.
 
-## Adaptation work (pending)
+## Adaptation work
 
+- [x] Inventory APK container structure, DEX size, native library ABIs, and key native library names.
+- [ ] Decode and document manifest metadata and component declarations.
 - [ ] Obtain original source project or approve a reconstruction approach.
-- [ ] Record APK metadata and dependency inventory.
+- [ ] Identify React Native version and native-module dependency versions.
 - [ ] Choose a supported Android toolchain and Gradle/Android Gradle Plugin versions.
 - [ ] Update obsolete Android APIs and dependencies.
 - [ ] Review runtime permissions and scoped storage behavior.
@@ -41,4 +65,8 @@ Restore or obtain the application's source project and produce a maintainable An
 
 ## Current status
 
-**Blocked pending source recovery or APK inspection.** The repository currently supplies only a prebuilt APK. No application code has been changed and no adapted APK has been built yet.
+**Partially unblocked: APK container inventory is complete; application metadata and runtime behavior remain unknown.** The repository still has no source project. No application code has been changed and no adapted APK has been built yet.
+
+## Next action
+
+Decode the manifest and inspect the DEX/resources, then locate the original source or decide whether to reconstruct the app. Do not create a speculative Gradle project until package metadata, framework version, and native dependencies are understood.
