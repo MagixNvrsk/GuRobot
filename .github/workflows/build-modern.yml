@@ -1,0 +1,92 @@
+name: Build modern GuRobot Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - android-modernization
+    paths:
+      - ".github/workflows/build-modern.yml"
+      - "modern/App.tsx"
+      - "modern/package.json"
+      - "modern/android/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gurobot-modern-android-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout modernization branch
+        uses: actions/checkout@v4
+        with:
+          ref: android-modernization
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: modern/package-lock.json
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-37
+            build-tools;37.0.0
+            ndk;28.2.13676358
+            cmake;3.22.1
+
+      - name: Generate and commit npm lockfile
+        working-directory: modern
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          cd ..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modern/package-lock.json
+          if git diff --cached --quiet; then
+            echo "package-lock.json is already current."
+            exit 0
+          fi
+          git commit -m "Lock modern GuRobot npm dependencies"
+          git fetch origin android-modernization
+          git rebase origin/android-modernization
+          git push origin HEAD:android-modernization
+
+      - name: Install JavaScript dependencies
+        working-directory: modern
+        run: npm ci --no-audit --no-fund
+
+      - name: Build debug APK
+        working-directory: modern/android
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GuRobot-modern-debug
+          path: modern/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
