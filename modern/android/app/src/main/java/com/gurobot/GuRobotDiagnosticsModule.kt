@@ -26,7 +26,7 @@ object GuRobotDiagnosticStore {
 
     // Redact credential, account and device identifiers in key/value and JSON logs.
     val sensitiveField = Regex(
-      """(?i)(["']?(?:password|passwd|pwd|ssid|access[_-]?token|refresh[_-]?token|token|authorization|secret|api[_-]?key|credential|uuid|device[_-]?id|user[_-]?id|account)["']?\\s*[:=]\\s*)(?:"[^"]*"|'[^']*'|[^,\\r\\n;&}]+)""",
+      """(?i)(["']?(?:password|passwd|pwd|ssid|access[_-]?token|refresh[_-]?token|token|authorization|secret|api[_-]?key|credential|uuid|device[_-]?id|user[_-]?id|account)["']?\s*[:=]\s*)(?:"[^"]*"|'[^']*'|[^,\r\n;&}]+)""",
     )
     safe = sensitiveField.replace(safe) { match ->
       match.groupValues[1] + "[REDACTED]"
@@ -34,12 +34,12 @@ object GuRobotDiagnosticStore {
 
     // Also cover URL query parameters and bearer authorization headers.
     val querySecret = Regex(
-      """(?i)([?&](?:password|passwd|pwd|ssid|access[_-]?token|refresh[_-]?token|token|authorization|secret|api[_-]?key|uuid|device[_-]?id|user[_-]?id)=)[^&#\\s]+""",
+      """(?i)([?&](?:password|passwd|pwd|ssid|access[_-]?token|refresh[_-]?token|token|authorization|secret|api[_-]?key|uuid|device[_-]?id|user[_-]?id)=)[^&#\s]+""",
     )
     safe = querySecret.replace(safe) { match ->
       match.groupValues[1] + "[REDACTED]"
     }
-    val bearer = Regex("""(?i)(Bearer\\s+)[A-Za-z0-9._~+/-]+=*""")
+    val bearer = Regex("""(?i)(Bearer\s+)[A-Za-z0-9._~+/-]+=*""")
     safe = bearer.replace(safe) { match ->
       match.groupValues[1] + "[REDACTED]"
     }
