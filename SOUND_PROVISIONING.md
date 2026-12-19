@@ -191,3 +191,21 @@ The recovered `SoundBind` screen:
 - closes the UDP server and removes the event listener when the screen unmounts.
 
 This means a random UDP packet containing a `uuid` field should not be considered sufficient evidence outside the active provisioning window. The modern app should additionally validate sender/network context and require explicit confirmation before binding.
+
+
+## Additional low-level findings (Thumb disassembly review)
+
+The next pass over the ARMv7 Thumb listing confirms a few details that can be stated more precisely:
+
+- `checkSum8` is an additive checksum: it accumulates input bytes and returns the low 8 bits (`sum(bytes) & 0xFF`). It is not CRC-8. The listing alone does not establish which exact payload fields are covered or where the checksum is placed.
+- `encodessid` and `encodessid1` both process data in records whose output pointer advances by `0x1E` (30) bytes. `encodessid1` advances the caller-provided output pointer by 30 bytes per record. This is a memory-layout/chunk-stride observation, not proof that 30 bytes are transmitted as one radio/acoustic frame.
+- Both routines construct temporary per-record buffers, derive a count from a string-like input using a base-10 conversion helper, and conditionally process a trailing record. The exact text format and the meaning of the two input strings remain unresolved without tracing the helper routines and JNI argument construction.
+- `encoder_create` allocates a 0x4C-byte state object and branches on the configuration mode at offset +8. Mode values 0, 1 and 2 have distinct initialization paths. This supports a configurable encoder, but the complete field map is not yet established.
+- `encoder_to_pcm` repeatedly drains encoder output and writes PCM samples into the caller's buffer while updating the output-length pointer. This confirms it is a streaming conversion/drain routine; it does not by itself reveal the duration of one acoustic symbol.
+- The previously observed 4-bit extraction and 16-entry tone lookup remain the strongest evidence for a 16-symbol alphabet. The 48 frequency constants are arranged as three 16-entry tables; the exact relationship between all modes and those tables still needs a complete call-site trace.
+
+### What is still not proven
+
+No byte-level credential packet, field order, Reed–Solomon parameters/block layout, preamble, symbol duration, or receiver-side acceptance rule is considered recovered yet. In particular, do not infer a 30-byte on-air packet from the 30-byte pointer stride, and do not implement a transmitter based only on the frequency table. A compatible encoder still requires resolving the helper functions/data tables and testing generated audio against a physical robot in provisioning mode.
+
+The modern application therefore continues to treat acoustic provisioning as **research in progress**; it does not transmit the Wi-Fi password acoustically yet.
