@@ -100,3 +100,16 @@ The bundle includes message IDs for heartbeat, online status/address, device vol
 - Server-to-device/app: `MQTT_S2D_COMMAND`, `MQTT_S2D_GET_VOLUME`, `MQTT_S2D_GET_BODY_LOCK`, `MQTT_S2D_GET_PLAY_STATUS`, `MQTT_S2D_GET_LINE_STATUS`, `MQTT_S2D_SET_PLAY_SONG`, `MQTT_S2D_SET_SONG_LISTS`, `MQTT_S2D_SET_UPGRADE`, `MQTT_S2D_SEND_OFFLINE_VOICE_LIST`, `MQTT_S2D_SEND_DEIVCE_DOWNLOAD`, `MQTT_S2D_SERVER_DEVICE_ACK`, `MQTT_S2A_PLAY_VOICE`, `MQTT_S2A_REMOVE_FAMILY_CIRCLE_USER`.
 
 This endpoint/message inventory is a starting point for API contract tests; request/response payloads, MQTT topics, authentication, and QoS still need to be traced from the surrounding call sites and verified against the service.
+
+
+## Initial device provisioning — deeper recovered evidence
+
+A separate report, `INITIAL_DEVICE_PROVISIONING.md`, documents three distinct paths discovered by tracing the formatted original JS bundle:
+
+- Hotspot/SoftAP: the device's Wi-Fi button enables a `GuRobot_xxx` network; the app detects that SSID on resume and sends credentials to `http://192.168.51.1/ssid=...&pwd=...`. The response body is treated as UUID.
+- Acoustic: `SoundBind` encodes SSID/password into a WAV, plays it five times and waits for UDP/12476 JSON containing UUID.
+- Voice-code binding: hold the directory/menu key for two seconds, enter the spoken five-digit code, then POST `user_id` + `code` to `/device/bind`; the server returns the canonical UUID.
+
+The voice code is not proven to be a serial number or a Wi-Fi credential. The localized “Serial Number” label has not yet been tied to the UUID field. No Bluetooth/BLE permissions or provisioning bridge, QR scanner route, or Wi-Fi Direct flow were found in the recovered APK review.
+
+Security note: the original SoftAP helper sends credentials in a local HTTP GET URL and logs that URL. The modern client must never log this request or retain the password unnecessarily.
