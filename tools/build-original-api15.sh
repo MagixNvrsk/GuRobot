@@ -13,6 +13,7 @@ rm -rf "$WORK" "$DIST"
 mkdir -p "$WORK" "$DIST"
 cp -a "$ROOT/recovered/apktool" "$DECODED"
 
+# This is a compatibility experiment: only the manifest SDK floor is lowered.
 # Keep the original decoded tree and source APK untouched.
 python3 - "$DECODED/apktool.yml" <<'PY'
 from pathlib import Path
