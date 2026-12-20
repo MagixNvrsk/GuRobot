@@ -19,8 +19,8 @@ from pathlib import Path
 import sys
 s = Path(sys.argv[1]).read_text(encoding="utf-8")
 required = (
-    "sget v19, Landroid/os/Build$VERSION;->SDK_INT:I",
-    "if-lt v19, v18, :cond_api15_no_total_memory",
+    "sget v14, Landroid/os/Build$VERSION;->SDK_INT:I",
+    "if-lt v14, v15, :cond_api15_no_total_memory",
     ":cond_api15_no_total_memory",
     "const-wide/16 v18, 0x0",
     ":cond_api15_total_memory_ready",
