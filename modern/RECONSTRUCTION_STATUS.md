@@ -231,3 +231,21 @@ A focused inspection of the original `recovered/apktool/assets/index.android.bun
 The modern account service now implements both endpoints and tests their request contracts. The original bundle logs the code in its verification UI; the modern reconstruction deliberately does not. This contract recovery does not prove that the current service will deliver mail or accept a real verification code.
 
 CI note: run #87 failed at TypeScript validation because the test used the Node-only `global` identifier, while this React Native TypeScript project does not declare Node globals. The tests now use `globalThis.fetch`. A follow-up CI run is in progress; the full APK build must remain unclaimed until that run passes.
+
+
+
+### Android Keystore session vault added — 2026-12-20
+
+- Added AES-256-GCM encryption of runtime session access tokens using a
+  non-exportable Android Keystore key.
+- Added native `getAccessToken`, `setAccessToken`, and `clearAccessToken`
+  methods to `GuRobotPreferences`, without storing plaintext credentials in
+  SharedPreferences.
+- Added the TypeScript facade `src/services/sessionVault.ts`.
+- Decryption errors fail closed and clear the unusable ciphertext.
+- This is storage plumbing only. Token issuance/refresh remains unknown;
+  the exposed static token from the original APK is not used. No account
+  login or signup flow is enabled until a legitimate token source is found.
+- Next: CI verification, then trace the original token bootstrap path and
+  determine whether the API issues app/session credentials by a supported
+  mechanism. Do not test mutations with synthetic credentials.
