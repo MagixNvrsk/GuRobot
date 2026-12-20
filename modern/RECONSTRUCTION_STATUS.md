@@ -212,3 +212,8 @@ A direct inspection of the original formatted JS bundle now recovers the complet
 - On screen exit, release audio, remove event listener and close UDP server.
 
 This reveals a missing functional integration in the modern app: there is no native audio playback module or complete SoundBind screen yet. The modern implementation must reproduce the ordering and state gates above, but must not transmit until the native encoder output is instruction-faithful and validated on the physical GU101 unit.
+
+
+## Account path clarification (2026-12-20)
+
+The original bundle has a first-party email registration/login flow: `Login`, `RegEmail`, `RegName`, `RegPwd`, and `EmailAuth` routes; validation strings specify email, password (8–32 chars), account name (3–16 chars), and mailbox verification. API methods are documented in `LEGACY_ACCOUNT_API.md`. This is the preferred account path to restore; WeChat is not a prerequisite. Backend signup and verification delivery still need live validation with the owner's explicit approval.
