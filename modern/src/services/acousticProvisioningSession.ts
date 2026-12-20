@@ -4,12 +4,12 @@ import {
   stopAcousticAudio,
 } from './acousticAudio';
 import {
-  DiscoveredDevice,
   isUdpDiscoveryAvailable,
   startUdpDiscovery,
   stopUdpDiscovery,
   subscribeToUdpDiscovery,
 } from './udpDiscovery';
+import type {DiscoveredDevice} from './udpDiscovery';
 
 export const ACOUSTIC_PROVISIONING_PLAYBACK_COUNT = 5;
 export const ACOUSTIC_PROVISIONING_DISCOVERY_TIMEOUT_MS = 15000;
