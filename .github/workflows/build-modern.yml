@@ -68,8 +68,8 @@ jobs:
           mkdir -p build-forensics
           "$READELF" --file-header --sections --symbols "$ELF" > build-forensics/armeabi-libsound-elf.txt
           "$OBJDUMP" --disassemble --print-imm-hex "$ELF" > build-forensics/armeabi-libsound-disassembly.txt
-          # The helper is in the Thumb code range around 0x3706, not at 0x64e0
-          # (which is outside .text). Force Thumb decoding and capture its
+          # 0x3706 is a call site inside encoder_getpcm; the sine helper starts at
+          # Thumb address 0x3790. Force Thumb decoding and capture its
           # surrounding routines/constants as well as a wider ARM-mode listing.
           "$OBJDUMP" --disassemble-all --triple=thumbv7a-linux-androideabi --print-imm-hex --start-address=0x36c0 --stop-address=0x38a0 "$ELF" > build-forensics/armeabi-acoustic-helper-window.txt
           "$OBJDUMP" --disassemble-all --triple=armv7a-linux-androideabi --print-imm-hex --start-address=0x36c0 --stop-address=0x38a0 "$ELF" > build-forensics/armeabi-acoustic-helper-arm-mode-window.txt
