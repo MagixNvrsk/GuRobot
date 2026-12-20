@@ -46,7 +46,10 @@ jobs:
           echo "$PWD" >> "$GITHUB_PATH"
           ./apktool --version
 
-      - name: Patch only minSdkVersion and rebuild
+      - name: Install image normalization dependency
+        run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+
+      - name: Patch minSdkVersion and rebuild temporary copy
         run: bash tools/build-original-api15.sh
 
       - name: Verify APK metadata and signature
