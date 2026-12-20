@@ -17,6 +17,7 @@ export type AccountCheckData = {
   [key: string]: unknown;
 };
 
+export type EmailVerificationCode = string | number;
 export type SignInInput = {account: string; password: string};
 export type SignUpInput = {account: string; password: string; name: string};
 
@@ -48,11 +49,6 @@ export function validateAccountName(name: string): string {
   return value;
 }
 
-/**
- * Calls only the account endpoints recovered from the original application.
- * The app-level errcode is returned unchanged because its success/error
- * mapping must be confirmed against a live backend response.
- */
 export function checkEmailAccount(
   account: string,
   options: ApiRequestOptions,
@@ -80,8 +76,7 @@ export function signUpWithEmail(
   return postApi(API_PATHS.accountSignUp, {account, password: input.password, name}, options);
 }
 
-
-/** Requests the original app's five-digit mailbox verification code. */
+/** Requests the five-digit mailbox verification value returned by the legacy API. */
 export function requestEmailVerificationCode(
   emailAccount: string,
   options: ApiRequestOptions,
@@ -97,6 +92,7 @@ export function verifyEmailAccount(
   options: ApiRequestOptions,
 ): Promise<AccountApiEnvelope<unknown>> {
   const email = validateEmailAccount(emailAccount);
-  if (!/^\\d{5}$/.test(code)) throw new Error('INVALID_EMAIL_VERIFICATION_CODE');
+  if (!/^\d{5}$/.test(code)) throw new Error('INVALID_EMAIL_VERIFICATION_CODE');
+  // The legacy bundle parses the five-digit input as an integer before POSTing it.
   return postApi(API_PATHS.accountEmailAuth, {email, code: Number(code)}, options);
 }
