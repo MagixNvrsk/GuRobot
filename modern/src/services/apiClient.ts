@@ -100,6 +100,8 @@ export const API_PATHS = {
   accountSignIn: '/mobile/user/signin',
   accountSignUp: '/mobile/user/signup',
   accountCheck: '/mobile/user/account/check',
+  accountEmailCode: '/mobile/user/email/code',
+  accountEmailAuth: '/mobile/user/email/auth',
   deviceInfoById: '/device/info/by_id',
   bindDevice: '/device/bind',
   bindDeviceByUuid: '/device/bind/by_uuid',
