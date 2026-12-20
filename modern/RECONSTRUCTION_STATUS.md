@@ -196,3 +196,19 @@ It still lacks the end-to-end Wi-Fi provisioning and binding flows. In particula
 8. Restore remaining app functions after the device can be reliably configured and bound.
 
 No Wi-Fi credentials, account secrets, access tokens, QR secrets, UUIDs or MAC addresses may be committed to GitHub or diagnostics.
+
+
+## Newly recovered original SoundBind state machine (2026-12-20)
+
+A direct inspection of the original formatted JS bundle now recovers the complete screen sequence (see `SOUND_PROVISIONING.md`):
+
+- Open UDP/12476 listener on screen mount.
+- Generate WAV from selected SSID/password after Continue.
+- Load WAV in the original sound player at volume 1.
+- Play it five times in sequence.
+- Only while the playback state is active, accept UDP JSON containing `uuid`.
+- On UUID, stop/release playback and show the bind state.
+- Explicit bind button calls `bindDeviceByUuid(user_id, uuid)`; successful binding updates user UUID, resets MQTT state and navigates home.
+- On screen exit, release audio, remove event listener and close UDP server.
+
+This reveals a missing functional integration in the modern app: there is no native audio playback module or complete SoundBind screen yet. The modern implementation must reproduce the ordering and state gates above, but must not transmit until the native encoder output is instruction-faithful and validated on the physical GU101 unit.
