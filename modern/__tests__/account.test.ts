@@ -116,7 +116,7 @@ describe('recovered email verification API calls', () => {
   });
 
   test('rejects verification codes that are not five digits', async () => {
-    await expect(verifyEmailAccount('child@example.com', '1234', options))
-      .rejects.toThrow('INVALID_EMAIL_VERIFICATION_CODE');
+    expect(() => verifyEmailAccount('child@example.com', '1234', options))
+      .toThrow('INVALID_EMAIL_VERIFICATION_CODE');
   });
 });
