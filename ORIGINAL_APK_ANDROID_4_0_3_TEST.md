@@ -74,3 +74,23 @@ CPU ABI: the original APK has a complete native React Native stack for
 - [ ] APK installed on Huawei MediaPad 7 Lite.
 - [ ] First launch verified.
 - [ ] Core screens and network/native features tested.
+
+
+## Startup log diagnosis (Huawei MediaPad 7 Lite, Android 4.0.3 / API 15)
+
+The uploaded `gurobot-startup.txt` was examined. The app process starts, loads `libjsc.so` and `libreactnativejni.so`, creates the React Native context, and begins executing the JS bundle. The fatal startup failure is:
+
+```
+java.lang.NoSuchFieldError: android.app.ActivityManager$MemoryInfo.totalMem
+at com.learnium.RNDeviceInfo.RNDeviceModule.getConstants
+```
+
+This field was added in API 16 and does not exist on Android 4.0.3 (API 15). It is read unconditionally while `RNDeviceInfo` exports its constants. The exception aborts JS native-module initialization; the subsequent `AppRegistry is not a registered callable module` message is a consequence, and the native splash screen remains visible.
+
+A minimal compatibility guard was added to `recovered/apktool/smali/com/learnium/RNDeviceInfo/RNDeviceModule.smali` on this branch:
+- API 16+: read the original `MemoryInfo.totalMem` field.
+- API 15: report `totalMemory = 0` (unknown) rather than referencing a field absent from the OS.
+
+The API-15 build script now checks that this guard is present before rebuilding. This is a targeted experimental fix, not yet validated on the physical tablet. The next acceptance test is to install the rebuilt APK and confirm that the splash screen exits and the first screen appears. Other API-15 incompatibilities may surface after this first crash is removed.
+
+Firebase/C2DM SSL handshake timeouts are also present in the log, but they are not the fatal exception that terminates the React Native startup sequence.
