@@ -1,9 +1,10 @@
 # Secure GuRobot API transport
 
 The original APK uses `NativeHttp.postHttp` and its HTTP implementation
-accepts arbitrary certificates through a permissive trust manager. The old
-JavaScript bundle also contains a static API token. Both patterns are treated
-as compromised legacy behavior and are intentionally not reproduced.
+accepts arbitrary certificates through a permissive trust manager. The old JavaScript bundle contains one shared app-level API token. The
+modern client now carries that same legacy app credential for compatibility;
+it is not a per-user session token. The original permissive certificate
+trust manager is still intentionally not reproduced.
 
 The modern app uses React Native's standard HTTPS `fetch` implementation,
 which relies on Android's normal TLS trust and hostname verification. The
@@ -11,7 +12,7 @@ client in `modern/src/services/apiClient.ts`:
 
 - accepts only relative API paths;
 - fixes the API origin to the recovered HTTPS host;
-- requires a caller-supplied access token;
+- uses the recovered shared app-level token by default (with an optional override);
 - sends JSON POST requests;
 - applies a request timeout;
 - parses JSON responses and reports HTTP errors;
@@ -39,8 +40,9 @@ The modern app now exposes a small native session vault through
   plaintext fallback is attempted.
 - Language preference remains in the separate non-secret settings store.
 
-This storage layer does **not** solve token issuance. No valid replacement
-for the exposed legacy static token, token exchange endpoint, or refresh
-contract has been established. Do not populate the vault with the old token,
-and do not enable account/API calls until a supported runtime credential
-source is recovered. Login/signup UI remains blocked on that dependency.
+This storage layer is reserved for a future genuinely user-specific session
+credential, if the service is shown to issue one. The original APK does not
+obtain its `access_token` from login: it embeds one shared app-level value.
+The modern API client now uses that recovered app token by default. User
+identity returned by sign-in/sign-up (notably `user_id`) remains a separate
+session datum and must not be confused with the app token.
