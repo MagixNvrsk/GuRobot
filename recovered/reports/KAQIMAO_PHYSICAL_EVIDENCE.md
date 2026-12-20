@@ -118,3 +118,37 @@ Do not confuse ordinary robot speech/music with the encoded provisioning wavefor
 - Additional photographs uploaded on `main` were inventoried but not all could be rendered at readable resolution in this pass.
 
 **Important:** this report records evidence and open questions. It does not assert that KAQIMAO is the device manufacturer, that `XG-SZA26/08` is the model, or that any particular provisioning method has been validated on the owner's robot.
+
+
+## 10. Mainboard / processor identification update (owner clarification, 2026-12-20)
+
+The owner points out that the uploaded photographs also include the device's main PCB and that the processor marking is **GUROBOT GU101**. This is a key hardware-platform clue and takes precedence over relying on the retail-box brand alone.
+
+Current interpretation:
+- The physical unit is marketed as KAQIMAO (卡奇猫).
+- The mainboard processor is identified by the owner from the uploaded board photo as GUROBOT GU101.
+- This strongly motivates treating the unit as part of the GuRobot hardware/software ecosystem and completing the existing GuRobot Android application as the primary route to commissioning.
+- The chip marking alone does not prove which radio chipset, firmware revision, provisioning gesture, or exact acoustic/SoftAP protocol is enabled. GU101 should be treated as the processor/platform identifier, not as a complete board model or Wi-Fi module identifier.
+
+## 11. Project direction — restore the original GuRobot app, no WeChat dependency
+
+The owner cannot use WeChat registration and explicitly wants the existing GuRobot app completed so the robot can be configured directly. Do not make WeChat registration, account creation, or QR-based WeChat onboarding a prerequisite.
+
+Implementation target is the existing modern reconstruction under `modern/`, based on the recovered GuRobot 1.0.1 APK. Current code is still a feature scaffold:
+- Wi-Fi scanning UI and Android bridge exist.
+- SoftAP SSID detection/open-settings guidance exists, but credential transfer to the robot is not implemented.
+- UDP/12476 listener exists, but physical UUID discovery is not validated.
+- Acoustic credential-record serialization is forensic-only; complete bit-exact PCM generation and playback are not connected.
+- Account/device binding UI and authenticated API flow are incomplete.
+- The majority of original application routes remain inventory placeholders.
+
+Required order:
+1. Preserve and inspect the mainboard photographs, transcribe all readable IC markings, especially GU101 and any separate Wi-Fi/RF module.
+2. Complete the old app's actual local provisioning paths first: SoftAP and acoustic Wi-Fi setup, keeping their protocols distinct.
+3. Finish the recovered acoustic encoder exactly; do not play a generic tone or speech in place of credential-bearing provisioning audio.
+4. Implement UDP/12476 result handling and verify the actual packet/UUID on hardware.
+5. Restore device binding using the original API contract and a supported authentication path. Do not invent credentials or require WeChat if the APK has a direct account/device flow.
+6. Restore the minimum account/session functionality needed to configure and bind this device, then implement the remaining app functions.
+7. Test on the owner's GU101-based robot and POCO X7 Pro; do not label provisioning complete before the robot joins Wi-Fi and the app receives/validates its device identity.
+
+Security: never commit Wi-Fi passwords, access tokens, QR secrets, UUIDs, MAC addresses, or account credentials. Do not re-enable the legacy app's credential-bearing URL logging.
