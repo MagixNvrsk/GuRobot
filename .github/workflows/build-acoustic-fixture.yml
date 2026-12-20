@@ -1,0 +1,74 @@
+name: Build isolated GuRobot acoustic fixture tool
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - android-modernization
+    paths:
+      - ".github/workflows/build-acoustic-fixture.yml"
+      - "modern/android/acoustic-fixture/**"
+      - "modern/android/settings.gradle"
+      - "modern/android/build.gradle"
+      - "recovered/apktool/lib/armeabi-v7a/libsound.so"
+      - "recovered/apktool/lib/armeabi-v7a/libgnustl_shared.so"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout modernization branch
+        uses: actions/checkout@v4
+        with:
+          ref: android-modernization
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      - name: Install Android SDK components
+        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Verify original ARMv7 codec inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s recovered/apktool/lib/armeabi-v7a/libsound.so
+          test -s recovered/apktool/lib/armeabi-v7a/libgnustl_shared.so
+          test -s modern/android/acoustic-fixture/src/main/java/com/gurobot/AudioSound.java
+          echo "Original JNI library and C++ runtime are present."
+
+      - name: Build isolated fixture APK
+        working-directory: modern/android
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+          ./gradlew :acoustic-fixture:assembleDebug --no-daemon --stacktrace
+          APK="acoustic-fixture/build/outputs/apk/debug/acoustic-fixture-debug.apk"
+          test -s "$APK"
+          unzip -l "$APK" | grep -E 'lib/armeabi-v7a/(libsound|libgnustl_shared)\.so'
+          if unzip -l "$APK" | grep -q 'lib/arm64-v8a/'; then
+            echo "Fixture APK unexpectedly contains non-ARMv7 native libraries." >&2
+            exit 1
+          fi
+          ls -lh "$APK"
+
+      - name: Upload isolated fixture APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GuRobot-Acoustic-Fixture-Tool
+          path: modern/android/acoustic-fixture/build/outputs/apk/debug/acoustic-fixture-debug.apk
+          if-no-files-found: error
+          retention-days: 30
