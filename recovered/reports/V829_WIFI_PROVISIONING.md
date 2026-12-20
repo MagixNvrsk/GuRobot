@@ -131,3 +131,19 @@ The spoken phrase may be a generic content/network loading prompt, not necessari
 6. Implement acoustic provisioning only after matching the correct device family and recovering its actual payload protocol. Do not reuse the V829 guide's assumed 2.4 GHz restriction or button procedure until independently confirmed for this model.
 
 The V829 manual remains archived as a model-specific comparison document, not as the user's device manual.
+
+
+## Sticker QR-code clue (2026-12-20)
+
+The user supplied the QR destination printed on their robot sticker:
+`http://weixin.qq.com/r/AChmfnnEkSTurT0d930S`
+
+This is a Weixin/WeChat short-link URL. The link could not be opened by the available web retrieval service, and exact-string public search did not reveal its destination. Therefore its final destination and purpose are **unverified**. It may lead to a WeChat official account, mini-program, support/contact page, registration page, or another WeChat resource; none of these possibilities is confirmed.
+
+This is useful evidence that the sticker may point to a WeChat-based vendor/support/onboarding resource. It does not identify the hardware model by itself.
+
+### Next safe checks
+1. Open the link manually in the user's browser or WeChat and report the visible page title, account name, and text. Do not submit personal details or authorize device/account binding yet.
+2. If it opens a WeChat mini-program or official account, record its exact displayed name and any manufacturer/model information.
+3. Do not share private QR payloads, device serials, UUIDs, MAC addresses, Wi-Fi credentials, or account tokens.
+4. Keep `XG-SZA26/08` as an unresolved sticker marking until the surrounding label and QR destination provide corroborating evidence.
