@@ -10,11 +10,11 @@ import java.io.File
 import java.io.RandomAccessFile
 
 /**
- * Plays a WAV file produced by the recovered GuRobot acoustic encoder.
+ * Plays WAV files produced by the recovered GuRobot acoustic encoder.
  *
- * This module intentionally does not generate tones or encode credentials.
- * Only a validated WAV file may be passed here; the codec remains a separate,
- * gated implementation until it matches the original native library.
+ * The bridge accepts only PCM mono/16-bit/32-kHz WAV files. It does not
+ * generate tones or encode credentials; the codec remains gated until it
+ * matches the original native library sample-for-sample.
  */
 class GuRobotAudioModule(
   private val appContext: ReactApplicationContext,
@@ -34,8 +34,11 @@ class GuRobotAudioModule(
       return
     }
 
-    if (!file.isFile || !file.canRead() || file.length() < 44L || !hasWaveHeader(file)) {
-      promise.reject("E_AUDIO_FILE", "WAV file is missing, unreadable, or has an invalid RIFF/WAVE header")
+    if (!file.isFile || !file.canRead() || !hasSupportedPcmWave(file)) {
+      promise.reject(
+        "E_AUDIO_FILE",
+        "Expected a readable mono 16-bit 32000-Hz PCM WAV file",
+      )
       return
     }
 
@@ -104,21 +107,79 @@ class GuRobotAudioModule(
   @ReactMethod
   fun isPlaying(promise: Promise) {
     val current = player
-    promise.resolve(current?.isPlaying == true)
+    promise.resolve(try {
+      current?.isPlaying == true
+    } catch (_: IllegalStateException) {
+      false
+    })
   }
 
-  private fun hasWaveHeader(file: File): Boolean {
+  /** Validates RIFF chunk bounds and the exact PCM format recovered from libsound.so. */
+  private fun hasSupportedPcmWave(file: File): Boolean {
     return try {
       RandomAccessFile(file, "r").use { input ->
-        val header = ByteArray(12)
-        input.readFully(header)
-        String(header, 0, 4, Charsets.US_ASCII) == "RIFF" &&
-          String(header, 8, 4, Charsets.US_ASCII) == "WAVE"
+        if (input.length() < 44L) return@use false
+
+        val riff = ByteArray(12)
+        input.readFully(riff)
+        if (
+          String(riff, 0, 4, Charsets.US_ASCII) != "RIFF" ||
+          String(riff, 8, 4, Charsets.US_ASCII) != "WAVE"
+        ) return@use false
+
+        val riffEnd = readUInt32(riff, 4) + 8L
+        if (riffEnd < 44L || riffEnd > input.length()) return@use false
+
+        var offset = 12L
+        var validFormat = false
+        var hasAudioData = false
+
+        while (offset + 8L <= riffEnd) {
+          input.seek(offset)
+          val chunkHeader = ByteArray(8)
+          input.readFully(chunkHeader)
+          val chunkId = String(chunkHeader, 0, 4, Charsets.US_ASCII)
+          val chunkSize = readUInt32(chunkHeader, 4)
+          val chunkData = offset + 8L
+          val chunkEnd = chunkData + chunkSize
+          if (chunkEnd < chunkData || chunkEnd > riffEnd) return@use false
+
+          when (chunkId) {
+            "fmt " -> {
+              if (chunkSize < 16L) return@use false
+              val format = ByteArray(16)
+              input.seek(chunkData)
+              input.readFully(format)
+              validFormat =
+                readUInt16(format, 0) == 1 &&
+                readUInt16(format, 2) == 1 &&
+                readUInt32(format, 4) == 32000L &&
+                readUInt32(format, 8) == 64000L &&
+                readUInt16(format, 12) == 2 &&
+                readUInt16(format, 14) == 16
+            }
+            "data" -> hasAudioData = chunkSize > 0L && chunkSize % 2L == 0L
+          }
+
+          offset = chunkEnd + (chunkSize and 1L)
+        }
+
+        validFormat && hasAudioData
       }
     } catch (_: Exception) {
       false
     }
   }
+
+  private fun readUInt16(bytes: ByteArray, offset: Int): Int =
+    (bytes[offset].toInt() and 0xff) or
+      ((bytes[offset + 1].toInt() and 0xff) shl 8)
+
+  private fun readUInt32(bytes: ByteArray, offset: Int): Long =
+    (bytes[offset].toLong() and 0xffL) or
+      ((bytes[offset + 1].toLong() and 0xffL) shl 8) or
+      ((bytes[offset + 2].toLong() and 0xffL) shl 16) or
+      ((bytes[offset + 3].toLong() and 0xffL) shl 24)
 
   private fun finishWithError(
     failed: MediaPlayer,
