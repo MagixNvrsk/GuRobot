@@ -97,6 +97,9 @@ export async function postApi<TResponse, TBody extends object>(
 
 /** Recovered endpoint identifiers. Mutating methods require explicit confirmation. */
 export const API_PATHS = {
+  accountSignIn: '/mobile/user/signin',
+  accountSignUp: '/mobile/user/signup',
+  accountCheck: '/mobile/user/account/check',
   deviceInfoById: '/device/info/by_id',
   bindDevice: '/device/bind',
   bindDeviceByUuid: '/device/bind/by_uuid',
