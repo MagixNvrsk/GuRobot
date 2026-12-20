@@ -122,3 +122,8 @@ The exact JavaScript call site confirms the following details:
 - On acoustic bind, the app calls `/device/bind/by_uuid` with the signed-in `user_id` and discovered UUID. On success it saves the canonical `data.uuid` in the login profile, resets MQTT if the UUID changed, and writes the discovered UUID to native preferences.
 
 This further supports the separation of acoustic discovery, cloud ownership binding and MQTT startup as three sequential operations.
+
+
+## Physical device identification update (2026-12-20)
+
+The owner's uploaded box photos identify the physical unit as a **KAQIMAO (卡奇猫) AI companion robot**. It is not V829. The box advertises AI chat, Wi-Fi synchronized learning and parent-portal content push. The sticker code `XG-SZA26/08` remains unresolved. The manual page inspected so far documents the Companion Cloud content catalogue, not provisioning. The owner's M4A audio recording is inventoried but not yet transcribed. See [KAQIMAO physical evidence report](recovered/reports/KAQIMAO_PHYSICAL_EVIDENCE.md). The three onboarding paths documented above are confirmed in the APK, but compatibility with this physical KAQIMAO unit remains to be demonstrated; do not infer it from the brand/appearance alone.
