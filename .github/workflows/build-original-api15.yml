@@ -1,0 +1,65 @@
+name: Build original GuRobot 1.0.1 API-15 test APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - original-1.0.1-android-4.0.3
+    paths:
+      - ".github/workflows/build-original-api15.yml"
+      - "recovered/apktool/**"
+      - "tools/build-original-api15.sh"
+
+permissions:
+  contents: read
+
+jobs:
+  build-api15:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout experiment branch
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK build tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install build tools
+        run: |
+          sdkmanager "build-tools;35.0.0" "platform-tools"
+          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+
+      - name: Install Apktool 2.7.0
+        run: |
+          curl -fsSL https://github.com/iBotPeaches/Apktool/releases/download/v2.7.0/apktool_2.7.0.jar -o apktool.jar
+          printf '#!/usr/bin/env sh\nexec java -jar "%s/apktool.jar" "$@"\n' "$PWD" > apktool
+          chmod +x apktool
+          echo "$PWD" >> "$GITHUB_PATH"
+          ./apktool --version
+
+      - name: Patch only minSdkVersion and rebuild
+        run: |
+          bash tools/build-original-api15.sh
+
+      - name: Verify APK metadata and signature
+        run: |
+          aapt dump badging dist/GuRobot-1.0.1-android-4.0.3-test.apk | tee dist/badging.txt
+          grep -q "sdkVersion:'15'" dist/badging.txt
+          grep -q "targetSdkVersion:'26'" dist/badging.txt
+          apksigner verify --verbose dist/GuRobot-1.0.1-android-4.0.3-test.apk
+
+      - name: Upload experimental APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GuRobot-1.0.1-android-4.0.3-test
+          path: |
+            dist/GuRobot-1.0.1-android-4.0.3-test.apk
+            dist/badging.txt
+          if-no-files-found: error
+          retention-days: 30
