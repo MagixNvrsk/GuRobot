@@ -1493,11 +1493,11 @@
 
     # ActivityManager.MemoryInfo.totalMem was added in API 16.
     # On API 15, expose 0 (unknown) instead of crashing RNDeviceInfo.
-    sget v19, Landroid/os/Build$VERSION;->SDK_INT:I
+    sget v14, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v18, 0x10
+    const/16 v15, 0x10
 
-    if-lt v19, v18, :cond_api15_no_total_memory
+    if-lt v14, v15, :cond_api15_no_total_memory
 
     iget-wide v0, v8, Landroid/app/ActivityManager$MemoryInfo;->totalMem:J
 
