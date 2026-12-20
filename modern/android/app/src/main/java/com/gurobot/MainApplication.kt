@@ -16,6 +16,7 @@ class MainApplication : Application(), ReactApplication {
       packageList =
         PackageList(this).packages.apply {
           add(GuRobotUdpPackage())
+          add(GuRobotAudioPackage())
           add(GuRobotWifiPackage())
           add(GuRobotPreferencesPackage())
           add(GuRobotDiagnosticsPackage())
