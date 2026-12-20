@@ -22,7 +22,7 @@ p = Path(sys.argv[1])
 s = p.read_text(encoding="utf-8")
 s, count = re.subn(r"minSdkVersion:\\s*'16'", "minSdkVersion: '15'", s, count=1)
 if count != 1:
-    raise SystemExit("Expected exactly one minSdkVersion: '16' in apktool.yml")
+    raise SystemExit("Expected exactly one sdkInfo.minSdkVersion: '16' in apktool.yml")
 p.write_text(s, encoding="utf-8")
 PY
 
