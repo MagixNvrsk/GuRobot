@@ -160,3 +160,8 @@ The carry-flow map and coefficient-stage bias additions are now documented throu
 ### Cross-ABI acoustic confirmation
 
 A separate audit of the x86 `encoder_getpcm` disassembly independently confirms the polynomial coefficients (`0xFFFFEAAC`, `0x111`), angle-fold constants, signed-16-bit saturation, and the `0x451F - roundQ15(cosine * 0x3AE1)` envelope structure. Important ABI distinction: x86 performs reciprocal-based angle reduction with `0xA2F96525`; the ARMv5/ARMv7 routine at `0x3790` uses signed division through `0x63F4 -> 0x3A44`. The reciprocal must not be transplanted into the ARM implementation. This cross-ABI comparison strengthens the mathematical reconstruction but is not a PCM golden test.
+
+
+### 2026-12-20 — acoustic codec roadmap saved
+
+The complete staged plan and consolidated latest findings are now recorded in `recovered/reports/ACOUSTIC_CODEC_ROADMAP.md` and linked from the repository root `ROADMAP.md`. It covers ARM register-pair/CPSR emulation, x86 cross-check, native golden PCM generation, sample-exact CI validation, staged app integration, security gates, and the verified Build #83 APK metadata. No claim of bit-exact PCM has been made; acoustic provisioning remains disabled pending native comparison and physical hardware validation.
