@@ -1,0 +1,69 @@
+# V829 Wi-Fi Provisioning: Voice and Hotspot Modes
+
+**Status:** documentary evidence recovered; hardware behavior still requires confirmation.
+**Repository branch:** `android-modernization`
+**Primary source:** GuRobot V829 User Guide, FCC filing 2ARW6-V829:
+https://fcc.report/FCC-ID/2ARW6-V829/4140348.pdf
+
+## Confirmed by the V829 user guide
+
+The guide explicitly describes **two different Wi-Fi provisioning methods**:
+
+1. **Voice configuration (recommended)**
+   - In the app, open Device → WiFi setting.
+   - Select the home Wi-Fi network and enter its password.
+   - Choose **Voice (recommend)**.
+   - Hold the robot's network-configuration button for about 2 seconds. The guide says the robot should announce that configuration mode is on.
+   - Continue in the app. The app plays audio; turn the phone volume up and place it close to the robot.
+   - The robot should connect to Wi-Fi in less than a minute.
+   - The app then offers **Bind the device**.
+
+2. **Hotspot configuration**
+   - Hold the robot's network-configuration button until it announces configuration mode.
+   - In the phone's Wi-Fi settings, connect to a network named `GuRobot_xxx`.
+   - Return to the GuRobot app and wait for the connection to complete.
+
+Therefore, absence of a visible `GuRobot_xxx` access point does **not** rule out successful entry into setup mode: that SSID belongs to the separate hotspot method. In Voice mode the phone emits the provisioning audio and the robot listens; it is not expected to expose its own access point.
+
+## Device binding is a separate step
+
+The guide says that if no device is bound, the user can hold the robot's **directory** button for about 2 seconds. The robot speaks a number; enter that number in the app's Bind Device screen.
+
+The guide also says a device configured through Wi-Fi is already bound, so a second manual binding is not required in that flow. Do not confuse the directory-button spoken number with the Wi-Fi audio provisioning payload.
+
+## Relating this to the observed robot behavior
+
+The user reports that pressing the left and right body buttons together causes the LEDs to blink and the robot to speak:
+
+> 欢乐儿歌，等待网络加载中。
+> “Happy children's songs; waiting for network content to load.”
+
+This observation is compatible with a setup/waiting state, but it does not by itself prove that the robot has entered the V829 guide's Wi-Fi configuration mode. The exact button combination must be checked against the physical button layout and the network-configuration button shown in the guide.
+
+The phrase about waiting for network content may be a normal content-loading prompt rather than the explicit setup-mode announcement described in the guide. Record the exact spoken prompt immediately after entering setup mode and distinguish it from the subsequent audio-receive state.
+
+## Safe verification procedure
+
+1. Keep the robot powered and close to the phone.
+2. In the app, open Device → WiFi setting and select a 2.4 GHz Wi-Fi network; the guide says 5 GHz is unsupported.
+3. Choose **Voice**, not Hotspot.
+4. Put the robot into the network-configuration mode using the button identified by the V829 guide; note the exact voice prompt and LED pattern.
+5. Press Continue in the app, set phone media volume high, disable silent/do-not-disturb restrictions on media playback, and place the phone speaker close to the robot microphone.
+6. Wait up to about one minute for the robot to connect. Note any acknowledgement, LED change, or app status.
+7. If Voice fails, exit the mode and test **Hotspot** separately; only then look for `GuRobot_xxx`.
+8. Do not repeatedly factory-reset the device or publish its serial/UUID, Wi-Fi password, or account credentials.
+
+## Reverse-engineering implications
+
+- Inspect the original app's Wi-Fi setup screen and identify the code path behind the Voice and Hotspot buttons.
+- Recover the audio payload generation/playback path, including framing, modulation/codec, timing, and retry behavior.
+- Inspect Android audio playback requirements and permissions; the provisioning sound must be emitted by the phone speaker.
+- Inspect the robot-side acoustic receiver/decoder in the original firmware or libraries. Existing recovered acoustic codec findings are a lead, not proof that the same codec is used for Wi-Fi provisioning.
+- Keep Wi-Fi provisioning disabled in the reconstructed app until payload generation and a controlled hardware test are validated.
+- Treat device UUID/serial capture and binding as a distinct protocol stage after network setup.
+
+## Evidence and limitations
+
+The FCC-hosted guide identifies the model as **V829** and shows the Voice and Hotspot flows on pages 5–6 of the PDF (PDF page index/printed content around the Wi-Fi setup section). It is strong model-specific documentation, but the observed two-button gesture and Chinese spoken phrase have not yet been matched conclusively to the guide's network button or setup announcement.
+
+No successful acoustic provisioning of the user's physical unit has yet been demonstrated. This document records the guide's instructions and a test plan, not a claim that pairing has already succeeded.
