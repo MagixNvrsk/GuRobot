@@ -256,3 +256,13 @@ CI note: run #87 failed at TypeScript validation because the test used the Node-
 Added and registered GuRobotAudioModule with a TypeScript facade (src/services/acousticAudio.ts). It can play a validated RIFF/WAVE file, stop playback, and report playback state. This closes the missing Android audio-output plumbing needed by the recovered SoundBind lifecycle.
 
 Important boundary: there is still no production credential WAV generator and no end-to-end SoundBind UI. The forensic credential-record and fixed-point/sine modules remain isolated reference code. No sound is sent to the robot until the modern encoder is bit-exact against a golden PCM fixture produced by the original native library and subsequently verified on the GU101 hardware.
+
+
+## Acoustic playback bridge — build #104 (2026-12-20)
+
+- Added and registered `GuRobotAudioModule.kt`, with a TypeScript adapter in `src/services/acousticAudio.ts`.
+- The bridge accepts only readable RIFF/WAVE PCM files with mono, 16-bit, 32-kHz audio and validates chunk boundaries before playback.
+- Build #104 passed: localization check, all Jest suites, TypeScript validation, standalone debug APK assembly and artifact upload. Source commit: `93b338d9a063b7b0f6cff7dc2875ca86cebe01e2`.
+- APK artifact: [GuRobot-modern-debug](https://github.com/MagixNvrsk/GuRobot/actions/runs/50607390136).
+- This is a build verification only. The encoder is not yet bit-exact and the GU101 acoustic handshake has not been validated on hardware.
+- Next gate: produce a native reference WAV from the original ARMv7 `libsound.so` using non-secret fixture credentials, then compare the PCM samples against a portable implementation. Do not connect credential serialization or WAV generation to the pairing UI until exact comparison and a physical GU101 acceptance test pass.
