@@ -249,3 +249,10 @@ CI note: run #87 failed at TypeScript validation because the test used the Node-
 - Next: CI verification, then trace the original token bootstrap path and
   determine whether the API issues app/session credentials by a supported
   mechanism. Do not test mutations with synthetic credentials.
+
+
+### Acoustic provisioning — native playback groundwork (2026-12-20)
+
+Added and registered GuRobotAudioModule with a TypeScript facade (src/services/acousticAudio.ts). It can play a validated RIFF/WAVE file, stop playback, and report playback state. This closes the missing Android audio-output plumbing needed by the recovered SoundBind lifecycle.
+
+Important boundary: there is still no production credential WAV generator and no end-to-end SoundBind UI. The forensic credential-record and fixed-point/sine modules remain isolated reference code. No sound is sent to the robot until the modern encoder is bit-exact against a golden PCM fixture produced by the original native library and subsequently verified on the GU101 hardware.
