@@ -71,8 +71,14 @@ jobs:
           ./gradlew :acoustic-fixture:assembleDebug --no-daemon --stacktrace
           APK="acoustic-fixture/build/outputs/apk/debug/acoustic-fixture-debug.apk"
           test -s "$APK"
-          unzip -l "$APK" | grep -E 'lib/armeabi-v7a/(libsound|libgnustl_shared)\.so'
-          if unzip -l "$APK" | grep -q 'lib/arm64-v8a/'; then
+          expected=$'lib/armeabi-v7a/libgnustl_shared.so\nlib/armeabi-v7a/libsound.so'
+          actual="$(unzip -Z1 "$APK" | grep '^lib/armeabi-v7a/.*\.so$' | sort)"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "Unexpected native libraries in fixture APK:" >&2
+            printf '%s\n' "$actual" >&2
+            exit 1
+          fi
+          if unzip -Z1 "$APK" | grep -q '^lib/arm64-v8a/'; then
             echo "Fixture APK unexpectedly contains non-ARMv7 native libraries." >&2
             exit 1
           fi
