@@ -165,3 +165,34 @@ A separate audit of the x86 `encoder_getpcm` disassembly independently confirms 
 ### 2026-12-20 — acoustic codec roadmap saved
 
 The complete staged plan and consolidated latest findings are now recorded in `recovered/reports/ACOUSTIC_CODEC_ROADMAP.md` and linked from the repository root `ROADMAP.md`. It covers ARM register-pair/CPSR emulation, x86 cross-check, native golden PCM generation, sample-exact CI validation, staged app integration, security gates, and the verified Build #83 APK metadata. No claim of bit-exact PCM has been made; acoustic provisioning remains disabled pending native comparison and physical hardware validation.
+
+
+## Physical target confirmed: KAQIMAO unit with GUROBOT GU101 (2026-12-20)
+
+The owner identifies the processor marking on the uploaded mainboard photograph as **GUROBOT GU101**. The retail packaging says KAQIMAO (卡奇猫), but the GUROBOT GU101 board marking is the stronger platform-level lead. This physical target should drive compatibility work; V829-specific instructions remain out of scope unless independently matched.
+
+**Owner requirement:** complete the existing GuRobot Android application so this robot can be commissioned without WeChat registration. WeChat QR onboarding is not a prerequisite and must not be made a blocker.
+
+### Current implementation reality
+
+The modern app is not yet a complete restored client. It is a reconstruction shell with:
+- Wi-Fi scanning and SSID inspection;
+- SoftAP connection guidance and GuRobot SSID detection;
+- UDP/12476 listener and device UUID parsing;
+- diagnostics export;
+- isolated forensic acoustic credential-record serialization.
+
+It still lacks the end-to-end Wi-Fi provisioning and binding flows. In particular, the SoftAP credential transfer, exact acoustic PCM generation/playback, confirmed UDP device response, cloud binding, and usable login/session flow must be completed. Most other original routes are placeholders.
+
+### Required work sequence for this physical unit
+
+1. Extract/record all IC markings from the mainboard photographs, distinguishing GU101 processor from any separate Wi-Fi/RF module.
+2. Recover the original app's supported login/account path (including email authentication where present); do not assume WeChat registration is required.
+3. Finish the SoftAP flow with the recovered local HTTP contract and redacted diagnostics.
+4. Finish the exact acoustic encoder and connect it to audio playback; never substitute a generic tone or spoken prompt.
+5. Validate UDP/12476 discovery against the GU101 unit and preserve the actual UUID response format.
+6. Restore cloud binding with the recovered request/response contract and a supported user session.
+7. Test complete first-time setup on the GU101 robot and POCO X7 Pro before declaring success.
+8. Restore remaining app functions after the device can be reliably configured and bound.
+
+No Wi-Fi credentials, account secrets, access tokens, QR secrets, UUIDs or MAC addresses may be committed to GitHub or diagnostics.
