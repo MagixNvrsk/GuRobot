@@ -1,0 +1,37 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+
+android {
+    namespace "com.gurobot.acousticfixture"
+    compileSdk rootProject.ext.compileSdkVersion
+
+    defaultConfig {
+        applicationId "com.gurobot.acousticfixture"
+        minSdkVersion 16
+        targetSdkVersion 28
+        versionCode 1
+        versionName "0.1.0"
+        ndk {
+            abiFilters "armeabi-v7a"
+        }
+    }
+
+    sourceSets {
+        main {
+            // Reuse only the original ARMv7 sound codec and its C++ runtime.
+            jniLibs.srcDirs = ["../../../recovered/apktool/lib"]
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+}
+
+dependencies {
+}
