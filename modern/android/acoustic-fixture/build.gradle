@@ -18,8 +18,28 @@ android {
 
     sourceSets {
         main {
-            // Reuse only the original ARMv7 sound codec and its C++ runtime.
             jniLibs.srcDirs = ["../../../recovered/apktool/lib"]
+        }
+    }
+
+    // The source tree is the extracted original APK's full native-lib folder.
+    // Keep only the codec and its required legacy C++ shared runtime.
+    packagingOptions {
+        jniLibs {
+            excludes += [
+                "**/libRSSupport.so",
+                "**/libfb.so",
+                "**/libfolly_json.so",
+                "**/libglog.so",
+                "**/libglog_init.so",
+                "**/libicu_common.so",
+                "**/libimagepipeline.so",
+                "**/libjsc.so",
+                "**/libprivatedata.so",
+                "**/libreactnativejni.so",
+                "**/librsjni.so",
+                "**/libyoga.so"
+            ]
         }
     }
 
