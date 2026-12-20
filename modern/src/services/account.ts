@@ -79,3 +79,24 @@ export function signUpWithEmail(
   const name = validateAccountName(input.name);
   return postApi(API_PATHS.accountSignUp, {account, password: input.password, name}, options);
 }
+
+
+/** Requests the original app's five-digit mailbox verification code. */
+export function requestEmailVerificationCode(
+  emailAccount: string,
+  options: ApiRequestOptions,
+): Promise<AccountApiEnvelope<EmailVerificationCode>> {
+  const email = validateEmailAccount(emailAccount);
+  return postApi(API_PATHS.accountEmailCode, {email}, options);
+}
+
+/** Confirms the mailbox using the original {email, code} request contract. */
+export function verifyEmailAccount(
+  emailAccount: string,
+  code: string,
+  options: ApiRequestOptions,
+): Promise<AccountApiEnvelope<unknown>> {
+  const email = validateEmailAccount(emailAccount);
+  if (!/^\\d{5}$/.test(code)) throw new Error('INVALID_EMAIL_VERIFICATION_CODE');
+  return postApi(API_PATHS.accountEmailAuth, {email, code: Number(code)}, options);
+}
