@@ -8,7 +8,7 @@ The original bundle constructs URLs under:
 - Path prefix: `/web_api/v1/` or `/web_api/v2/`
 - Query parameters: `access_token`, `version=1.0.1`, `regionCode`
 
-The original APK contains a static access token. It is intentionally not copied into this repository's documentation or modern code. Treat it as exposed and do not reuse it.
+The original APK contains one shared app-level access token. The same 36-character value is used in two places: as the `access_token` query parameter for API requests and as the `token` HTTP header for `/mobile/voice/upload`. These are duplicate uses of one credential, not two independent tokens. The modern app carries this legacy app token in `modern/src/config/legacyAppCredentials.ts`. It is not returned by user login and is not a user session token. Because it is embedded in the distributed APK, it must be treated as public/exposed; do not log it or mistake it for a user identity.
 
 The modern client uses HTTPS with normal certificate and hostname verification. Do not copy the original permissive trust manager.
 
