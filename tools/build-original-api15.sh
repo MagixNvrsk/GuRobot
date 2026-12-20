@@ -13,6 +13,23 @@ rm -rf "$WORK" "$DIST"
 mkdir -p "$WORK" "$DIST"
 cp -a "$ROOT/recovered/apktool" "$DECODED"
 
+# Fail early if the API-15 RNDeviceInfo compatibility guard is missing.
+python3 - "$DECODED/smali/com/learnium/RNDeviceInfo/RNDeviceModule.smali" <<'PY'
+from pathlib import Path
+import sys
+s = Path(sys.argv[1]).read_text(encoding="utf-8")
+required = (
+    "sget v19, Landroid/os/Build$VERSION;->SDK_INT:I",
+    "if-lt v19, v18, :cond_api15_no_total_memory",
+    ":cond_api15_no_total_memory",
+    "const-wide/16 v18, 0x0",
+    ":cond_api15_total_memory_ready",
+)
+missing = [item for item in required if item not in s]
+if missing:
+    raise SystemExit("Missing Android API-15 RNDeviceInfo guard: " + ", ".join(missing))
+PY
+
 # This compatibility experiment changes the SDK floor only in the temporary
 # decoded copy. The checked-in project and source APK remain untouched.
 python3 - "$DECODED/apktool.yml" <<'PY'
