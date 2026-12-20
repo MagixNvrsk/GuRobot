@@ -1,0 +1,1184 @@
+--------- beginning of /dev/log/system
+02-18 12:20:19.209 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:19.209 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+--------- beginning of /dev/log/main
+02-18 12:20:19.819 D/HdmiReceiver(  162): file exists
+02-18 12:20:19.819 I/System.out(  162): s=0
+02-18 12:20:19.819 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:20.209 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:20.209 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:20:20.819 D/HdmiReceiver(  162): file exists
+02-18 12:20:20.819 I/System.out(  162): s=0
+02-18 12:20:20.819 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:21.819 D/HdmiReceiver(  162): file exists
+02-18 12:20:21.829 I/System.out(  162): s=0
+02-18 12:20:21.829 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:22.829 D/HdmiReceiver(  162): file exists
+02-18 12:20:22.829 I/System.out(  162): s=0
+02-18 12:20:22.829 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:23.219 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:23.219 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:20:23.829 D/HdmiReceiver(  162): file exists
+02-18 12:20:23.829 I/System.out(  162): s=0
+02-18 12:20:23.829 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:24.669 D/dalvikvm( 9062): GC_CONCURRENT freed 1800K, 28% free 6781K/9315K, paused 1ms+14ms
+02-18 12:20:24.829 D/HdmiReceiver(  162): file exists
+02-18 12:20:24.829 I/System.out(  162): s=0
+02-18 12:20:24.829 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:24.859 D/dalvikvm( 9439): GC_CONCURRENT freed 1793K, 28% free 6907K/9507K, paused 4ms+9ms
+02-18 12:20:25.229 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200aa mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:25.229 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837674
+02-18 12:20:25.829 D/HdmiReceiver(  162): file exists
+02-18 12:20:25.829 I/System.out(  162): s=0
+02-18 12:20:25.839 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:26.239 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:26.239 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:20:26.669 D/AndroidRuntime( 9709): 
+02-18 12:20:26.669 D/AndroidRuntime( 9709): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+02-18 12:20:26.669 D/AndroidRuntime( 9709): CheckJNI is OFF
+02-18 12:20:26.669 I/AndroidRuntime( 9709): JNI options: '-Xjniopts:warnonly'
+02-18 12:20:26.789 D/Build   ( 9709): init loade OK
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.build.id,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.build.display.id,def=unknown
+02-18 12:20:26.789 I/Build   ( 9709):  get hwVersion =LITE931UV0002,matchSoftVersion=931u
+02-18 12:20:26.789 I/Build   ( 9709):  get  rowIndex=1,columnIndex=2
+02-18 12:20:26.789 I/Build   ( 9709): get softVersion =V100R001C170B005,hwVersion=931u
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.product.name,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.product.device,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.product.board,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.product.cpu.abi,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.product.cpu.abi2,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.product.manufacturer,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.product.brand,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.product.model,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.bootloader,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=gsm.version.baseband,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.hardware,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.serialno,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.build.type,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.build.tags,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.build.fingerprint,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.build.date.utc
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.build.user,def=unknown
+02-18 12:20:26.789 I/SystemProperties( 9709): get key=ro.build.host,def=unknown
+02-18 12:20:26.839 D/HdmiReceiver(  162): file exists
+02-18 12:20:26.839 I/System.out(  162): s=0
+02-18 12:20:26.839 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:26.959 I/SystemProperties( 9709): get key=ro.build.version.incremental,def=unknown
+02-18 12:20:26.959 I/SystemProperties( 9709): get key=ro.build.version.release,def=unknown
+02-18 12:20:26.959 I/SystemProperties( 9709): get key=ro.build.version.sdk,def=unknown
+02-18 12:20:26.959 I/SystemProperties( 9709): get key=ro.build.version.codename,def=unknown
+02-18 12:20:26.959 I/SystemProperties( 9709): get key=ro.kernel.android.tracing
+02-18 12:20:26.959 D/AndroidRuntime( 9709): Calling main entry com.android.commands.am.Am
+02-18 12:20:26.969 I/ActivityManager(  162): Force stopping package com.gurobot uid=10081
+02-18 12:20:26.969 I/ActivityManager(  162): Killing proc 9633:com.gurobot/10081: force stop
+02-18 12:20:26.969 I/ActivityManager(  162):   Force finishing activity ActivityRecord{41abcf68 com.gurobot/.MainActivity}
+02-18 12:20:26.979 D/AndroidRuntime( 9709): Shutting down VM
+02-18 12:20:26.989 I/AndroidRuntime( 9709): NOTE: attach of thread 'Binder Thread #2' failed
+02-18 12:20:26.989 D/dalvikvm( 9709): GC_CONCURRENT freed 156K, 89% free 461K/4096K, paused 1ms+1ms
+02-18 12:20:27.839 D/HdmiReceiver(  162): file exists
+02-18 12:20:27.839 I/System.out(  162): s=0
+02-18 12:20:27.839 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:28.239 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200aa mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:28.239 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837674
+02-18 12:20:28.839 D/HdmiReceiver(  162): file exists
+02-18 12:20:28.839 I/System.out(  162): s=0
+02-18 12:20:28.839 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:29.249 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:29.249 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:20:29.839 D/HdmiReceiver(  162): file exists
+02-18 12:20:29.839 I/System.out(  162): s=0
+02-18 12:20:29.839 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:30.839 D/HdmiReceiver(  162): file exists
+02-18 12:20:30.839 I/System.out(  162): s=0
+02-18 12:20:30.849 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:31.629 E/C2DMRegistrar(  423): [C2DMReg] handleRequest caught java.net.SocketTimeoutException: SSL handshake timed out
+02-18 12:20:31.709 I/SystemProperties(  423): get key=ro.debuggable
+02-18 12:20:31.709 I/SystemProperties(  423): get key=ro.debuggable
+02-18 12:20:31.849 D/HdmiReceiver(  162): file exists
+02-18 12:20:31.849 I/System.out(  162): s=0
+02-18 12:20:31.849 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:32.039 I/SystemProperties(  162): get key=events.cpu
+02-18 12:20:32.169 D/AndroidRuntime( 9721): 
+02-18 12:20:32.169 D/AndroidRuntime( 9721): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+02-18 12:20:32.169 D/AndroidRuntime( 9721): CheckJNI is OFF
+02-18 12:20:32.169 I/AndroidRuntime( 9721): JNI options: '-Xjniopts:warnonly'
+02-18 12:20:32.249 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:32.249 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:20:32.279 D/Build   ( 9721): init loade OK
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.build.id,def=unknown
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.build.display.id,def=unknown
+02-18 12:20:32.279 I/Build   ( 9721):  get hwVersion =LITE931UV0002,matchSoftVersion=931u
+02-18 12:20:32.279 I/Build   ( 9721):  get  rowIndex=1,columnIndex=2
+02-18 12:20:32.279 I/Build   ( 9721): get softVersion =V100R001C170B005,hwVersion=931u
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.product.name,def=unknown
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.product.device,def=unknown
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.product.board,def=unknown
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.product.cpu.abi,def=unknown
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.product.cpu.abi2,def=unknown
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.product.manufacturer,def=unknown
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.product.brand,def=unknown
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.product.model,def=unknown
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.bootloader,def=unknown
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=gsm.version.baseband,def=unknown
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.hardware,def=unknown
+02-18 12:20:32.279 I/SystemProperties( 9721): get key=ro.serialno,def=unknown
+02-18 12:20:32.289 I/SystemProperties( 9721): get key=ro.build.type,def=unknown
+02-18 12:20:32.289 I/SystemProperties( 9721): get key=ro.build.tags,def=unknown
+02-18 12:20:32.289 I/SystemProperties( 9721): get key=ro.build.fingerprint,def=unknown
+02-18 12:20:32.289 I/SystemProperties( 9721): get key=ro.build.date.utc
+02-18 12:20:32.289 I/SystemProperties( 9721): get key=ro.build.user,def=unknown
+02-18 12:20:32.289 I/SystemProperties( 9721): get key=ro.build.host,def=unknown
+02-18 12:20:32.429 I/SystemProperties( 9721): get key=ro.build.version.incremental,def=unknown
+02-18 12:20:32.429 I/SystemProperties( 9721): get key=ro.build.version.release,def=unknown
+02-18 12:20:32.429 I/SystemProperties( 9721): get key=ro.build.version.sdk,def=unknown
+02-18 12:20:32.429 I/SystemProperties( 9721): get key=ro.build.version.codename,def=unknown
+02-18 12:20:32.429 I/SystemProperties( 9721): get key=ro.kernel.android.tracing
+02-18 12:20:32.429 D/AndroidRuntime( 9721): Calling main entry com.android.commands.monkey.Monkey
+02-18 12:20:32.699 I/ActivityManager(  162): START {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.gurobot/.MainActivity} from pid 9721
+02-18 12:20:32.709 I/SystemProperties(  162): get key=viewancestor.profile_rendering,def=false
+02-18 12:20:32.709 D/gralloc (   92): alloc_buffer: Successfully allocated 0x230000 bytes, mIonFd=27, SharedFd=32
+02-18 12:20:32.719 D/gralloc (  162): map_buffer: Successfully mapped 0x230000 bytes at address 0x6053d000, SharedFd=273, map_count = 1
+02-18 12:20:32.759 I/SystemProperties(  162): get key=debug.checkjni
+02-18 12:20:32.769 I/SystemProperties(  162): get key=debug.jni.logging
+02-18 12:20:32.769 I/SystemProperties(  162): get key=debug.assert
+02-18 12:20:32.769 I/SystemProperties(   93): get key=ro.factorytest
+02-18 12:20:32.769 I/SystemProperties(   93): get key=ro.debuggable
+02-18 12:20:32.769 I/SystemProperties(   93): get key=wrap.com.gurobot
+02-18 12:20:32.799 I/SystemProperties( 9721): get key=persist.sys.timezone
+02-18 12:20:32.799 I/ActivityManager(  162): Start proc com.gurobot for activity com.gurobot/.MainActivity: pid=9731 uid=10081 gids={3003, 1015}
+02-18 12:20:32.809 I/SystemProperties( 9731): get key=ro.kernel.android.tracing
+02-18 12:20:32.849 D/HdmiReceiver(  162): file exists
+02-18 12:20:32.849 I/System.out(  162): s=0
+02-18 12:20:32.849 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:32.939 D/dalvikvm(  162): GC_EXPLICIT freed 2054K, 24% free 14499K/19043K, paused 4ms+8ms
+02-18 12:20:32.959 I/InputReader(  162): Reconfiguring input devices.  changes=0x00000004
+02-18 12:20:32.959 I/InputReader(  162): Device reconfigured: id=1, name='sensor00fn11', surface size is now 1024x600, mode is 1
+02-18 12:20:32.969 I/SystemProperties(  162): get key=ro.build.characteristics,def=none
+02-18 12:20:32.969 I/SystemProperties(  162): get key=ro.screen.layout
+02-18 12:20:32.969 I/WindowManager(  162): SCREENLAYOUT_SIZE (1:small, 2:normal, 3:large, 4:xlarge) 3
+02-18 12:20:32.969 I/ActivityManager(  162): Config changed: {1.3 0mcc0mnc ru_RU layoutdir=0 sw600dp w600dp h976dp lrg port finger -keyb/v/h -nav/h s.20}
+02-18 12:20:32.999 I/StatusBar.HeightReceiver(  248): Resizing status bar plugged=false height=48 old=48
+02-18 12:20:33.009 D/OpenGLRenderer( 9126): Flushing caches (mode 0)
+02-18 12:20:33.059 D/OpenGLRenderer( 9126): Flushing caches (mode 0)
+02-18 12:20:33.069 D/gralloc ( 9126): unmap_buffer: Successfully unmapped 0x230000 bytes at address 0x64191000, SharedFd=56, map_count = 1
+02-18 12:20:33.069 D/gralloc ( 9126): unmap_buffer: Successfully unmapped 0x230000 bytes at address 0x645b0000, SharedFd=57, map_count = 0
+02-18 12:20:33.069 D/gralloc (   92): free_buffer: Freeing 0x230000 bytes, mIonFd=27 SharedFd=28
+02-18 12:20:33.069 D/gralloc (   92): unmap_buffer: Successfully unmapped 0x230000 bytes at address 0x4a344000, SharedFd=28, map_count = 5
+02-18 12:20:33.169 D/OpenGLRenderer( 9126): Flushing caches (mode 1)
+02-18 12:20:33.189 D/OPPBaseService( 9025): [main/1] onConfigurationChanged()
+02-18 12:20:33.189 D/gralloc (   92): free_buffer: Freeing 0x230000 bytes, mIonFd=27 SharedFd=29
+02-18 12:20:33.189 D/gralloc (   92): unmap_buffer: Successfully unmapped 0x230000 bytes at address 0x4aaa3000, SharedFd=29, map_count = 4
+02-18 12:20:33.189 I/ActivityThread( 9731): Pub com.gurobot.firebaseinitprovider: com.google.firebase.provider.FirebaseInitProvider
+02-18 12:20:33.209 D/FirebaseApp( 9731): com.google.firebase.auth.FirebaseAuth is not linked. Skipping initialization.
+02-18 12:20:33.209 I/dalvikvm( 9731): Could not find method android.content.Context.getNoBackupFilesDir, referenced from method com.google.android.gms.common.util.zzx.getNoBackupFilesDir
+02-18 12:20:33.209 W/dalvikvm( 9731): VFY: unable to resolve virtual method 645: Landroid/content/Context;.getNoBackupFilesDir ()Ljava/io/File;
+02-18 12:20:33.209 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0006
+02-18 12:20:33.229 I/SystemProperties(  248): get key=ro.carrier,def=null
+02-18 12:20:33.229 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:33.239 W/InstanceID/Rpc( 9731): Found 10001
+02-18 12:20:33.239 D/FirebaseApp( 9731): com.google.firebase.crash.FirebaseCrash is not linked. Skipping initialization.
+02-18 12:20:33.249 D/gralloc (   92): alloc_buffer: Successfully allocated 0x1d000 bytes, mIonFd=27, SharedFd=28
+02-18 12:20:33.249 D/gralloc (   92): free_buffer: Freeing 0x30000 bytes, mIonFd=27 SharedFd=30
+02-18 12:20:33.249 D/gralloc (   92): unmap_buffer: Successfully unmapped 0x30000 bytes at address 0x41cc2000, SharedFd=30, map_count = 4
+02-18 12:20:33.249 D/gralloc (  248): unmap_buffer: Successfully unmapped 0x30000 bytes at address 0x5b65d000, SharedFd=88, map_count = 1
+02-18 12:20:33.249 D/gralloc (  248): map_buffer: Successfully mapped 0x1d000 bytes at address 0x5b65d000, SharedFd=88, map_count = 2
+02-18 12:20:33.269 E/dalvikvm( 9731): Could not find class 'android.os.UserManager', referenced from method com.google.android.gms.common.zze.zzbw
+02-18 12:20:33.269 W/dalvikvm( 9731): VFY: unable to resolve check-cast 355 (Landroid/os/UserManager;) in Lcom/google/android/gms/common/zze;
+02-18 12:20:33.269 D/dalvikvm( 9731): VFY: replacing opcode 0x1f at 0x000c
+02-18 12:20:33.269 I/dalvikvm( 9731): Could not find method android.content.pm.PackageManager.getPackageInstaller, referenced from method com.google.android.gms.common.zze.zzl
+02-18 12:20:33.269 W/dalvikvm( 9731): VFY: unable to resolve virtual method 801: Landroid/content/pm/PackageManager;.getPackageInstaller ()Landroid/content/pm/PackageInstaller;
+02-18 12:20:33.269 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x001b
+02-18 12:20:33.289 I/FA      ( 9731): App measurement is starting up, version: 9452
+02-18 12:20:33.289 I/FA      ( 9731): To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+02-18 12:20:33.289 I/SystemProperties( 9731): get key=persist.sys.timezone
+02-18 12:20:33.319 E/dalvikvm( 9731): Could not find class 'android.app.AppOpsManager', referenced from method com.google.android.gms.internal.zzro.zzg
+02-18 12:20:33.319 W/dalvikvm( 9731): VFY: unable to resolve check-cast 33 (Landroid/app/AppOpsManager;) in Lcom/google/android/gms/internal/zzro;
+02-18 12:20:33.319 D/dalvikvm( 9731): VFY: replacing opcode 0x1f at 0x0010
+02-18 12:20:33.349 I/FirebaseInitProvider( 9731): FirebaseApp initialization successful
+02-18 12:20:33.349 I/ActivityThread( 9731): Pub com.gurobot.fileprovider: android.support.v4.content.FileProvider
+02-18 12:20:33.369 D/SoLoader( 9731): init start
+02-18 12:20:33.369 D/SoLoader( 9731): Preparing SO source: com.facebook.soloader.DirectorySoSource[root = /system/lib flags = 2]
+02-18 12:20:33.369 D/SoLoader( 9731): Preparing SO source: com.facebook.soloader.DirectorySoSource[root = /cust/channel/russia/lib flags = 2]
+02-18 12:20:33.369 D/SoLoader( 9731): Preparing SO source: com.facebook.soloader.DirectorySoSource[root = /system/vendor/lib flags = 2]
+02-18 12:20:33.369 D/SoLoader( 9731): Preparing SO source: com.facebook.soloader.DirectorySoSource[root = /data/data/com.gurobot/lib flags = 1]
+02-18 12:20:33.369 D/SoLoader( 9731): Preparing SO source: com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.369 V/fb-UnpackingSoSource( 9731): locked dso store /data/data/com.gurobot/lib-main
+02-18 12:20:33.369 I/fb-UnpackingSoSource( 9731): dso store is up-to-date: /data/data/com.gurobot/lib-main
+02-18 12:20:33.369 V/fb-UnpackingSoSource( 9731): releasing dso store lock for /data/data/com.gurobot/lib-main
+02-18 12:20:33.369 D/SoLoader( 9731): init finish: 5 SO sources prepared
+02-18 12:20:33.379 I/dalvikvm( 9731): Could not find method android.view.Window.setNavigationBarColor, referenced from method com.gurobot.MainActivity.onCreate
+02-18 12:20:33.379 W/dalvikvm( 9731): VFY: unable to resolve virtual method 17240: Landroid/view/Window;.setNavigationBarColor (I)V
+02-18 12:20:33.379 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x001f
+02-18 12:20:33.389 I/dalvikvm( 9731): Could not find method android.app.Activity.requestPermissions, referenced from method com.facebook.react.ReactActivityDelegate.requestPermissions
+02-18 12:20:33.389 W/dalvikvm( 9731): VFY: unable to resolve virtual method 130: Landroid/app/Activity;.requestPermissions ([Ljava/lang/String;I)V
+02-18 12:20:33.389 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0006
+02-18 12:20:33.419 D/dalvikvm( 9731): GC_FOR_ALLOC freed 507K, 16% free 6900K/8159K, paused 22ms
+02-18 12:20:33.429 I/dalvikvm-heap( 9731): Grow heap (frag case) to 11.234MB for 4002016-byte allocation
+02-18 12:20:33.479 D/dalvikvm( 9731): GC_CONCURRENT freed 3K, 11% free 10805K/12131K, paused 2ms+2ms
+02-18 12:20:33.629 I/SystemProperties( 9731): get key=viewancestor.profile_rendering,def=false
+02-18 12:20:33.629 I/SystemProperties( 9731): get key=hwui.disable_vsync,def=false
+02-18 12:20:33.639 I/dalvikvm( 9731): Could not find method android.view.ViewTreeObserver.removeOnGlobalLayoutListener, referenced from method com.facebook.react.ReactRootView.onDetachedFromWindow
+02-18 12:20:33.639 W/dalvikvm( 9731): VFY: unable to resolve virtual method 17196: Landroid/view/ViewTreeObserver;.removeOnGlobalLayoutListener (Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+02-18 12:20:33.639 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0015
+02-18 12:20:33.649 D/ReactNative( 9731): ReactInstanceManager.ctor()
+02-18 12:20:33.649 W/dalvikvm( 9731): VFY: unable to find class referenced in signature (Landroid/view/Choreographer;)
+02-18 12:20:33.649 I/dalvikvm( 9731): Could not find method android.view.Choreographer.postFrameCallback, referenced from method com.facebook.react.modules.core.ChoreographerCompat.choreographerPostFrameCallback
+02-18 12:20:33.649 W/dalvikvm( 9731): VFY: unable to resolve virtual method 16585: Landroid/view/Choreographer;.postFrameCallback (Landroid/view/Choreographer$FrameCallback;)V
+02-18 12:20:33.649 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0002
+02-18 12:20:33.649 I/dalvikvm( 9731): Could not find method android.view.Choreographer.postFrameCallbackDelayed, referenced from method com.facebook.react.modules.core.ChoreographerCompat.choreographerPostFrameCallbackDelayed
+02-18 12:20:33.649 W/dalvikvm( 9731): VFY: unable to resolve virtual method 16586: Landroid/view/Choreographer;.postFrameCallbackDelayed (Landroid/view/Choreographer$FrameCallback;J)V
+02-18 12:20:33.649 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0002
+02-18 12:20:33.649 I/dalvikvm( 9731): Could not find method android.view.Choreographer.removeFrameCallback, referenced from method com.facebook.react.modules.core.ChoreographerCompat.choreographerRemoveFrameCallback
+02-18 12:20:33.649 W/dalvikvm( 9731): VFY: unable to resolve virtual method 16587: Landroid/view/Choreographer;.removeFrameCallback (Landroid/view/Choreographer$FrameCallback;)V
+02-18 12:20:33.649 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0002
+02-18 12:20:33.649 I/dalvikvm( 9731): Could not find method android.view.Choreographer.getInstance, referenced from method com.facebook.react.modules.core.ChoreographerCompat.getChoreographer
+02-18 12:20:33.649 W/dalvikvm( 9731): VFY: unable to resolve static method 16584: Landroid/view/Choreographer;.getInstance ()Landroid/view/Choreographer;
+02-18 12:20:33.649 D/dalvikvm( 9731): VFY: replacing opcode 0x71 at 0x0000
+02-18 12:20:33.649 I/dalvikvm( 9731): Failed resolving Lcom/facebook/react/modules/core/ChoreographerCompat$FrameCallback$1; interface 2098 'Landroid/view/Choreographer$FrameCallback;'
+02-18 12:20:33.649 W/dalvikvm( 9731): Link of class 'Lcom/facebook/react/modules/core/ChoreographerCompat$FrameCallback$1;' failed
+02-18 12:20:33.649 E/dalvikvm( 9731): Could not find class 'com.facebook.react.modules.core.ChoreographerCompat$FrameCallback$1', referenced from method com.facebook.react.modules.core.ChoreographerCompat$FrameCallback.getFrameCallback
+02-18 12:20:33.649 W/dalvikvm( 9731): VFY: unable to resolve new-instance 3847 (Lcom/facebook/react/modules/core/ChoreographerCompat$FrameCallback$1;) in Lcom/facebook/react/modules/core/ChoreographerCompat$FrameCallback;
+02-18 12:20:33.649 D/dalvikvm( 9731): VFY: replacing opcode 0x22 at 0x0004
+02-18 12:20:33.649 I/dalvikvm( 9731): Failed resolving Lcom/facebook/react/modules/core/ChoreographerCompat$FrameCallback$1; interface 2098 'Landroid/view/Choreographer$FrameCallback;'
+02-18 12:20:33.649 W/dalvikvm( 9731): Link of class 'Lcom/facebook/react/modules/core/ChoreographerCompat$FrameCallback$1;' failed
+02-18 12:20:33.649 D/dalvikvm( 9731): DexOpt: unable to opt direct call 0x6ee6 at 0x06 in Lcom/facebook/react/modules/core/ChoreographerCompat$FrameCallback;.getFrameCallback
+02-18 12:20:33.659 I/dalvikvm( 9731): Could not find method android.os.Trace.beginSection, referenced from method com.facebook.systrace.Systrace.beginSection
+02-18 12:20:33.659 W/dalvikvm( 9731): VFY: unable to resolve static method 2011: Landroid/os/Trace;.beginSection (Ljava/lang/String;)V
+02-18 12:20:33.659 D/dalvikvm( 9731): VFY: replacing opcode 0x71 at 0x0006
+02-18 12:20:33.659 I/dalvikvm( 9731): Could not find method android.os.Trace.endSection, referenced from method com.facebook.systrace.Systrace.endSection
+02-18 12:20:33.659 W/dalvikvm( 9731): VFY: unable to resolve static method 2012: Landroid/os/Trace;.endSection ()V
+02-18 12:20:33.659 D/dalvikvm( 9731): VFY: replacing opcode 0x71 at 0x0006
+02-18 12:20:33.659 D/ReactNative( 9731): ReactInstanceManager.createReactContextInBackground()
+02-18 12:20:33.659 D/ReactNative( 9731): ReactInstanceManager.recreateReactContextInBackgroundInner()
+02-18 12:20:33.659 D/ReactNative( 9731): ReactInstanceManager.recreateReactContextInBackgroundFromBundleLoader()
+02-18 12:20:33.659 D/ReactNative( 9731): ReactInstanceManager.recreateReactContextInBackground()
+02-18 12:20:33.659 D/ReactNative( 9731): ReactInstanceManager.runCreateReactContextOnNewThread()
+02-18 12:20:33.659 I/dalvikvm( 9731): Could not find method android.util.DisplayMetrics.equals, referenced from method com.facebook.react.ReactRootView$CustomGlobalLayoutListener.areMetricsEqual
+02-18 12:20:33.659 W/dalvikvm( 9731): VFY: unable to resolve virtual method 16485: Landroid/util/DisplayMetrics;.equals (Landroid/util/DisplayMetrics;)Z
+02-18 12:20:33.659 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0006
+02-18 12:20:33.659 D/CYAN    ( 9731): token:null
+02-18 12:20:33.659 D/SoLoader( 9731): About to load: libreactnativejni.so
+02-18 12:20:33.659 D/SoLoader( 9731): libreactnativejni.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.659 D/SoLoader( 9731): Result 0 for libreactnativejni.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.659 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.669 I/SystemProperties( 9731): get key=viewancestor.profile_rendering,def=false
+02-18 12:20:33.669 I/SystemProperties( 9731): get key=hwui.disable_vsync,def=false
+02-18 12:20:33.669 D/SoLoader( 9731): Loading lib dependencies: [libglog_init.so, libyoga.so, libprivatedata.so, libfb.so, libfolly_json.so, libjsc.so, libglog.so, libgnustl_shared.so, libandroid.so, liblog.so, libstdc++.so, libm.so, libc.so, libdl.so]
+02-18 12:20:33.669 D/SoLoader( 9731): About to load: libglog_init.so
+02-18 12:20:33.669 D/SoLoader( 9731): libglog_init.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.669 D/SoLoader( 9731): Result 0 for libglog_init.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.669 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.689 D/SoLoader( 9731): Loading lib dependencies: [libglog.so, libgnustl_shared.so, liblog.so, libstdc++.so, libm.so, libc.so, libdl.so]
+02-18 12:20:33.689 D/SoLoader( 9731): About to load: libglog.so
+02-18 12:20:33.689 D/SoLoader( 9731): libglog.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.689 D/SoLoader( 9731): Result 0 for libglog.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.689 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.689 D/SoLoader( 9731): Loading lib dependencies: [libgnustl_shared.so, libstdc++.so, libm.so, libc.so, libdl.so]
+02-18 12:20:33.689 D/SoLoader( 9731): About to load: libgnustl_shared.so
+02-18 12:20:33.719 D/SoLoader( 9731): libgnustl_shared.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.719 D/SoLoader( 9731): Result 0 for libgnustl_shared.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.719 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.729 D/SoLoader( 9731): Loading lib dependencies: [libm.so, libc.so, libdl.so]
+02-18 12:20:33.729 D/SoLoader( 9731): About to load: libm.so
+02-18 12:20:33.729 D/SoLoader( 9731): libm.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.729 D/SoLoader( 9731): Result 0 for libm.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.729 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.729 D/SoLoader( 9731): libm.so not found on /data/data/com.gurobot/lib
+02-18 12:20:33.729 D/SoLoader( 9731): Result 0 for libm.so in source com.facebook.soloader.DirectorySoSource[root = /data/data/com.gurobot/lib flags = 1]
+02-18 12:20:33.729 D/SoLoader( 9731): libm.so not found on /system/vendor/lib
+02-18 12:20:33.729 D/SoLoader( 9731): Result 0 for libm.so in source com.facebook.soloader.DirectorySoSource[root = /system/vendor/lib flags = 2]
+02-18 12:20:33.729 D/SoLoader( 9731): libm.so not found on /cust/channel/russia/lib
+02-18 12:20:33.729 D/SoLoader( 9731): Result 0 for libm.so in source com.facebook.soloader.DirectorySoSource[root = /cust/channel/russia/lib flags = 2]
+02-18 12:20:33.729 D/SoLoader( 9731): Loaded: libm.so
+02-18 12:20:33.729 D/SoLoader( 9731): About to load: libc.so
+02-18 12:20:33.729 D/SoLoader( 9731): libc.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.729 D/SoLoader( 9731): Result 0 for libc.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.729 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.729 D/SoLoader( 9731): libc.so not found on /data/data/com.gurobot/lib
+02-18 12:20:33.729 D/SoLoader( 9731): Result 0 for libc.so in source com.facebook.soloader.DirectorySoSource[root = /data/data/com.gurobot/lib flags = 1]
+02-18 12:20:33.729 D/SoLoader( 9731): libc.so not found on /system/vendor/lib
+02-18 12:20:33.729 D/SoLoader( 9731): Result 0 for libc.so in source com.facebook.soloader.DirectorySoSource[root = /system/vendor/lib flags = 2]
+02-18 12:20:33.729 D/SoLoader( 9731): libc.so not found on /cust/channel/russia/lib
+02-18 12:20:33.729 D/SoLoader( 9731): Result 0 for libc.so in source com.facebook.soloader.DirectorySoSource[root = /cust/channel/russia/lib flags = 2]
+02-18 12:20:33.729 D/SoLoader( 9731): Loaded: libc.so
+02-18 12:20:33.729 D/SoLoader( 9731): About to load: libdl.so
+02-18 12:20:33.729 D/SoLoader( 9731): libdl.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.729 D/SoLoader( 9731): Result 0 for libdl.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.729 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.739 D/libEGL  ( 9731): loaded /system/lib/egl/libEGL_VIVANTE.so
+02-18 12:20:33.739 D/        ( 9731): Vivante Driver Version : K2.2.5 - U2.5.15_b2!
+02-18 12:20:33.739 D/SoLoader( 9731): libdl.so not found on /data/data/com.gurobot/lib
+02-18 12:20:33.739 D/SoLoader( 9731): Result 0 for libdl.so in source com.facebook.soloader.DirectorySoSource[root = /data/data/com.gurobot/lib flags = 1]
+02-18 12:20:33.739 D/SoLoader( 9731): libdl.so not found on /system/vendor/lib
+02-18 12:20:33.739 D/SoLoader( 9731): Result 0 for libdl.so in source com.facebook.soloader.DirectorySoSource[root = /system/vendor/lib flags = 2]
+02-18 12:20:33.739 D/SoLoader( 9731): libdl.so not found on /cust/channel/russia/lib
+02-18 12:20:33.739 D/SoLoader( 9731): Result 0 for libdl.so in source com.facebook.soloader.DirectorySoSource[root = /cust/channel/russia/lib flags = 2]
+02-18 12:20:33.739 D/SoLoader( 9731): Loaded: libdl.so
+02-18 12:20:33.739 D/dalvikvm( 9731): Trying to load lib /data/data/com.gurobot/lib/libgnustl_shared.so 0x41720298
+02-18 12:20:33.769 D/dalvikvm( 9731): Added shared lib /data/data/com.gurobot/lib/libgnustl_shared.so 0x41720298
+02-18 12:20:33.769 D/dalvikvm( 9731): No JNI_OnLoad found in /data/data/com.gurobot/lib/libgnustl_shared.so 0x41720298, skipping init
+02-18 12:20:33.769 D/SoLoader( 9731): Loaded: libgnustl_shared.so
+02-18 12:20:33.769 D/SoLoader( 9731): About to load: libstdc++.so
+02-18 12:20:33.769 D/SoLoader( 9731): libstdc++.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.769 D/SoLoader( 9731): Result 0 for libstdc++.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.769 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.769 D/SoLoader( 9731): libstdc++.so not found on /data/data/com.gurobot/lib
+02-18 12:20:33.769 D/SoLoader( 9731): Result 0 for libstdc++.so in source com.facebook.soloader.DirectorySoSource[root = /data/data/com.gurobot/lib flags = 1]
+02-18 12:20:33.769 D/SoLoader( 9731): libstdc++.so not found on /system/vendor/lib
+02-18 12:20:33.769 D/SoLoader( 9731): Result 0 for libstdc++.so in source com.facebook.soloader.DirectorySoSource[root = /system/vendor/lib flags = 2]
+02-18 12:20:33.769 D/SoLoader( 9731): libstdc++.so not found on /cust/channel/russia/lib
+02-18 12:20:33.769 D/SoLoader( 9731): Result 0 for libstdc++.so in source com.facebook.soloader.DirectorySoSource[root = /cust/channel/russia/lib flags = 2]
+02-18 12:20:33.769 D/SoLoader( 9731): Loaded: libstdc++.so
+02-18 12:20:33.769 D/dalvikvm( 9731): Trying to load lib /data/data/com.gurobot/lib/libglog.so 0x41720298
+02-18 12:20:33.769 D/dalvikvm( 9731): Added shared lib /data/data/com.gurobot/lib/libglog.so 0x41720298
+02-18 12:20:33.769 D/dalvikvm( 9731): No JNI_OnLoad found in /data/data/com.gurobot/lib/libglog.so 0x41720298, skipping init
+02-18 12:20:33.769 D/SoLoader( 9731): Loaded: libglog.so
+02-18 12:20:33.769 D/SoLoader( 9731): About to load: liblog.so
+02-18 12:20:33.769 D/SoLoader( 9731): liblog.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.769 D/SoLoader( 9731): Result 0 for liblog.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.769 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.769 D/SoLoader( 9731): liblog.so not found on /data/data/com.gurobot/lib
+02-18 12:20:33.769 D/SoLoader( 9731): Result 0 for liblog.so in source com.facebook.soloader.DirectorySoSource[root = /data/data/com.gurobot/lib flags = 1]
+02-18 12:20:33.769 D/SoLoader( 9731): liblog.so not found on /system/vendor/lib
+02-18 12:20:33.769 D/SoLoader( 9731): Result 0 for liblog.so in source com.facebook.soloader.DirectorySoSource[root = /system/vendor/lib flags = 2]
+02-18 12:20:33.769 D/SoLoader( 9731): liblog.so not found on /cust/channel/russia/lib
+02-18 12:20:33.769 D/SoLoader( 9731): Result 0 for liblog.so in source com.facebook.soloader.DirectorySoSource[root = /cust/channel/russia/lib flags = 2]
+02-18 12:20:33.769 D/SoLoader( 9731): Loaded: liblog.so
+02-18 12:20:33.769 D/dalvikvm( 9731): Trying to load lib /data/data/com.gurobot/lib/libglog_init.so 0x41720298
+02-18 12:20:33.769 D/dalvikvm( 9731): Added shared lib /data/data/com.gurobot/lib/libglog_init.so 0x41720298
+02-18 12:20:33.769 D/dalvikvm( 9731): No JNI_OnLoad found in /data/data/com.gurobot/lib/libglog_init.so 0x41720298, skipping init
+02-18 12:20:33.769 D/SoLoader( 9731): Loaded: libglog_init.so
+02-18 12:20:33.769 D/SoLoader( 9731): About to load: libyoga.so
+02-18 12:20:33.769 D/SoLoader( 9731): libyoga.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.769 D/SoLoader( 9731): Result 0 for libyoga.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.769 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.789 D/SoLoader( 9731): Loading lib dependencies: [libfb.so, libgnustl_shared.so, libandroid.so, liblog.so, libstdc++.so, libm.so, libc.so, libdl.so]
+02-18 12:20:33.789 D/SoLoader( 9731): About to load: libfb.so
+02-18 12:20:33.789 D/SoLoader( 9731): libfb.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.789 D/SoLoader( 9731): Result 0 for libfb.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.789 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.799 D/libEGL  ( 9731): loaded /system/lib/egl/libGLESv1_CM_VIVANTE.so
+02-18 12:20:33.809 D/SoLoader( 9731): Loading lib dependencies: [libgnustl_shared.so, liblog.so, libdl.so, libandroid.so, libstdc++.so, libm.so, libc.so]
+02-18 12:20:33.809 D/SoLoader( 9731): About to load: libandroid.so
+02-18 12:20:33.809 D/SoLoader( 9731): libandroid.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.809 D/SoLoader( 9731): Result 0 for libandroid.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.809 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.809 D/SoLoader( 9731): libandroid.so not found on /data/data/com.gurobot/lib
+02-18 12:20:33.809 D/SoLoader( 9731): Result 0 for libandroid.so in source com.facebook.soloader.DirectorySoSource[root = /data/data/com.gurobot/lib flags = 1]
+02-18 12:20:33.809 D/SoLoader( 9731): libandroid.so not found on /system/vendor/lib
+02-18 12:20:33.809 D/SoLoader( 9731): Result 0 for libandroid.so in source com.facebook.soloader.DirectorySoSource[root = /system/vendor/lib flags = 2]
+02-18 12:20:33.809 D/SoLoader( 9731): libandroid.so not found on /cust/channel/russia/lib
+02-18 12:20:33.809 D/SoLoader( 9731): Result 0 for libandroid.so in source com.facebook.soloader.DirectorySoSource[root = /cust/channel/russia/lib flags = 2]
+02-18 12:20:33.809 D/SoLoader( 9731): Loaded: libandroid.so
+02-18 12:20:33.809 D/dalvikvm( 9731): Trying to load lib /data/data/com.gurobot/lib/libfb.so 0x41720298
+02-18 12:20:33.809 D/dalvikvm( 9731): Added shared lib /data/data/com.gurobot/lib/libfb.so 0x41720298
+02-18 12:20:33.809 D/SoLoader( 9731): About to load: libfb.so
+02-18 12:20:33.809 D/SoLoader( 9731): libfb.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.809 D/SoLoader( 9731): Result 0 for libfb.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.809 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.819 D/SoLoader( 9731): Loading lib dependencies: [libgnustl_shared.so, liblog.so, libdl.so, libandroid.so, libstdc++.so, libm.so, libc.so]
+02-18 12:20:33.819 D/dalvikvm( 9731): Trying to load lib /data/data/com.gurobot/lib/libfb.so 0x41720298
+02-18 12:20:33.819 D/dalvikvm( 9731): Shared lib '/data/data/com.gurobot/lib/libfb.so' already loaded in same CL 0x41720298
+02-18 12:20:33.819 I/dalvikvm( 9731): threadid=11: recursive native library load attempt (/data/data/com.gurobot/lib/libfb.so)
+02-18 12:20:33.819 D/SoLoader( 9731): Loaded: libfb.so
+02-18 12:20:33.819 D/SoLoader( 9731): Loaded: libfb.so
+02-18 12:20:33.819 D/dalvikvm( 9731): Trying to load lib /data/data/com.gurobot/lib/libyoga.so 0x41720298
+02-18 12:20:33.819 D/dalvikvm( 9731): Added shared lib /data/data/com.gurobot/lib/libyoga.so 0x41720298
+02-18 12:20:33.819 D/SoLoader( 9731): Loaded: libyoga.so
+02-18 12:20:33.819 D/SoLoader( 9731): About to load: libprivatedata.so
+02-18 12:20:33.829 D/libEGL  ( 9731): loaded /system/lib/egl/libGLESv2_VIVANTE.so
+02-18 12:20:33.839 D/SoLoader( 9731): libprivatedata.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.839 D/SoLoader( 9731): Result 0 for libprivatedata.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.839 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.839 D/SoLoader( 9731): Loading lib dependencies: [libgnustl_shared.so, libstdc++.so, libm.so, libc.so, libdl.so]
+02-18 12:20:33.839 D/dalvikvm( 9731): Trying to load lib /data/data/com.gurobot/lib/libprivatedata.so 0x41720298
+02-18 12:20:33.849 D/dalvikvm( 9731): Added shared lib /data/data/com.gurobot/lib/libprivatedata.so 0x41720298
+02-18 12:20:33.849 D/dalvikvm( 9731): No JNI_OnLoad found in /data/data/com.gurobot/lib/libprivatedata.so 0x41720298, skipping init
+02-18 12:20:33.849 D/SoLoader( 9731): Loaded: libprivatedata.so
+02-18 12:20:33.849 D/SoLoader( 9731): About to load: libfolly_json.so
+02-18 12:20:33.849 D/SoLoader( 9731): libfolly_json.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.849 D/SoLoader( 9731): Result 0 for libfolly_json.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.849 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.849 D/HdmiReceiver(  162): file exists
+02-18 12:20:33.849 I/System.out(  162): s=0
+02-18 12:20:33.849 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:33.849 D/SoLoader( 9731): Loading lib dependencies: [libglog.so, libgnustl_shared.so, libstdc++.so, libm.so, libc.so, libdl.so]
+02-18 12:20:33.849 D/dalvikvm( 9731): Trying to load lib /data/data/com.gurobot/lib/libfolly_json.so 0x41720298
+02-18 12:20:33.849 D/dalvikvm( 9731): Added shared lib /data/data/com.gurobot/lib/libfolly_json.so 0x41720298
+02-18 12:20:33.849 D/dalvikvm( 9731): No JNI_OnLoad found in /data/data/com.gurobot/lib/libfolly_json.so 0x41720298, skipping init
+02-18 12:20:33.859 D/SoLoader( 9731): Loaded: libfolly_json.so
+02-18 12:20:33.859 D/SoLoader( 9731): About to load: libjsc.so
+02-18 12:20:33.859 D/SoLoader( 9731): libjsc.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.859 D/SoLoader( 9731): Result 0 for libjsc.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.859 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.859 I/SystemProperties( 9731): get key=hwui.print_config,def=
+02-18 12:20:33.869 D/SoLoader( 9731): Loading lib dependencies: [libicu_common.so, libgnustl_shared.so, libm.so, libc.so]
+02-18 12:20:33.869 D/SoLoader( 9731): About to load: libicu_common.so
+02-18 12:20:33.869 D/SoLoader( 9731): libicu_common.so not found on /data/data/com.gurobot/lib-main
+02-18 12:20:33.869 D/SoLoader( 9731): Result 0 for libicu_common.so in source com.facebook.soloader.ApkSoSource[root = /data/data/com.gurobot/lib-main flags = 1]
+02-18 12:20:33.869 D/SoLoader( 9731): Extraction logs: null
+02-18 12:20:33.869 D/SoLoader( 9731): Loading lib dependencies: [libgnustl_shared.so, libm.so, libc.so, libdl.so]
+02-18 12:20:33.869 D/dalvikvm( 9731): Trying to load lib /data/data/com.gurobot/lib/libicu_common.so 0x41720298
+02-18 12:20:33.869 D/dalvikvm( 9731): Added shared lib /data/data/com.gurobot/lib/libicu_common.so 0x41720298
+02-18 12:20:33.869 D/dalvikvm( 9731): No JNI_OnLoad found in /data/data/com.gurobot/lib/libicu_common.so 0x41720298, skipping init
+02-18 12:20:33.869 D/SoLoader( 9731): Loaded: libicu_common.so
+02-18 12:20:33.869 D/dalvikvm( 9731): Trying to load lib /data/data/com.gurobot/lib/libjsc.so 0x41720298
+02-18 12:20:33.879 D/dalvikvm( 9731): Added shared lib /data/data/com.gurobot/lib/libjsc.so 0x41720298
+02-18 12:20:33.879 D/dalvikvm( 9731): No JNI_OnLoad found in /data/data/com.gurobot/lib/libjsc.so 0x41720298, skipping init
+02-18 12:20:33.879 D/SoLoader( 9731): Loaded: libjsc.so
+02-18 12:20:33.879 D/dalvikvm( 9731): Trying to load lib /data/data/com.gurobot/lib/libreactnativejni.so 0x41720298
+02-18 12:20:33.879 D/dalvikvm( 9731): Added shared lib /data/data/com.gurobot/lib/libreactnativejni.so 0x41720298
+02-18 12:20:33.889 D/SoLoader( 9731): Loaded: libreactnativejni.so
+02-18 12:20:33.889 D/OpenGLRenderer( 9731): Enabling debug mode 0
+02-18 12:20:33.889 D/ReactNative( 9731): ReactInstanceManager.createReactContext()
+02-18 12:20:33.899 I/dalvikvm( 9731): Could not find method android.app.Activity.startActivityForResult, referenced from method com.facebook.react.bridge.ReactContext.startActivityForResult
+02-18 12:20:33.899 W/dalvikvm( 9731): VFY: unable to resolve virtual method 140: Landroid/app/Activity;.startActivityForResult (Landroid/content/Intent;ILandroid/os/Bundle;)V
+02-18 12:20:33.899 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0007
+02-18 12:20:33.909 W/InputManagerService(  162): Starting input on non-focused client com.android.internal.view.IInputMethodClient$Stub$Proxy@41c4c6b0 (uid=1000 pid=9126)
+02-18 12:20:33.939 I/dalvikvm( 9731): Could not find method android.view.View.setAccessibilityLiveRegion, referenced from method com.facebook.react.uimanager.BaseViewManager.setAccessibilityLiveRegion
+02-18 12:20:33.939 W/dalvikvm( 9731): VFY: unable to resolve virtual method 16961: Landroid/view/View;.setAccessibilityLiveRegion (I)V
+02-18 12:20:33.939 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0011
+02-18 12:20:33.939 I/dalvikvm( 9731): Could not find method android.view.View.setAccessibilityLiveRegion, referenced from method com.facebook.react.uimanager.BaseViewManager.setAccessibilityLiveRegion
+02-18 12:20:33.939 W/dalvikvm( 9731): VFY: unable to resolve virtual method 16961: Landroid/view/View;.setAccessibilityLiveRegion (I)V
+02-18 12:20:33.939 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x001e
+02-18 12:20:33.939 W/IInputConnectionWrapper( 9126): showStatusIcon on inactive InputConnection
+02-18 12:20:33.939 I/dalvikvm( 9731): Could not find method android.view.View.setAccessibilityLiveRegion, referenced from method com.facebook.react.uimanager.BaseViewManager.setAccessibilityLiveRegion
+02-18 12:20:33.939 W/dalvikvm( 9731): VFY: unable to resolve virtual method 16961: Landroid/view/View;.setAccessibilityLiveRegion (I)V
+02-18 12:20:33.939 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x002b
+02-18 12:20:33.939 I/dalvikvm( 9731): Could not find method android.view.View.setElevation, referenced from method com.facebook.react.uimanager.BaseViewManager.setElevation
+02-18 12:20:33.939 W/dalvikvm( 9731): VFY: unable to resolve virtual method 16973: Landroid/view/View;.setElevation (F)V
+02-18 12:20:33.939 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x000a
+02-18 12:20:33.939 I/dalvikvm( 9731): Could not find method android.view.View.setImportantForAccessibility, referenced from method com.facebook.react.uimanager.BaseViewManager.setImportantForAccessibility
+02-18 12:20:33.939 W/dalvikvm( 9731): VFY: unable to resolve virtual method 16980: Landroid/view/View;.setImportantForAccessibility (I)V
+02-18 12:20:33.939 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x000b
+02-18 12:20:33.939 I/dalvikvm( 9731): Could not find method android.view.View.setImportantForAccessibility, referenced from method com.facebook.react.uimanager.BaseViewManager.setImportantForAccessibility
+02-18 12:20:33.939 W/dalvikvm( 9731): VFY: unable to resolve virtual method 16980: Landroid/view/View;.setImportantForAccessibility (I)V
+02-18 12:20:33.939 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0018
+02-18 12:20:33.939 I/dalvikvm( 9731): Could not find method android.view.View.setImportantForAccessibility, referenced from method com.facebook.react.uimanager.BaseViewManager.setImportantForAccessibility
+02-18 12:20:33.939 W/dalvikvm( 9731): VFY: unable to resolve virtual method 16980: Landroid/view/View;.setImportantForAccessibility (I)V
+02-18 12:20:33.939 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0025
+02-18 12:20:33.939 I/dalvikvm( 9731): Could not find method android.view.View.setImportantForAccessibility, referenced from method com.facebook.react.uimanager.BaseViewManager.setImportantForAccessibility
+02-18 12:20:33.939 W/dalvikvm( 9731): VFY: unable to resolve virtual method 16980: Landroid/view/View;.setImportantForAccessibility (I)V
+02-18 12:20:33.939 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0032
+02-18 12:20:33.959 D/dalvikvm( 9731): DexOpt: couldn't find field Landroid/os/Message;.sendingUid
+02-18 12:20:33.959 W/dalvikvm( 9731): VFY: unable to resolve instance field 248
+02-18 12:20:33.959 D/dalvikvm( 9731): VFY: replacing opcode 0x52 at 0x0000
+02-18 12:20:33.969 I/dalvikvm( 9731): Could not find method com.facebook.react.views.slider.ReactSlider.getThumb, referenced from method com.facebook.react.views.slider.ReactSliderManager.setThumbTintColor
+02-18 12:20:33.969 W/dalvikvm( 9731): VFY: unable to resolve virtual method 31381: Lcom/facebook/react/views/slider/ReactSlider;.getThumb ()Landroid/graphics/drawable/Drawable;
+02-18 12:20:33.969 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0002
+02-18 12:20:33.969 I/dalvikvm( 9731): Could not find method com.facebook.react.views.slider.ReactSlider.getThumb, referenced from method com.facebook.react.views.slider.ReactSliderManager.setThumbTintColor
+02-18 12:20:33.969 W/dalvikvm( 9731): VFY: unable to resolve virtual method 31381: Lcom/facebook/react/views/slider/ReactSlider;.getThumb ()Landroid/graphics/drawable/Drawable;
+02-18 12:20:33.969 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x000a
+02-18 12:20:33.979 I/dalvikvm( 9731): Could not find method android.webkit.WebSettings.setMediaPlaybackRequiresUserGesture, referenced from method com.facebook.react.views.webview.ReactWebViewManager.setMediaPlaybackRequiresUserAction
+02-18 12:20:33.979 W/dalvikvm( 9731): VFY: unable to resolve virtual method 17586: Landroid/webkit/WebSettings;.setMediaPlaybackRequiresUserGesture (Z)V
+02-18 12:20:33.979 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0004
+02-18 12:20:33.979 I/dalvikvm( 9731): Could not find method android.webkit.WebSettings.setMixedContentMode, referenced from method com.facebook.react.views.webview.ReactWebViewManager.setMixedContentMode
+02-18 12:20:33.979 W/dalvikvm( 9731): VFY: unable to resolve virtual method 17587: Landroid/webkit/WebSettings;.setMixedContentMode (I)V
+02-18 12:20:33.979 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0015
+02-18 12:20:33.979 I/dalvikvm( 9731): Could not find method android.webkit.WebSettings.setMixedContentMode, referenced from method com.facebook.react.views.webview.ReactWebViewManager.setMixedContentMode
+02-18 12:20:33.979 W/dalvikvm( 9731): VFY: unable to resolve virtual method 17587: Landroid/webkit/WebSettings;.setMixedContentMode (I)V
+02-18 12:20:33.979 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0026
+02-18 12:20:33.979 I/dalvikvm( 9731): Could not find method android.webkit.WebSettings.setMixedContentMode, referenced from method com.facebook.react.views.webview.ReactWebViewManager.setMixedContentMode
+02-18 12:20:33.979 W/dalvikvm( 9731): VFY: unable to resolve virtual method 17587: Landroid/webkit/WebSettings;.setMixedContentMode (I)V
+02-18 12:20:33.979 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0037
+02-18 12:20:33.979 I/dalvikvm( 9731): Could not find method android.webkit.CookieManager.setAcceptThirdPartyCookies, referenced from method com.facebook.react.views.webview.ReactWebViewManager.setThirdPartyCookiesEnabled
+02-18 12:20:33.979 W/dalvikvm( 9731): VFY: unable to resolve virtual method 17563: Landroid/webkit/CookieManager;.setAcceptThirdPartyCookies (Landroid/webkit/WebView;Z)V
+02-18 12:20:33.979 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x000a
+02-18 12:20:34.009 I/dalvikvm( 9731): Could not find method com.facebook.react.views.view.ReactViewGroup.drawableHotspotChanged, referenced from method com.facebook.react.views.view.ReactViewManager.receiveCommand
+02-18 12:20:34.009 W/dalvikvm( 9731): VFY: unable to resolve virtual method 32277: Lcom/facebook/react/views/view/ReactViewGroup;.drawableHotspotChanged (FF)V
+02-18 12:20:34.009 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x002d
+02-18 12:20:34.009 I/dalvikvm( 9731): Could not find method com.facebook.react.views.view.ReactViewGroup.setForeground, referenced from method com.facebook.react.views.view.ReactViewManager.setNativeForeground
+02-18 12:20:34.009 W/dalvikvm( 9731): VFY: unable to resolve virtual method 32326: Lcom/facebook/react/views/view/ReactViewGroup;.setForeground (Landroid/graphics/drawable/Drawable;)V
+02-18 12:20:34.009 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0003
+02-18 12:20:34.059 I/FA      ( 9731): This instance being marked as an uploader
+02-18 12:20:34.069 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.art.ARTGroupViewManager
+02-18 12:20:34.069 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.art.ARTGroupShadowNode
+02-18 12:20:34.079 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.art.ARTShapeViewManager
+02-18 12:20:34.079 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.art.ARTShapeShadowNode
+02-18 12:20:34.089 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.art.ARTTextViewManager
+02-18 12:20:34.089 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.art.ARTTextShadowNode
+02-18 12:20:34.089 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.checkbox.ReactCheckBoxManager
+02-18 12:20:34.109 D/gralloc (   92): alloc_buffer: Successfully allocated 0x244000 bytes, mIonFd=27, SharedFd=29
+02-18 12:20:34.119 D/gralloc ( 9731): map_buffer: Successfully mapped 0x244000 bytes at address 0x64b43000, SharedFd=57, map_count = 1
+02-18 12:20:34.159 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.uimanager.LayoutShadowNode
+02-18 12:20:34.209 D/gralloc (   92): alloc_buffer: Successfully allocated 0x244000 bytes, mIonFd=27, SharedFd=30
+02-18 12:20:34.209 D/gralloc ( 9731): map_buffer: Successfully mapped 0x244000 bytes at address 0x64f87000, SharedFd=63, map_count = 2
+02-18 12:20:34.219 I/ActivityManager(  162): Displayed com.gurobot/.MainActivity: +1s458ms
+02-18 12:20:34.219 D/gralloc (  162): unmap_buffer: Successfully unmapped 0x230000 bytes at address 0x6053d000, SharedFd=273, map_count = 0
+02-18 12:20:34.239 D/gralloc (   92): free_buffer: Freeing 0x230000 bytes, mIonFd=27 SharedFd=32
+02-18 12:20:34.239 D/gralloc (   92): unmap_buffer: Successfully unmapped 0x230000 bytes at address 0x4b421000, SharedFd=32, map_count = 5
+02-18 12:20:34.279 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.picker.ReactDialogPickerManager
+02-18 12:20:34.359 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.drawer.ReactDrawerLayoutManager
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): Cannot find Google Play services package name.
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): android.content.pm.PackageManager$NameNotFoundException: com.google.android.gms
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:80)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.internal.zzro.getPackageInfo(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.common.zze.zzby(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.common.zze.zzbx(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.common.zze.zzbs(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.common.zze.isGooglePlayServicesAvailable(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.common.zzc.isGooglePlayServicesAvailable(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.ads.identifier.AdvertisingIdClient.zzh(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.ads.identifier.AdvertisingIdClient.zze(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.measurement.internal.zzt.zzlx(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.measurement.internal.zzt.zzly(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.measurement.internal.zzx.zze(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.measurement.internal.zzx.zzd(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.measurement.internal.zzy$8.run(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:442)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at java.util.concurrent.FutureTask$Sync.innerRun(FutureTask.java:305)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at java.util.concurrent.FutureTask.run(FutureTask.java:137)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): 	at com.google.android.gms.measurement.internal.zzw$zzd.run(Unknown Source)
+02-18 12:20:34.369 W/GooglePlayServicesUtil( 9731): Google Play services is missing.
+02-18 12:20:34.389 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.picker.ReactDropdownPickerManager
+02-18 12:20:34.409 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollViewManager
+02-18 12:20:34.489 D/dalvikvm( 9731): GC_CONCURRENT freed 5041K, 43% free 7610K/13347K, paused 30ms+6ms
+02-18 12:20:34.549 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollContainerViewManager
+02-18 12:20:34.549 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.progressbar.ReactProgressBarViewManager
+02-18 12:20:34.569 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.progressbar.ProgressBarShadowNode
+02-18 12:20:34.589 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.scroll.ReactScrollViewManager
+02-18 12:20:34.619 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.slider.ReactSliderManager
+02-18 12:20:34.639 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.slider.ReactSliderManager$ReactSliderShadowNode
+02-18 12:20:34.649 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager
+02-18 12:20:34.659 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager$ReactSwitchShadowNode
+02-18 12:20:34.669 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.toolbar.ReactToolbarManager
+02-18 12:20:34.689 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.webview.ReactWebViewManager
+02-18 12:20:34.709 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.swiperefresh.SwipeRefreshLayoutManager
+02-18 12:20:34.729 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.art.ARTSurfaceViewManager
+02-18 12:20:34.729 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.art.ARTSurfaceViewShadowNode
+02-18 12:20:34.739 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.text.frescosupport.FrescoBasedReactTextInlineImageViewManager
+02-18 12:20:34.739 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.text.frescosupport.FrescoBasedReactTextInlineImageShadowNode
+02-18 12:20:34.739 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.image.ReactImageManager
+02-18 12:20:34.769 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.modal.ReactModalHostManager
+02-18 12:20:34.769 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.modal.ModalHostShadowNode
+02-18 12:20:34.769 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.text.ReactRawTextManager
+02-18 12:20:34.779 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.text.ReactRawTextShadowNode
+02-18 12:20:34.779 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputManager
+02-18 12:20:34.819 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputShadowNode
+02-18 12:20:34.849 D/HdmiReceiver(  162): file exists
+02-18 12:20:34.849 I/System.out(  162): s=0
+02-18 12:20:34.849 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:34.869 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.text.ReactTextViewManager
+02-18 12:20:34.889 D/dalvikvm( 9731): GC_CONCURRENT freed 1732K, 43% free 7721K/13347K, paused 2ms+3ms
+02-18 12:20:34.899 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.text.ReactTextShadowNode
+02-18 12:20:34.909 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.view.ReactViewManager
+02-18 12:20:34.929 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.viewpager.ReactViewPagerManager
+02-18 12:20:34.939 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.text.ReactVirtualTextViewManager
+02-18 12:20:34.939 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.facebook.react.views.text.ReactVirtualTextShadowNode
+02-18 12:20:34.939 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.BV.LinearGradient.LinearGradientManager
+02-18 12:20:34.949 W/unknown:ViewManagerPropertyUpdater( 9731): Could not find generated setter for class com.cmcewen.blurview.BlurViewManager
+02-18 12:20:34.969 I/dalvikvm( 9731): Failed resolving Lcom/facebook/react/modules/accessibilityinfo/AccessibilityInfoModule$ReactTouchExplorationStateChangeListener; interface 2173 'Landroid/view/accessibility/AccessibilityManager$TouchExplorationStateChangeListener;'
+02-18 12:20:34.969 W/dalvikvm( 9731): Link of class 'Lcom/facebook/react/modules/accessibilityinfo/AccessibilityInfoModule$ReactTouchExplorationStateChangeListener;' failed
+02-18 12:20:34.969 E/dalvikvm( 9731): Could not find class 'com.facebook.react.modules.accessibilityinfo.AccessibilityInfoModule$ReactTouchExplorationStateChangeListener', referenced from method com.facebook.react.modules.accessibilityinfo.AccessibilityInfoModule.<init>
+02-18 12:20:34.969 W/dalvikvm( 9731): VFY: unable to resolve new-instance 3820 (Lcom/facebook/react/modules/accessibilityinfo/AccessibilityInfoModule$ReactTouchExplorationStateChangeListener;) in Lcom/facebook/react/modules/accessibilityinfo/AccessibilityInfoModule;
+02-18 12:20:34.969 D/dalvikvm( 9731): VFY: replacing opcode 0x22 at 0x0022
+02-18 12:20:34.969 I/dalvikvm( 9731): Failed resolving Lcom/facebook/react/modules/accessibilityinfo/AccessibilityInfoModule$ReactTouchExplorationStateChangeListener; interface 2173 'Landroid/view/accessibility/AccessibilityManager$TouchExplorationStateChangeListener;'
+02-18 12:20:34.969 W/dalvikvm( 9731): Link of class 'Lcom/facebook/react/modules/accessibilityinfo/AccessibilityInfoModule$ReactTouchExplorationStateChangeListener;' failed
+02-18 12:20:34.969 I/dalvikvm( 9731): Could not find method android.view.accessibility.AccessibilityManager.removeTouchExplorationStateChangeListener, referenced from method com.facebook.react.modules.accessibilityinfo.AccessibilityInfoModule.onHostPause
+02-18 12:20:34.969 W/dalvikvm( 9731): VFY: unable to resolve virtual method 17301: Landroid/view/accessibility/AccessibilityManager;.removeTouchExplorationStateChangeListener (Landroid/view/accessibility/AccessibilityManager$TouchExplorationStateChangeListener;)Z
+02-18 12:20:34.969 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x000a
+02-18 12:20:34.969 I/dalvikvm( 9731): Failed resolving Lcom/facebook/react/modules/accessibilityinfo/AccessibilityInfoModule$ReactTouchExplorationStateChangeListener; interface 2173 'Landroid/view/accessibility/AccessibilityManager$TouchExplorationStateChangeListener;'
+02-18 12:20:34.969 W/dalvikvm( 9731): Link of class 'Lcom/facebook/react/modules/accessibilityinfo/AccessibilityInfoModule$ReactTouchExplorationStateChangeListener;' failed
+02-18 12:20:34.969 I/dalvikvm( 9731): Could not find method android.view.accessibility.AccessibilityManager.addTouchExplorationStateChangeListener, referenced from method com.facebook.react.modules.accessibilityinfo.AccessibilityInfoModule.onHostResume
+02-18 12:20:34.969 W/dalvikvm( 9731): VFY: unable to resolve virtual method 17295: Landroid/view/accessibility/AccessibilityManager;.addTouchExplorationStateChangeListener (Landroid/view/accessibility/AccessibilityManager$TouchExplorationStateChangeListener;)Z
+02-18 12:20:34.969 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x000a
+02-18 12:20:34.969 I/dalvikvm( 9731): Failed resolving Lcom/facebook/react/modules/accessibilityinfo/AccessibilityInfoModule$ReactTouchExplorationStateChangeListener; interface 2173 'Landroid/view/accessibility/AccessibilityManager$TouchExplorationStateChangeListener;'
+02-18 12:20:34.969 W/dalvikvm( 9731): Link of class 'Lcom/facebook/react/modules/accessibilityinfo/AccessibilityInfoModule$ReactTouchExplorationStateChangeListener;' failed
+02-18 12:20:34.969 D/dalvikvm( 9731): DexOpt: unable to opt direct call 0x6e43 at 0x25 in Lcom/facebook/react/modules/accessibilityinfo/AccessibilityInfoModule;.<init>
+02-18 12:20:34.969 I/dalvikvm( 9731): Could not find method android.location.Location.isFromMockProvider, referenced from method com.facebook.react.modules.location.LocationModule.locationToMap
+02-18 12:20:34.969 W/dalvikvm( 9731): VFY: unable to resolve virtual method 1434: Landroid/location/Location;.isFromMockProvider ()Z
+02-18 12:20:34.969 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0058
+02-18 12:20:35.009 I/dalvikvm( 9731): Could not find method android.webkit.CookieManager.setCookie, referenced from method com.facebook.react.modules.network.ForwardingCookieHandler.addCookieAsync
+02-18 12:20:35.009 W/dalvikvm( 9731): VFY: unable to resolve virtual method 17565: Landroid/webkit/CookieManager;.setCookie (Ljava/lang/String;Ljava/lang/String;Landroid/webkit/ValueCallback;)V
+02-18 12:20:35.009 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0005
+02-18 12:20:35.009 I/dalvikvm( 9731): Could not find method android.webkit.CookieManager.removeAllCookies, referenced from method com.facebook.react.modules.network.ForwardingCookieHandler.clearCookiesAsync
+02-18 12:20:35.009 W/dalvikvm( 9731): VFY: unable to resolve virtual method 17561: Landroid/webkit/CookieManager;.removeAllCookies (Landroid/webkit/ValueCallback;)V
+02-18 12:20:35.009 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0009
+02-18 12:20:35.009 I/dalvikvm( 9731): Could not find method android.webkit.CookieManager.flush, referenced from method com.facebook.react.modules.network.ForwardingCookieHandler$CookieSaver.flush
+02-18 12:20:35.009 W/dalvikvm( 9731): VFY: unable to resolve virtual method 17557: Landroid/webkit/CookieManager;.flush ()V
+02-18 12:20:35.009 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0006
+02-18 12:20:35.019 I/dalvikvm( 9731): Could not find method android.content.Context.checkSelfPermission, referenced from method com.facebook.react.modules.permissions.PermissionsModule.checkPermission
+02-18 12:20:35.019 W/dalvikvm( 9731): VFY: unable to resolve virtual method 623: Landroid/content/Context;.checkSelfPermission (Ljava/lang/String;)I
+02-18 12:20:35.019 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0028
+02-18 12:20:35.019 I/dalvikvm( 9731): Could not find method android.content.Context.checkSelfPermission, referenced from method com.facebook.react.modules.permissions.PermissionsModule.requestMultiplePermissions
+02-18 12:20:35.019 W/dalvikvm( 9731): VFY: unable to resolve virtual method 623: Landroid/content/Context;.checkSelfPermission (Ljava/lang/String;)I
+02-18 12:20:35.019 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x003f
+02-18 12:20:35.019 I/dalvikvm( 9731): Could not find method android.content.Context.checkSelfPermission, referenced from method com.facebook.react.modules.permissions.PermissionsModule.requestPermission
+02-18 12:20:35.019 W/dalvikvm( 9731): VFY: unable to resolve virtual method 623: Landroid/content/Context;.checkSelfPermission (Ljava/lang/String;)I
+02-18 12:20:35.019 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0025
+02-18 12:20:35.019 I/dalvikvm( 9731): Could not find method android.content.Intent.setTypeAndNormalize, referenced from method com.facebook.react.modules.share.ShareModule.share
+02-18 12:20:35.019 W/dalvikvm( 9731): VFY: unable to resolve virtual method 751: Landroid/content/Intent;.setTypeAndNormalize (Ljava/lang/String;)Landroid/content/Intent;
+02-18 12:20:35.019 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0013
+02-18 12:20:35.019 I/dalvikvm( 9731): Could not find method android.content.res.Configuration.getLocales, referenced from method com.AlexanderZaytsev.RNI18n.RNI18nModule.getLocaleList
+02-18 12:20:35.019 W/dalvikvm( 9731): VFY: unable to resolve virtual method 846: Landroid/content/res/Configuration;.getLocales ()Landroid/os/LocaleList;
+02-18 12:20:35.019 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0016
+02-18 12:20:35.019 I/dalvikvm( 9731): Could not find method java.util.Locale.toLanguageTag, referenced from method com.AlexanderZaytsev.RNI18n.RNI18nModule.toLanguageTag
+02-18 12:20:35.019 W/dalvikvm( 9731): VFY: unable to resolve virtual method 41901: Ljava/util/Locale;.toLanguageTag ()Ljava/lang/String;
+02-18 12:20:35.019 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0006
+02-18 12:20:35.019 I/dalvikvm( 9731): Could not find method android.content.res.Configuration.getLocales, referenced from method com.learnium.RNDeviceInfo.RNDeviceModule.getCurrentCountry
+02-18 12:20:35.019 W/dalvikvm( 9731): VFY: unable to resolve virtual method 846: Landroid/content/res/Configuration;.getLocales ()Landroid/os/LocaleList;
+02-18 12:20:35.019 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0012
+02-18 12:20:35.019 I/dalvikvm( 9731): Could not find method android.content.res.Configuration.getLocales, referenced from method com.learnium.RNDeviceInfo.RNDeviceModule.getCurrentLanguage
+02-18 12:20:35.019 W/dalvikvm( 9731): VFY: unable to resolve virtual method 846: Landroid/content/res/Configuration;.getLocales ()Landroid/os/LocaleList;
+02-18 12:20:35.019 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0012
+02-18 12:20:35.019 I/dalvikvm( 9731): Could not find method java.util.Locale.toLanguageTag, referenced from method com.learnium.RNDeviceInfo.RNDeviceModule.getCurrentLanguage
+02-18 12:20:35.019 W/dalvikvm( 9731): VFY: unable to resolve virtual method 41901: Ljava/util/Locale;.toLanguageTag ()Ljava/lang/String;
+02-18 12:20:35.019 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0021
+02-18 12:20:35.019 I/dalvikvm( 9731): Could not find method android.webkit.WebSettings.getDefaultUserAgent, referenced from method com.learnium.RNDeviceInfo.RNDeviceModule.getConstants
+02-18 12:20:35.019 W/dalvikvm( 9731): VFY: unable to resolve static method 17575: Landroid/webkit/WebSettings;.getDefaultUserAgent (Landroid/content/Context;)Ljava/lang/String;
+02-18 12:20:35.019 D/dalvikvm( 9731): VFY: replacing opcode 0x77 at 0x01a6
+02-18 12:20:35.029 D/dalvikvm( 9731): DexOpt: couldn't find field Landroid/app/ActivityManager$MemoryInfo;.totalMem
+02-18 12:20:35.029 W/dalvikvm( 9731): VFY: unable to resolve instance field 2
+02-18 12:20:35.029 D/dalvikvm( 9731): VFY: replacing opcode 0x53 at 0x02a4
+02-18 12:20:35.029 I/dalvikvm( 9731): Could not find method android.provider.Settings$Global.getInt, referenced from method com.learnium.RNDeviceInfo.RNDeviceModule.isAirPlaneMode
+02-18 12:20:35.029 W/dalvikvm( 9731): VFY: unable to resolve static method 2066: Landroid/provider/Settings$Global;.getInt (Landroid/content/ContentResolver;Ljava/lang/String;I)I
+02-18 12:20:35.029 D/dalvikvm( 9731): VFY: replacing opcode 0x71 at 0x0028
+02-18 12:20:35.039 I/dalvikvm( 9731): Could not find method android.media.MediaPlayer.getPlaybackParams, referenced from method com.zmxv.RNSound.RNSoundModule.setSpeed
+02-18 12:20:35.039 W/dalvikvm( 9731): VFY: unable to resolve virtual method 1513: Landroid/media/MediaPlayer;.getPlaybackParams ()Landroid/media/PlaybackParams;
+02-18 12:20:35.039 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0018
+02-18 12:20:35.039 I/dalvikvm( 9731): Could not find method com.facebook.react.bridge.ReactApplicationContext.getExternalFilesDirs, referenced from method com.rnfs.RNFSManager.getAllExternalFilesDirs
+02-18 12:20:35.039 W/dalvikvm( 9731): VFY: unable to resolve virtual method 25988: Lcom/facebook/react/bridge/ReactApplicationContext;.getExternalFilesDirs (Ljava/lang/String;)[Ljava/io/File;
+02-18 12:20:35.039 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0005
+02-18 12:20:35.039 I/dalvikvm( 9731): Could not find method android.os.StatFs.getTotalBytes, referenced from method com.rnfs.RNFSManager.getFSInfo
+02-18 12:20:35.039 W/dalvikvm( 9731): VFY: unable to resolve virtual method 2002: Landroid/os/StatFs;.getTotalBytes ()J
+02-18 12:20:35.039 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0013
+02-18 12:20:35.049 D/ReactNative( 9731): Initializing React Xplat Bridge.
+02-18 12:20:35.059 D/ReactNative( 9731): Initializing React Xplat Bridge before initializeBridge
+02-18 12:20:35.079 D/ReactNative( 9731): Initializing React Xplat Bridge after initializeBridge
+02-18 12:20:35.079 D/ReactNative( 9731): CatalystInstanceImpl.runJSBundle()
+02-18 12:20:35.139 D/ReactNative( 9731): ReactInstanceManager.setupReactContext()
+02-18 12:20:35.139 D/ReactNative( 9731): CatalystInstanceImpl.initialize()
+02-18 12:20:35.139 D/ReactNative( 9731): ReactInstanceManager.attachRootViewToInstance()
+02-18 12:20:35.159 I/dalvikvm( 9731): Could not find method android.text.TextUtils.getLayoutDirectionFromLocale, referenced from method android.support.v4.text.TextUtilsCompat.getLayoutDirectionFromLocale
+02-18 12:20:35.159 W/dalvikvm( 9731): VFY: unable to resolve static method 16411: Landroid/text/TextUtils;.getLayoutDirectionFromLocale (Ljava/util/Locale;)I
+02-18 12:20:35.159 D/dalvikvm( 9731): VFY: replacing opcode 0x71 at 0x0006
+02-18 12:20:35.199 I/dalvikvm( 9731): Could not find method android.graphics.Bitmap.isPremultiplied, referenced from method com.facebook.imagepipeline.bitmaps.PlatformBitmapFactory.createBitmap
+02-18 12:20:35.199 W/dalvikvm( 9731): VFY: unable to resolve virtual method 1048: Landroid/graphics/Bitmap;.isPremultiplied ()Z
+02-18 12:20:35.199 D/dalvikvm( 9731): VFY: replacing opcode 0x74 at 0x0071
+02-18 12:20:35.229 I/SystemProperties( 9731): get key=dalvik.vm.heapgrowthlimit,def=
+02-18 12:20:35.229 I/dalvikvm( 9731): Could not find method android.os.StatFs.getBlockSizeLong, referenced from method com.facebook.common.statfs.StatFsHelper.getAvailableStorageSpace
+02-18 12:20:35.229 W/dalvikvm( 9731): VFY: unable to resolve virtual method 1998: Landroid/os/StatFs;.getBlockSizeLong ()J
+02-18 12:20:35.229 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0014
+02-18 12:20:35.229 I/dalvikvm( 9731): Could not find method android.os.StatFs.getBlockSizeLong, referenced from method com.facebook.common.statfs.StatFsHelper.getFreeStorageSpace
+02-18 12:20:35.229 W/dalvikvm( 9731): VFY: unable to resolve virtual method 1998: Landroid/os/StatFs;.getBlockSizeLong ()J
+02-18 12:20:35.229 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0014
+02-18 12:20:35.229 I/dalvikvm( 9731): Could not find method android.os.StatFs.getBlockSizeLong, referenced from method com.facebook.common.statfs.StatFsHelper.getTotalStorageSpace
+02-18 12:20:35.229 W/dalvikvm( 9731): VFY: unable to resolve virtual method 1998: Landroid/os/StatFs;.getBlockSizeLong ()J
+02-18 12:20:35.229 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0014
+02-18 12:20:35.259 I/dalvikvm( 9731): Could not find method android.widget.ImageView.<init>, referenced from method com.facebook.drawee.view.DraweeView.<init>
+02-18 12:20:35.259 W/dalvikvm( 9731): VFY: unable to resolve direct method 17851: Landroid/widget/ImageView;.<init> (Landroid/content/Context;Landroid/util/AttributeSet;II)V
+02-18 12:20:35.259 D/dalvikvm( 9731): VFY: replacing opcode 0x70 at 0x0001
+02-18 12:20:35.259 I/dalvikvm( 9731): Could not find method com.facebook.drawee.view.DraweeView.getImageTintList, referenced from method com.facebook.drawee.view.DraweeView.init
+02-18 12:20:35.259 W/dalvikvm( 9731): VFY: unable to resolve virtual method 22373: Lcom/facebook/drawee/view/DraweeView;.getImageTintList ()Landroid/content/res/ColorStateList;
+02-18 12:20:35.259 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0015
+02-18 12:20:35.259 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x0 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:35.259 D/StatusBar.NetworkController(  248): changing data overlay icon id to 0
+02-18 12:20:35.279 D/gralloc (   92): alloc_buffer: Successfully allocated 0x1d000 bytes, mIonFd=27, SharedFd=32
+02-18 12:20:35.279 D/gralloc (   92): free_buffer: Freeing 0x30000 bytes, mIonFd=27 SharedFd=33
+02-18 12:20:35.279 D/gralloc (   92): unmap_buffer: Successfully unmapped 0x30000 bytes at address 0x49eca000, SharedFd=33, map_count = 5
+02-18 12:20:35.279 D/gralloc (  248): unmap_buffer: Successfully unmapped 0x30000 bytes at address 0x5b4d7000, SharedFd=76, map_count = 1
+02-18 12:20:35.279 D/gralloc (  248): map_buffer: Successfully mapped 0x1d000 bytes at address 0x5b4d7000, SharedFd=76, map_count = 2
+02-18 12:20:35.849 D/HdmiReceiver(  162): file exists
+02-18 12:20:35.849 I/System.out(  162): s=0
+02-18 12:20:35.849 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:36.109 I/SystemProperties(  162): get key=gsm.operator.isroaming
+02-18 12:20:36.109 W/ThrottleService(  162): unable to find stats for iface rmnet0
+02-18 12:20:36.259 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:36.259 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:20:36.599 D/dalvikvm(  162): GC_EXPLICIT freed 372K, 25% free 14328K/19043K, paused 3ms+27ms
+02-18 12:20:36.849 D/HdmiReceiver(  162): file exists
+02-18 12:20:36.849 I/System.out(  162): s=0
+02-18 12:20:36.849 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:37.259 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:37.259 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:20:37.809 I/SystemProperties(  162): get key=events.cpu
+02-18 12:20:37.849 D/HdmiReceiver(  162): file exists
+02-18 12:20:37.849 I/System.out(  162): s=0
+02-18 12:20:37.849 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:38.859 D/HdmiReceiver(  162): file exists
+02-18 12:20:38.859 I/System.out(  162): s=0
+02-18 12:20:38.859 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:39.039 I/SystemProperties( 9731): get key=gsm.operator.alpha
+02-18 12:20:39.039 E/ReactNativeJS( 9731): Java exception in 'NativeModules'
+02-18 12:20:39.039 E/ReactNativeJS( 9731): 
+02-18 12:20:39.039 E/ReactNativeJS( 9731): java.lang.NoSuchFieldError: android.app.ActivityManager$MemoryInfo.totalMem
+02-18 12:20:39.129 E/ReactNativeJS( 9731): Module AppRegistry is not a registered callable module (calling runApplication)
+02-18 12:20:39.209 W/dalvikvm( 9731): threadid=16: thread exiting with uncaught exception (group=0x4100e208)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): FATAL EXCEPTION: mqt_native_modules
+02-18 12:20:39.219 E/AndroidRuntime( 9731): com.facebook.react.common.JavascriptException: Java exception in 'NativeModules'
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 
+02-18 12:20:39.219 E/AndroidRuntime( 9731): java.lang.NoSuchFieldError: android.app.ActivityManager$MemoryInfo.totalMem, stack:
+02-18 12:20:39.219 E/AndroidRuntime( 9731): com.learnium.RNDeviceInfo.RNDeviceModule.getConstants@365
+02-18 12:20:39.219 E/AndroidRuntime( 9731): com.facebook.react.bridge.JavaModuleWrapper.getConstants@138
+02-18 12:20:39.219 E/AndroidRuntime( 9731): android.os.Handler.handleCallback@605
+02-18 12:20:39.219 E/AndroidRuntime( 9731): android.os.Handler.dispatchMessage@92
+02-18 12:20:39.219 E/AndroidRuntime( 9731): com.facebook.react.bridge.queue.MessageQueueThreadHandler.dispatchMessage@29
+02-18 12:20:39.219 E/AndroidRuntime( 9731): <unknown>@678:122
+02-18 12:20:39.219 E/AndroidRuntime( 9731): c@2:822
+02-18 12:20:39.219 E/AndroidRuntime( 9731): i@2:464
+02-18 12:20:39.219 E/AndroidRuntime( 9731): t@2:324
+02-18 12:20:39.219 E/AndroidRuntime( 9731): <unknown>@675:243
+02-18 12:20:39.219 E/AndroidRuntime( 9731): c@2:822
+02-18 12:20:39.219 E/AndroidRuntime( 9731): i@2:464
+02-18 12:20:39.219 E/AndroidRuntime( 9731): t@2:324
+02-18 12:20:39.219 E/AndroidRuntime( 9731): <unknown>@674:165
+02-18 12:20:39.219 E/AndroidRuntime( 9731): c@2:822
+02-18 12:20:39.219 E/AndroidRuntime( 9731): i@2:464
+02-18 12:20:39.219 E/AndroidRuntime( 9731): t@2:324
+02-18 12:20:39.219 E/AndroidRuntime( 9731): <unknown>@463:309
+02-18 12:20:39.219 E/AndroidRuntime( 9731): c@2:822
+02-18 12:20:39.219 E/AndroidRuntime( 9731): i@2:464
+02-18 12:20:39.219 E/AndroidRuntime( 9731): t@2:324
+02-18 12:20:39.219 E/AndroidRuntime( 9731): <unknown>@462:218
+02-18 12:20:39.219 E/AndroidRuntime( 9731): c@2:822
+02-18 12:20:39.219 E/AndroidRuntime( 9731): i@2:464
+02-18 12:20:39.219 E/AndroidRuntime( 9731): t@2:324
+02-18 12:20:39.219 E/AndroidRuntime( 9731): <unknown>@308:220
+02-18 12:20:39.219 E/AndroidRuntime( 9731): c@2:822
+02-18 12:20:39.219 E/AndroidRuntime( 9731): i@2:464
+02-18 12:20:39.219 E/AndroidRuntime( 9731): t@2:324
+02-18 12:20:39.219 E/AndroidRuntime( 9731): <unknown>@12:77
+02-18 12:20:39.219 E/AndroidRuntime( 9731): c@2:822
+02-18 12:20:39.219 E/AndroidRuntime( 9731): i@2:394
+02-18 12:20:39.219 E/AndroidRuntime( 9731): t@2:324
+02-18 12:20:39.219 E/AndroidRuntime( 9731): global code@975:8
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at com.facebook.react.modules.core.ExceptionsManagerModule.showOrThrowError(ExceptionsManagerModule.java:54)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at com.facebook.react.modules.core.ExceptionsManagerModule.reportFatalException(ExceptionsManagerModule.java:38)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at java.lang.reflect.Method.invokeNative(Native Method)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at java.lang.reflect.Method.invoke(Method.java:511)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at com.facebook.react.bridge.JavaMethodWrapper.invoke(JavaMethodWrapper.java:372)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at com.facebook.react.bridge.JavaModuleWrapper.invoke(JavaModuleWrapper.java:160)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at com.facebook.react.bridge.queue.NativeRunnable.run(Native Method)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at android.os.Handler.handleCallback(Handler.java:605)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at android.os.Handler.dispatchMessage(Handler.java:92)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at com.facebook.react.bridge.queue.MessageQueueThreadHandler.dispatchMessage(MessageQueueThreadHandler.java:29)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at android.os.Looper.loop(Looper.java:137)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at com.facebook.react.bridge.queue.MessageQueueThreadImpl$3.run(MessageQueueThreadImpl.java:192)
+02-18 12:20:39.219 E/AndroidRuntime( 9731): 	at java.lang.Thread.run(Thread.java:856)
+02-18 12:20:39.229 I/SystemProperties(  162): get key=ro.config.hw.logsystem.auto.act,def=0
+02-18 12:20:39.229 I/SystemProperties(  162): get key=ro.error.receiver.default
+02-18 12:20:39.229 W/ActivityManager(  162):   Force finishing activity com.gurobot/.MainActivity
+02-18 12:20:39.309 I/SystemProperties(  162): get key=viewancestor.profile_rendering,def=false
+02-18 12:20:39.319 I/InputReader(  162): Reconfiguring input devices.  changes=0x00000004
+02-18 12:20:39.319 I/InputReader(  162): Device reconfigured: id=1, name='sensor00fn11', surface size is now 1024x600, mode is 1
+02-18 12:20:39.329 I/SystemProperties(  162): get key=ro.build.characteristics,def=none
+02-18 12:20:39.329 I/SystemProperties(  162): get key=ro.screen.layout
+02-18 12:20:39.329 I/WindowManager(  162): SCREENLAYOUT_SIZE (1:small, 2:normal, 3:large, 4:xlarge) 3
+02-18 12:20:39.329 I/ActivityManager(  162): Config changed: {1.3 0mcc0mnc ru_RU layoutdir=0 sw600dp w1024dp h552dp lrg land finger -keyb/v/h -nav/h s.21}
+02-18 12:20:39.419 I/SystemProperties(  162): get key=ro.build.characteristics,def=none
+02-18 12:20:39.419 I/SystemProperties(  162): get key=ro.screen.layout
+02-18 12:20:39.419 I/WindowManager(  162): SCREENLAYOUT_SIZE (1:small, 2:normal, 3:large, 4:xlarge) 3
+02-18 12:20:39.439 D/OpenGLRenderer( 9731): Flushing caches (mode 0)
+02-18 12:20:39.439 D/OpenGLRenderer( 9731): Flushing caches (mode 0)
+02-18 12:20:39.449 D/OpenGLRenderer( 9731): Flushing caches (mode 0)
+02-18 12:20:39.449 D/gralloc ( 9731): unmap_buffer: Successfully unmapped 0x244000 bytes at address 0x64b43000, SharedFd=57, map_count = 1
+02-18 12:20:39.449 I/StatusBar.HeightReceiver(  248): Resizing status bar plugged=false height=48 old=48
+02-18 12:20:39.459 D/OPPBaseService( 9025): [main/1] onConfigurationChanged()
+02-18 12:20:39.489 D/OpenGLRenderer( 9731): Flushing caches (mode 0)
+02-18 12:20:39.489 D/gralloc ( 9731): unmap_buffer: Successfully unmapped 0x244000 bytes at address 0x64f87000, SharedFd=63, map_count = 0
+02-18 12:20:39.499 D/gralloc (   92): free_buffer: Freeing 0x244000 bytes, mIonFd=27 SharedFd=29
+02-18 12:20:39.499 D/gralloc (   92): unmap_buffer: Successfully unmapped 0x244000 bytes at address 0x4a344000, SharedFd=29, map_count = 4
+02-18 12:20:39.519 D/gralloc (   92): free_buffer: Freeing 0x244000 bytes, mIonFd=27 SharedFd=30
+02-18 12:20:39.519 D/gralloc (   92): unmap_buffer: Successfully unmapped 0x244000 bytes at address 0x4aaa3000, SharedFd=30, map_count = 3
+02-18 12:20:39.539 D/VoldConnector(  162): SND -> {cryptfs cryptocomplete} {null}
+02-18 12:20:39.539 D/VoldCmdListener(   87): cryptfs cryptocomplete
+02-18 12:20:39.539 E/Cryptfs (   87): not running with encryption, aborting
+02-18 12:20:39.539 D/VoldConnector(  162): RCV <- {200 1}
+02-18 12:20:39.549 I/SystemProperties( 9126): get key=persist.sys.strictmode.visual
+02-18 12:20:39.549 D/gralloc (   92): alloc_buffer: Successfully allocated 0x46000 bytes, mIonFd=27, SharedFd=29
+02-18 12:20:39.549 D/gralloc (  162): map_buffer: Successfully mapped 0x46000 bytes at address 0x5b526000, SharedFd=269, map_count = 1
+02-18 12:20:39.549 D/VoldConnector(  162): RSP <- {200 1}
+02-18 12:20:39.559 I/SystemProperties( 9126): get key=persist.sys.process_limit
+02-18 12:20:39.559 D/gralloc (   92): alloc_buffer: Successfully allocated 0x30000 bytes, mIonFd=27, SharedFd=30
+02-18 12:20:39.559 D/gralloc (   92): free_buffer: Freeing 0x1d000 bytes, mIonFd=27 SharedFd=28
+02-18 12:20:39.559 D/gralloc (   92): unmap_buffer: Successfully unmapped 0x1d000 bytes at address 0x41d6b000, SharedFd=28, map_count = 4
+02-18 12:20:39.559 D/gralloc (  248): unmap_buffer: Successfully unmapped 0x1d000 bytes at address 0x5b65d000, SharedFd=88, map_count = 1
+02-18 12:20:39.559 D/gralloc (  248): map_buffer: Successfully mapped 0x30000 bytes at address 0x5b65d000, SharedFd=88, map_count = 2
+02-18 12:20:39.639 I/SystemProperties(  248): get key=ro.carrier,def=null
+02-18 12:20:39.639 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:39.659 D/gralloc (   92): alloc_buffer: Successfully allocated 0x30000 bytes, mIonFd=27, SharedFd=28
+02-18 12:20:39.659 D/gralloc (   92): free_buffer: Freeing 0x1d000 bytes, mIonFd=27 SharedFd=32
+02-18 12:20:39.659 D/gralloc (   92): unmap_buffer: Successfully unmapped 0x1d000 bytes at address 0x41cc2000, SharedFd=32, map_count = 4
+02-18 12:20:39.659 D/gralloc (  248): unmap_buffer: Successfully unmapped 0x1d000 bytes at address 0x5b4d7000, SharedFd=76, map_count = 1
+02-18 12:20:39.659 D/gralloc (  248): map_buffer: Successfully mapped 0x30000 bytes at address 0x5b4d7000, SharedFd=76, map_count = 2
+02-18 12:20:39.699 D/gralloc (   92): alloc_buffer: Successfully allocated 0x230000 bytes, mIonFd=27, SharedFd=32
+02-18 12:20:39.699 D/gralloc ( 9126): map_buffer: Successfully mapped 0x230000 bytes at address 0x64191000, SharedFd=56, map_count = 1
+02-18 12:20:39.759 D/OpenGLRenderer( 9731): Flushing caches (mode 1)
+02-18 12:20:39.789 D/FirebaseApp( 9731): Notifying background state change listeners.
+02-18 12:20:39.799 I/dalvikvm( 9731): Could not find method android.app.Activity.isDestroyed, referenced from method org.devio.rn.splashscreen.SplashScreen$2.run
+02-18 12:20:39.799 W/dalvikvm( 9731): VFY: unable to resolve virtual method 112: Landroid/app/Activity;.isDestroyed ()Z
+02-18 12:20:39.799 D/dalvikvm( 9731): VFY: replacing opcode 0x6e at 0x0019
+02-18 12:20:39.799 D/ReactNative( 9731): ReactInstanceManager.detachViewFromInstance()
+02-18 12:20:39.799 E/ReactNativeJS( 9731): Module AppRegistry is not a registered callable module (calling unmountApplicationComponentAtRootTag)
+02-18 12:20:39.839 E/WindowManager( 9731): Activity com.gurobot.MainActivity has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView@417e7598 that was originally added here
+02-18 12:20:39.839 E/WindowManager( 9731): android.view.WindowLeaked: Activity com.gurobot.MainActivity has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView@417e7598 that was originally added here
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:344)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:267)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:215)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.view.WindowManagerImpl$CompatModeWrapper.addView(WindowManagerImpl.java:140)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.view.Window$LocalWindowManager.addView(Window.java:537)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.app.Dialog.show(Dialog.java:278)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at org.devio.rn.splashscreen.SplashScreen$1.run(SplashScreen.java:36)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.app.Activity.runOnUiThread(Activity.java:4170)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at org.devio.rn.splashscreen.SplashScreen.show(SplashScreen.java:27)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at org.devio.rn.splashscreen.SplashScreen.show(SplashScreen.java:49)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at org.devio.rn.splashscreen.SplashScreen.show(SplashScreen.java:56)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at com.gurobot.MainActivity.onCreate(MainActivity.java:29)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.app.Activity.performCreate(Activity.java:4465)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1049)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:1920)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:1981)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.app.ActivityThread.access$600(ActivityThread.java:123)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1147)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.os.Looper.loop(Looper.java:137)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at android.app.ActivityThread.main(ActivityThread.java:4424)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at java.lang.reflect.Method.invokeNative(Native Method)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at java.lang.reflect.Method.invoke(Method.java:511)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:787)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:554)
+02-18 12:20:39.839 E/WindowManager( 9731): 	at dalvik.system.NativeStart.main(Native Method)
+02-18 12:20:39.859 D/HdmiReceiver(  162): file exists
+02-18 12:20:39.859 I/System.out(  162): s=0
+02-18 12:20:39.859 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:40.259 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:40.259 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:20:40.309 I/FA      ( 9731): Tag Manager is not found and thus will not be used
+02-18 12:20:40.309 D/gralloc (   92): alloc_buffer: Successfully allocated 0x46000 bytes, mIonFd=27, SharedFd=33
+02-18 12:20:40.319 D/gralloc (  162): map_buffer: Successfully mapped 0x46000 bytes at address 0x5c71a000, SharedFd=272, map_count = 2
+02-18 12:20:40.829 D/gralloc (   92): alloc_buffer: Successfully allocated 0x230000 bytes, mIonFd=27, SharedFd=34
+02-18 12:20:40.849 D/gralloc ( 9126): map_buffer: Successfully mapped 0x230000 bytes at address 0x645b0000, SharedFd=57, map_count = 2
+02-18 12:20:40.859 D/HdmiReceiver(  162): file exists
+02-18 12:20:40.859 I/System.out(  162): s=0
+02-18 12:20:40.869 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:41.869 D/HdmiReceiver(  162): file exists
+02-18 12:20:41.869 I/System.out(  162): s=0
+02-18 12:20:41.869 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:41.889 D/dalvikvm(  162): GC_EXPLICIT freed 447K, 25% free 14360K/19043K, paused 7ms+7ms
+02-18 12:20:42.269 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:42.269 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:20:42.349 I/LowBatteryShowDialogPolicy(  339): show dialog  ACTION_BATTERY_CHANGED
+02-18 12:20:42.349 D/BatteryService(  162): level:93 scale:100 status:2 health:2 present:true voltage: 4083 temperature: 289 technology: Li-ion AC powered:true USB powered:false icon:17302798 invalid charger:0
+02-18 12:20:42.369 I/LightServerPolicy(  339): update the light for battery: plugged =true,mBatteryLevel=93
+02-18 12:20:42.869 D/HdmiReceiver(  162): file exists
+02-18 12:20:42.869 I/System.out(  162): s=0
+02-18 12:20:42.869 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:43.869 D/HdmiReceiver(  162): file exists
+02-18 12:20:43.869 I/System.out(  162): s=0
+02-18 12:20:43.869 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:44.279 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:44.279 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:20:44.309 I/SystemProperties(  162): get key=events.cpu
+02-18 12:20:44.869 D/HdmiReceiver(  162): file exists
+02-18 12:20:44.879 I/System.out(  162): s=0
+02-18 12:20:44.879 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:45.279 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x0 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:45.279 D/StatusBar.NetworkController(  248): changing data overlay icon id to 0
+02-18 12:20:45.879 D/HdmiReceiver(  162): file exists
+02-18 12:20:45.879 I/System.out(  162): s=0
+02-18 12:20:45.879 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:46.289 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:46.289 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:20:46.879 D/HdmiReceiver(  162): file exists
+02-18 12:20:46.879 I/System.out(  162): s=0
+02-18 12:20:46.879 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:47.879 D/HdmiReceiver(  162): file exists
+02-18 12:20:47.879 I/System.out(  162): s=0
+02-18 12:20:47.879 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:48.289 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:48.289 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:20:48.879 D/HdmiReceiver(  162): file exists
+02-18 12:20:48.879 I/System.out(  162): s=0
+02-18 12:20:48.879 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:49.299 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:49.299 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:20:49.879 D/HdmiReceiver(  162): file exists
+02-18 12:20:49.889 I/System.out(  162): s=0
+02-18 12:20:49.889 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:50.889 D/HdmiReceiver(  162): file exists
+02-18 12:20:50.889 I/System.out(  162): s=0
+02-18 12:20:50.889 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:51.889 D/HdmiReceiver(  162): file exists
+02-18 12:20:51.889 I/System.out(  162): s=0
+02-18 12:20:51.889 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:52.889 D/HdmiReceiver(  162): file exists
+02-18 12:20:52.889 I/System.out(  162): s=0
+02-18 12:20:52.889 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:53.889 D/HdmiReceiver(  162): file exists
+02-18 12:20:53.889 I/System.out(  162): s=0
+02-18 12:20:53.899 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:54.899 D/HdmiReceiver(  162): file exists
+02-18 12:20:54.899 I/System.out(  162): s=0
+02-18 12:20:54.899 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:55.309 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x0 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:55.309 D/StatusBar.NetworkController(  248): changing data overlay icon id to 0
+02-18 12:20:55.899 D/HdmiReceiver(  162): file exists
+02-18 12:20:55.899 I/System.out(  162): s=0
+02-18 12:20:55.899 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:56.309 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:56.309 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:20:56.899 D/HdmiReceiver(  162): file exists
+02-18 12:20:56.899 I/System.out(  162): s=0
+02-18 12:20:56.899 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:57.309 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x0 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:57.309 D/StatusBar.NetworkController(  248): changing data overlay icon id to 0
+02-18 12:20:57.899 D/HdmiReceiver(  162): file exists
+02-18 12:20:57.899 I/System.out(  162): s=0
+02-18 12:20:57.899 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:58.309 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:58.309 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:20:58.899 D/HdmiReceiver(  162): file exists
+02-18 12:20:58.909 I/System.out(  162): s=0
+02-18 12:20:58.909 D/HdmiReceiver(  162): connectState = 0
+02-18 12:20:59.319 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:20:59.319 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:20:59.819 D/dalvikvm( 9062): GC_CONCURRENT freed 1802K, 28% free 6781K/9315K, paused 2ms+3ms
+02-18 12:20:59.909 D/HdmiReceiver(  162): file exists
+02-18 12:20:59.909 I/System.out(  162): s=0
+02-18 12:20:59.909 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:00.909 D/HdmiReceiver(  162): file exists
+02-18 12:21:00.909 I/System.out(  162): s=0
+02-18 12:21:00.909 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:01.319 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:01.319 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:21:01.909 D/HdmiReceiver(  162): file exists
+02-18 12:21:01.909 I/System.out(  162): s=0
+02-18 12:21:01.909 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:02.909 D/HdmiReceiver(  162): file exists
+02-18 12:21:02.909 I/System.out(  162): s=0
+02-18 12:21:02.909 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:03.909 D/HdmiReceiver(  162): file exists
+02-18 12:21:03.909 I/System.out(  162): s=0
+02-18 12:21:03.909 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:04.519 W/InstanceID/Rpc( 9731): No response android.os.ConditionVariable@417d1ec0
+02-18 12:21:04.529 D/FirebaseInstanceId( 9731): background sync failed: TIMEOUT, retry in 10s
+02-18 12:21:04.919 D/HdmiReceiver(  162): file exists
+02-18 12:21:04.919 I/System.out(  162): s=0
+02-18 12:21:04.919 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:05.019 I/SystemProperties(  162): get key=events.cpu
+02-18 12:21:05.319 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200aa mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:05.329 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837674
+02-18 12:21:05.919 D/HdmiReceiver(  162): file exists
+02-18 12:21:05.919 I/System.out(  162): s=0
+02-18 12:21:05.919 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:05.999 I/GLSUser ( 9405): GLS error: NetworkError
+02-18 12:21:06.029 W/Finsky  ( 9355): [1] com.google.android.finsky.az.a.w.a(9): Library replication failed: com.android.volley.AuthFailureError: Error while retrieving auth token
+02-18 12:21:06.039 I/dalvikvm( 9355): Could not find method android.net.ConnectivityManager.isActiveNetworkMetered, referenced from method com.google.android.finsky.autoupdate.impl.l.c
+02-18 12:21:06.039 W/dalvikvm( 9355): VFY: unable to resolve virtual method 1480: Landroid/net/ConnectivityManager;.isActiveNetworkMetered ()Z
+02-18 12:21:06.039 D/dalvikvm( 9355): VFY: replacing opcode 0x6e at 0x0032
+02-18 12:21:06.039 I/dalvikvm( 9355): Could not find method android.app.admin.DevicePolicyManager.getProfileOwner, referenced from method com.google.android.finsky.autoupdate.impl.b.doInBackground
+02-18 12:21:06.039 W/dalvikvm( 9355): VFY: unable to resolve virtual method 465: Landroid/app/admin/DevicePolicyManager;.getProfileOwner ()Landroid/content/ComponentName;
+02-18 12:21:06.039 D/dalvikvm( 9355): VFY: replacing opcode 0x6e at 0x0045
+02-18 12:21:06.099 I/SystemProperties( 9405): get key=ro.debuggable
+02-18 12:21:06.099 I/SystemProperties( 9405): get key=ro.debuggable
+02-18 12:21:06.329 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:06.329 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:21:06.919 D/HdmiReceiver(  162): file exists
+02-18 12:21:06.919 I/System.out(  162): s=0
+02-18 12:21:06.919 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:06.979 I/SystemProperties(  162): get key=debug.freemem
+02-18 12:21:07.919 D/HdmiReceiver(  162): file exists
+02-18 12:21:07.919 I/System.out(  162): s=0
+02-18 12:21:07.919 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:08.919 D/HdmiReceiver(  162): file exists
+02-18 12:21:08.929 I/System.out(  162): s=0
+02-18 12:21:08.929 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:09.329 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x0 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:09.329 D/StatusBar.NetworkController(  248): changing data overlay icon id to 0
+02-18 12:21:09.929 D/HdmiReceiver(  162): file exists
+02-18 12:21:09.929 I/System.out(  162): s=0
+02-18 12:21:09.929 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:10.339 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:10.339 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:21:10.929 D/HdmiReceiver(  162): file exists
+02-18 12:21:10.929 I/System.out(  162): s=0
+02-18 12:21:10.929 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:11.339 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:11.339 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:21:11.929 D/HdmiReceiver(  162): file exists
+02-18 12:21:11.929 I/System.out(  162): s=0
+02-18 12:21:11.929 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:12.509 D/BatteryService(  162): level:93 scale:100 status:2 health:2 present:true voltage: 4106 temperature: 288 technology: Li-ion AC powered:true USB powered:false icon:17302798 invalid charger:0
+02-18 12:21:12.519 I/LowBatteryShowDialogPolicy(  339): show dialog  ACTION_BATTERY_CHANGED
+02-18 12:21:12.539 I/LightServerPolicy(  339): update the light for battery: plugged =true,mBatteryLevel=93
+02-18 12:21:12.929 D/HdmiReceiver(  162): file exists
+02-18 12:21:12.939 I/System.out(  162): s=0
+02-18 12:21:12.939 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:13.939 D/HdmiReceiver(  162): file exists
+02-18 12:21:13.939 I/System.out(  162): s=0
+02-18 12:21:13.939 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:14.339 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:14.339 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:21:14.939 D/HdmiReceiver(  162): file exists
+02-18 12:21:14.939 I/System.out(  162): s=0
+02-18 12:21:14.939 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:15.339 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200aa mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:15.339 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837674
+02-18 12:21:15.939 D/HdmiReceiver(  162): file exists
+02-18 12:21:15.939 I/System.out(  162): s=0
+02-18 12:21:15.939 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:16.339 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:16.349 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:21:16.939 D/HdmiReceiver(  162): file exists
+02-18 12:21:16.939 I/System.out(  162): s=0
+02-18 12:21:16.949 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:17.949 D/HdmiReceiver(  162): file exists
+02-18 12:21:17.949 I/System.out(  162): s=0
+02-18 12:21:17.949 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:18.349 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:18.349 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:21:18.949 D/HdmiReceiver(  162): file exists
+02-18 12:21:18.949 I/System.out(  162): s=0
+02-18 12:21:18.949 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:19.349 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:19.349 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:21:19.559 I/SystemProperties(  162): get key=events.cpu
+02-18 12:21:19.949 D/HdmiReceiver(  162): file exists
+02-18 12:21:19.949 I/System.out(  162): s=0
+02-18 12:21:19.949 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:20.949 D/HdmiReceiver(  162): file exists
+02-18 12:21:20.949 I/System.out(  162): s=0
+02-18 12:21:20.949 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:21.949 D/HdmiReceiver(  162): file exists
+02-18 12:21:21.959 I/System.out(  162): s=0
+02-18 12:21:21.959 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:22.959 D/HdmiReceiver(  162): file exists
+02-18 12:21:22.959 I/System.out(  162): s=0
+02-18 12:21:22.959 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:23.359 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:23.359 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:21:23.959 D/HdmiReceiver(  162): file exists
+02-18 12:21:23.959 I/System.out(  162): s=0
+02-18 12:21:23.959 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:24.359 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:24.359 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:21:24.959 D/HdmiReceiver(  162): file exists
+02-18 12:21:24.959 I/System.out(  162): s=0
+02-18 12:21:24.959 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:25.359 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x0 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:25.359 D/StatusBar.NetworkController(  248): changing data overlay icon id to 0
+02-18 12:21:25.959 D/HdmiReceiver(  162): file exists
+02-18 12:21:25.959 I/System.out(  162): s=0
+02-18 12:21:25.959 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:26.359 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:26.359 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:21:26.959 D/HdmiReceiver(  162): file exists
+02-18 12:21:26.969 I/System.out(  162): s=0
+02-18 12:21:26.969 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:27.969 D/HdmiReceiver(  162): file exists
+02-18 12:21:27.969 I/System.out(  162): s=0
+02-18 12:21:27.969 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:28.969 D/HdmiReceiver(  162): file exists
+02-18 12:21:28.969 I/System.out(  162): s=0
+02-18 12:21:28.969 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:29.969 D/HdmiReceiver(  162): file exists
+02-18 12:21:29.969 I/System.out(  162): s=0
+02-18 12:21:29.969 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:30.969 D/HdmiReceiver(  162): file exists
+02-18 12:21:30.969 I/System.out(  162): s=0
+02-18 12:21:30.969 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:31.069 I/SystemProperties(  162): get key=events.cpu
+02-18 12:21:31.779 E/C2DMRegistrar(  423): [C2DMReg] handleRequest caught java.net.SocketTimeoutException: SSL handshake timed out
+02-18 12:21:31.819 D/FirebaseInstanceId( 9731): background sync failed: SERVICE_NOT_AVAILABLE, retry in 20s
+02-18 12:21:31.829 W/ActivityManager(  162): stopServiceToken startId 2 is last, but have 1 remaining args
+02-18 12:21:31.909 I/SystemProperties(  423): get key=ro.debuggable
+02-18 12:21:31.909 I/SystemProperties(  423): get key=ro.debuggable
+02-18 12:21:31.969 D/HdmiReceiver(  162): file exists
+02-18 12:21:31.979 I/System.out(  162): s=0
+02-18 12:21:31.979 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:32.369 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:32.369 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:21:32.979 D/HdmiReceiver(  162): file exists
+02-18 12:21:32.979 I/System.out(  162): s=0
+02-18 12:21:32.979 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:33.979 D/HdmiReceiver(  162): file exists
+02-18 12:21:33.979 I/System.out(  162): s=0
+02-18 12:21:33.979 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:34.979 D/HdmiReceiver(  162): file exists
+02-18 12:21:34.979 I/System.out(  162): s=0
+02-18 12:21:34.979 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:35.369 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x0 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:35.379 D/StatusBar.NetworkController(  248): changing data overlay icon id to 0
+02-18 12:21:35.979 D/HdmiReceiver(  162): file exists
+02-18 12:21:35.979 I/System.out(  162): s=0
+02-18 12:21:35.979 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:36.379 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:36.379 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:21:36.839 I/SystemProperties(  162): get key=events.cpu
+02-18 12:21:36.989 D/HdmiReceiver(  162): file exists
+02-18 12:21:36.989 I/System.out(  162): s=0
+02-18 12:21:36.989 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:37.379 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:37.379 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:21:37.989 D/HdmiReceiver(  162): file exists
+02-18 12:21:37.989 I/System.out(  162): s=0
+02-18 12:21:37.989 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:38.379 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:38.379 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:21:38.989 D/HdmiReceiver(  162): file exists
+02-18 12:21:38.989 I/System.out(  162): s=0
+02-18 12:21:38.989 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:39.019 D/dalvikvm( 9062): GC_CONCURRENT freed 1803K, 28% free 6777K/9315K, paused 6ms+3ms
+02-18 12:21:39.049 D/dalvikvm( 9439): GC_CONCURRENT freed 1808K, 28% free 6919K/9507K, paused 2ms+6ms
+02-18 12:21:39.989 D/HdmiReceiver(  162): file exists
+02-18 12:21:39.989 I/System.out(  162): s=0
+02-18 12:21:39.989 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:40.989 D/HdmiReceiver(  162): file exists
+02-18 12:21:40.999 I/System.out(  162): s=0
+02-18 12:21:40.999 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:41.389 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:41.389 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:21:41.999 D/HdmiReceiver(  162): file exists
+02-18 12:21:41.999 I/System.out(  162): s=0
+02-18 12:21:41.999 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:42.669 D/BatteryService(  162): level:93 scale:100 status:2 health:2 present:true voltage: 4109 temperature: 289 technology: Li-ion AC powered:true USB powered:false icon:17302798 invalid charger:0
+02-18 12:21:42.679 I/LowBatteryShowDialogPolicy(  339): show dialog  ACTION_BATTERY_CHANGED
+02-18 12:21:42.699 I/LightServerPolicy(  339): update the light for battery: plugged =true,mBatteryLevel=93
+02-18 12:21:42.999 D/HdmiReceiver(  162): file exists
+02-18 12:21:42.999 I/System.out(  162): s=0
+02-18 12:21:42.999 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:43.999 D/HdmiReceiver(  162): file exists
+02-18 12:21:43.999 I/System.out(  162): s=0
+02-18 12:21:43.999 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:44.999 D/HdmiReceiver(  162): file exists
+02-18 12:21:44.999 I/System.out(  162): s=0
+02-18 12:21:44.999 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:45.399 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x0 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:45.409 D/StatusBar.NetworkController(  248): changing data overlay icon id to 0
+02-18 12:21:45.999 D/HdmiReceiver(  162): file exists
+02-18 12:21:46.009 I/System.out(  162): s=0
+02-18 12:21:46.009 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:46.409 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:46.409 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:21:47.009 D/HdmiReceiver(  162): file exists
+02-18 12:21:47.009 I/System.out(  162): s=0
+02-18 12:21:47.009 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:48.009 D/HdmiReceiver(  162): file exists
+02-18 12:21:48.009 I/System.out(  162): s=0
+02-18 12:21:48.009 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:49.009 D/HdmiReceiver(  162): file exists
+02-18 12:21:49.009 I/System.out(  162): s=0
+02-18 12:21:49.009 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:49.409 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a9 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:49.409 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837673
+02-18 12:21:50.009 D/HdmiReceiver(  162): file exists
+02-18 12:21:50.009 I/System.out(  162): s=0
+02-18 12:21:50.009 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:50.409 D/StatusBar.NetworkController(  248): refreshViews connected={ wifi } level=?? combinedSignalIconId=0x7f0200b2/com.android.systemui:drawable/stat_sys_wifi_signal_4 combinedActivityIconId=0x7f0200a8 mAirplaneMode=true mDataActivity=0 mPhoneSignalIconId=0x7f0200a1 mDataDirectionIconId=0x0 mDataSignalIconId=0x7f0200a1 mDataTypeIconId=0x0 mNoSimIconId=0x0 mWifiIconId=0x7f0200b2 mBluetoothTetherIconId=0x108053d
+02-18 12:21:50.409 D/StatusBar.NetworkController(  248): changing data overlay icon id to 2130837672
+02-18 12:21:51.009 D/HdmiReceiver(  162): file exists
+02-18 12:21:51.019 I/System.out(  162): s=0
+02-18 12:21:51.019 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:51.989 D/dalvikvm( 9731): GC_CONCURRENT freed 1330K, 40% free 8113K/13347K, paused 2ms+12ms
+02-18 12:21:52.019 D/HdmiReceiver(  162): file exists
+02-18 12:21:52.019 I/System.out(  162): s=0
+02-18 12:21:52.019 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:53.019 D/HdmiReceiver(  162): file exists
+02-18 12:21:53.019 I/System.out(  162): s=0
+02-18 12:21:53.019 D/HdmiReceiver(  162): connectState = 0
+02-18 12:21:54.019 D/HdmiReceiver(  162): file exists
+02-18 12:21:54.019 I/System.out(  162): s=0
+02-18 12:21:54.019 D/HdmiReceiver(  162): connectState = 0
