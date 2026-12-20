@@ -106,3 +106,28 @@ Security: never log Wi-Fi passwords, raw provisioning payloads, device UUIDs, ac
 The user reports the marking `XG-SZA26/08` on a sticker on the robot. Exact-string public web searches did not find a reliable match. It is **not currently identified** as the V829 model number, FCC ID, serial number, Wi-Fi SSID, or binding code. Do not infer its meaning from the syntax alone.
 
 Next evidence needed: a clear photo of the entire sticker, including nearby Chinese/English labels, barcodes/QR codes, logos, and any separate model/FCC/CE/serial markings. The code may be a factory, batch, supplier, hardware revision, or internal part marking; these remain possibilities, not findings. Keep any QR payload, serial, UUID, MAC address, and account identifiers private when sharing the image.
+
+
+## Critical model-scope correction (2026-12-20)
+
+The owner has clarified that their physical robot is **not V829** and has no dedicated Wi-Fi button. Therefore, the V829 manual and its single-button instructions are reference material for a different model only. They must NOT be used as operating instructions, button mapping, or protocol specification for the owner's unit.
+
+Owner-confirmed observations for their unit:
+- No dedicated Wi-Fi button.
+- Holding the left and right body buttons together makes the robot blink.
+- The robot speaks: `小主人你好呀，我是小虎聪明宝宝，我们一起学习成长吧。欢乐儿歌，等待网络加载中。`
+- The phone currently does nothing because the reconstructed app has no acoustic provisioning UI or playback implementation.
+- The sticker includes `XG-SZA26/08`; its meaning is unresolved.
+
+The spoken phrase may be a generic content/network loading prompt, not necessarily an explicit pairing-mode acknowledgement. The two-button gesture may initiate setup, but this has not been proven.
+
+### Revised identification and research plan
+
+1. Obtain a clear photo of the full product, front/back/control panel, and complete sticker (mask QR payloads, serials, UUIDs, MAC addresses and account data before public sharing).
+2. Identify the actual hardware model from every label, board marking, packaging/manual, FCC/CE identifiers, and the original app's supported-device catalogue.
+3. Search exact model and code only after collecting surrounding label context. Do not equate `XG-SZA26/08` with a model number without evidence.
+4. Inspect the original GuRobot app for its device-specific setup flow and determine whether the two-button gesture maps to Voice/Sound Bind, BLE commissioning, a temporary AP, or another procedure.
+5. Compare the device's LED and spoken responses with the exact original-app prompts.
+6. Implement acoustic provisioning only after matching the correct device family and recovering its actual payload protocol. Do not reuse the V829 guide's assumed 2.4 GHz restriction or button procedure until independently confirmed for this model.
+
+The V829 manual remains archived as a model-specific comparison document, not as the user's device manual.
