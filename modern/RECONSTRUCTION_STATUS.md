@@ -16,3 +16,9 @@
 - Added Jest coverage for listener-before-playback ordering, early discovery, five-playback limit, and missing native capabilities.
 - This module is intentionally not called by `App.tsx` and does not generate credentials or WAV files. It must remain disconnected from the pairing UI until the sine polynomial is ported instruction-for-instruction, compared against native PCM, and tested with the physical GU101.
 - Main app CI run #119 is pending for commit `21538ca5e59340093fb0388b13d8355c47fed414`.
+
+### Native sine helper trace recorded — 2026-12-20
+
+- Added `recovered/reports/SINE_HELPER_TRACE.md` with the original Thumb instruction prefix at `0x3790`, corrected helper boundary, known multiply/divide veneers, surrounding PCM structure, and explicit validation gates.
+- The listing confirms that the helper's polynomial is built from a sequence of 64-bit multiplies with carry propagation and Q15 rounding. The coefficient literal loads and intermediate signed register-pair interpretation are not yet fully transcribed; no guessed sine implementation was added.
+- This is a reverse-engineering/documentation change only. Acoustic credential generation remains disabled pending golden-WAV sample-by-sample comparison.
