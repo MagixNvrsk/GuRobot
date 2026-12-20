@@ -16,13 +16,13 @@ client in `modern/src/services/apiClient.ts`:
 - sends JSON POST requests;
 - applies a request timeout;
 - parses JSON responses and reports HTTP errors;
-- contains no static credential.
+- imports the shared app credential from `modern/src/config/legacyAppCredentials.ts`; it does not store a per-user password or session token.
 
 Recovered endpoint identifiers include `/device/info/by_id`,
 `/device/bind`, `/device/bind/by_uuid`, and `/device/list`. Their exact
 payload and response contracts must be traced from the original JS call sites
 and verified against the service before implementing account/device binding.
-Do not invent request bodies or assume the legacy static token remains valid.
+Do not invent request bodies. The recovered app token is now wired into the client, but successful authentication against the live service still needs a controlled sign-in test.
 
 
 ## Android session credential storage (2026-12-20)
@@ -30,12 +30,12 @@ Do not invent request bodies or assume the legacy static token remains valid.
 The modern app now exposes a small native session vault through
 `GuRobotPreferences`:
 
-- AES-256-GCM encrypts the runtime-issued API access token.
+- AES-256-GCM can encrypt a future genuinely user-specific session credential, if the service is shown to issue one.
 - The AES key is generated and retained by Android Keystore under a
   non-exportable alias; it is not written to source control or preferences.
 - SharedPreferences contains only Base64 ciphertext and the per-write IV.
-- TypeScript callers use `modern/src/services/sessionVault.ts` to read,
-  save, or clear the credential.
+- TypeScript callers can use `modern/src/services/sessionVault.ts` to read,
+  save, or clear that future user-specific credential. The shared legacy app token is not stored in this vault.
 - Decryption failure is fail-closed: stored ciphertext is cleared and no
   plaintext fallback is attempted.
 - Language preference remains in the separate non-secret settings store.
