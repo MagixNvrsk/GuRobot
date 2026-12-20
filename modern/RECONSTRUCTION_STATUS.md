@@ -217,3 +217,17 @@ This reveals a missing functional integration in the modern app: there is no nat
 ## Account path clarification (2026-12-20)
 
 The original bundle has a first-party email registration/login flow: `Login`, `RegEmail`, `RegName`, `RegPwd`, and `EmailAuth` routes; validation strings specify email, password (8–32 chars), account name (3–16 chars), and mailbox verification. API methods are documented in `LEGACY_ACCOUNT_API.md`. This is the preferred account path to restore; WeChat is not a prerequisite. Backend signup and verification delivery still need live validation with the owner's explicit approval.
+
+
+## Email verification contract recovered — 2026-12-20
+
+A focused inspection of the original `recovered/apktool/assets/index.android.bundle` recovered the exact verification calls:
+
+- `POST /mobile/user/email/code` with `{email: userInfo.account}`.
+- The original verification component receives `data`, parses it as an integer, and compares it with a five-digit numeric input.
+- `POST /mobile/user/email/auth` with `{email, code: Number(input)}`.
+- On `errCode === 0`, the original client sets `auth_status = 1`.
+
+The modern account service now implements both endpoints and tests their request contracts. The original bundle logs the code in its verification UI; the modern reconstruction deliberately does not. This contract recovery does not prove that the current service will deliver mail or accept a real verification code.
+
+CI note: run #87 failed at TypeScript validation because the test used the Node-only `global` identifier, while this React Native TypeScript project does not declare Node globals. The tests now use `globalThis.fetch`. A follow-up CI run is in progress; the full APK build must remain unclaimed until that run passes.
