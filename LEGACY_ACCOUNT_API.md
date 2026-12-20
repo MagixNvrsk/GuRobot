@@ -70,3 +70,14 @@ The original JS account module calls:
 This is direct evidence of a native email/account registration and login path in the GuRobot app. WeChat registration is not part of the recovered account API contract and should not be made a prerequisite for the restored client. However, the signup/verification flow's current backend availability and email-delivery behavior have not been tested; do not promise that new registration will succeed until validated.
 
 The reconstructed app should restore the email login/registration screens and verification-code flow. Keep account creation behind an explicit user action; do not create an account or send verification mail during passive diagnostics.
+
+
+## Modern client implementation status (2026-12-20)
+
+Added `modern/src/services/account.ts` with typed wrappers for the three recovered email endpoints and client-side validation matching the original bundle:
+- email format validation;
+- password length 8–32;
+- account name length 3–16;
+- request bodies remain exactly `{account}`, `{account,password}`, and `{account,password,name}`.
+
+The wrappers require a runtime access token through the existing HTTPS-only API client. They do not persist passwords, create accounts automatically, or send verification requests. The backend's `errcode` semantics and verification-code endpoint are intentionally not guessed. The original bundle exposes a “Get Code” action, but the exact endpoint and payload still need to be recovered before implementing mailbox verification.
