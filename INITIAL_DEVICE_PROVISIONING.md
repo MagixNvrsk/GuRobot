@@ -127,3 +127,30 @@ This further supports the separation of acoustic discovery, cloud ownership bind
 ## Physical device identification update (2026-12-20)
 
 The owner's uploaded box photos identify the physical unit as a **KAQIMAO (卡奇猫) AI companion robot**. It is not V829. The box advertises AI chat, Wi-Fi synchronized learning and parent-portal content push. The sticker code `XG-SZA26/08` remains unresolved. The manual page inspected so far documents the Companion Cloud content catalogue, not provisioning. The owner's M4A audio recording is inventoried but not yet transcribed. See [KAQIMAO physical evidence report](recovered/reports/KAQIMAO_PHYSICAL_EVIDENCE.md). The three onboarding paths documented above are confirmed in the APK, but compatibility with this physical KAQIMAO unit remains to be demonstrated; do not infer it from the brand/appearance alone.
+
+
+## Exact SoftAP HTTP request recovered from original JS bundle (2026-12-20)
+
+The original bundle defines `connectDeviceSocketServer(ssid, password, callback)` as:
+
+`GET http://192.168.51.1/ssid=<escape(ssid)>&pwd=<escape(password)>`
+
+It sends headers:
+- `Accept: application/json`
+- `Content-Type: application/json;charset=UTF-8`
+
+It reads the response as text and passes that text to the callback; on fetch failure it calls the callback with an empty string. This is a local device request, not the cloud API.
+
+**Security correction:** the original bundle logs the full URL and response. The reconstructed app must never log this request URL because it contains the Wi-Fi password. Diagnostics may record only the target host, HTTP status, elapsed time and a redacted error category.
+
+The original JS uses JavaScript `escape()`, not `encodeURIComponent()`. This distinction should be tested against the actual device firmware before reproducing unusual SSID/password characters. Do not silently change the escaping algorithm without compatibility tests.
+
+## Important mismatch with the owner's physical unit
+
+The original app's English instructions mention holding a dedicated Wi-Fi button for about two seconds and joining a `GuRobot_xxx` hotspot. The owner reports their KAQIMAO unit has no separate Wi-Fi button; pressing its left and right body buttons together causes LED blinking and a Chinese spoken prompt.
+
+Therefore:
+- The legacy SoftAP endpoint is confirmed as an APK capability, but SoftAP mode has not been observed on this unit.
+- The legacy acoustic SoundBind flow is confirmed as an APK capability, but its activation gesture on this GU101 unit is not yet confirmed.
+- Do not instruct the owner to search for a nonexistent dedicated Wi-Fi button.
+- The left+right gesture is the current physical trigger to investigate. Its resulting mode must be identified by testing for a temporary SSID, UDP response, and/or acoustic acknowledgement.
