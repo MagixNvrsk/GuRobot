@@ -50,3 +50,23 @@ The two bind routes are state-changing. They have not been called in live tests.
 3. Before testing sign-up, explicitly confirm that creating a new account is acceptable; it is not a read-only operation.
 4. Before binding, use the actual robot UUID and dedicated test account, and get explicit confirmation because this changes server state.
 5. Keep API credentials out of source, logs, workflow output, and committed reports.
+
+
+## Email-based account flow confirmed in original bundle (2026-12-20)
+
+The original navigation stack explicitly includes `Login`, `RegEmail`, `RegName`, `RegPwd` and `EmailAuth` screens. Its English localization includes:
+- "Please enter a valid email address";
+- password length validation of 8–32 characters;
+- account name validation of 3–16 characters;
+- "Your account hasn't been verified yet. Please verify your mailbox";
+- "Waiting for validation, Please click verify";
+- a "Get Code" action.
+
+The original JS account module calls:
+- `/mobile/user/signin` with `{account, password}`;
+- `/mobile/user/signup` with `{account, password, name}`;
+- `/mobile/user/account/check` with `{account}`.
+
+This is direct evidence of a native email/account registration and login path in the GuRobot app. WeChat registration is not part of the recovered account API contract and should not be made a prerequisite for the restored client. However, the signup/verification flow's current backend availability and email-delivery behavior have not been tested; do not promise that new registration will succeed until validated.
+
+The reconstructed app should restore the email login/registration screens and verification-code flow. Keep account creation behind an explicit user action; do not create an account or send verification mail during passive diagnostics.
