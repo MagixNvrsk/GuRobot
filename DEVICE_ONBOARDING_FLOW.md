@@ -77,3 +77,8 @@ For the modern app, retain the legacy transport and protocol exactly for device 
 - The SoftAP request helper itself uses the literal address `192.168.51.1`; it does not calculate the target from the phone gateway. It performs GET with escaped SSID/password and reads response text. The modern implementation must suppress all credential-bearing logs.
 - The acoustic screen makes five sequential playback calls, then releases the sound resource. It accepts a non-empty JSON `uuid` from UDP/12476 only while the sound flow is active, then stops playback and offers cloud binding.
 - After acoustic binding succeeds, the app persists the canonical server-returned `data.uuid`, updates native UUID storage and restarts MQTT if the bound UUID changed.
+
+
+## Physical-unit identification update (2026-12-20)
+
+The owner's uploaded packaging photographs identify the unit as a **KAQIMAO (卡奇猫) AI companion robot**, not V829. The box advertises AI chat, Wi-Fi synchronized learning content and parent-portal content push. The sticker marking `XG-SZA26/08` remains unidentified. The manual photo currently readable is a Companion Cloud/content page, not a network setup page. See [KAQIMAO physical evidence report](recovered/reports/KAQIMAO_PHYSICAL_EVIDENCE.md) for the photo inventory, translations, audio-file status and next tests. Do not apply V829 button instructions or assume that every path recovered from the GuRobot APK is supported by this unit until matched against its own manual/firmware.
