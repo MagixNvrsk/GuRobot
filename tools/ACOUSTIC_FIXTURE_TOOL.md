@@ -27,6 +27,19 @@ Wi-Fi credentials here would expose them in Android logs. Never change the
 fixture to use a real network password. The generated WAV is not played
 automatically and is not sent to the robot.
 
+## Android compatibility
+
+The diagnostic app now uses Java (not Kotlin), declares `minSdkVersion 15`
+(Android 4.0.3), and packages only the original ARMv7 codec and its C++ runtime.
+This makes it installable in principle on the Huawei MediaPad 7 Lite, provided
+its CPU supports ARMv7 and the legacy native library's runtime dependencies
+are available on that firmware. Installation compatibility does not prove
+that the native JNI call itself will run on API 15; that must be tested on
+the tablet.
+
+This APK is independent of the modern React Native app's minSdk 24 and does
+not add the old native library to the production APK.
+
 ## Build
 
 From `modern/android`:
@@ -35,9 +48,7 @@ From `modern/android`:
 ./gradlew :acoustic-fixture:assembleDebug
 ```
 
-The APK is ARMv7-only and declares minSdk 16. It is independent of the modern
-React Native app's minSdk 24 and does not add the old native library to the
-production APK.
+The APK targets ARMv7 only.
 
 ## Output
 
