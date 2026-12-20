@@ -29,10 +29,10 @@ describe('email account validation', () => {
 });
 
 describe('recovered account API calls', () => {
-  const originalFetch = global.fetch;
+  const originalFetch = globalThis.fetch;
 
   afterEach(() => {
-    global.fetch = originalFetch;
+    globalThis.fetch = originalFetch;
     jest.restoreAllMocks();
   });
 
@@ -41,7 +41,7 @@ describe('recovered account API calls', () => {
       ok: true,
       text: async () => JSON.stringify({errcode: 0, data: {available: true}}),
     });
-    global.fetch = fetchMock as any;
+    globalThis.fetch = fetchMock as any;
     const result = await checkEmailAccount('child@example.com', options);
     expect(result.errcode).toBe(0);
     const [url, request] = fetchMock.mock.calls[0];
@@ -54,7 +54,7 @@ describe('recovered account API calls', () => {
       ok: true,
       text: async () => JSON.stringify({errcode: 0, data: {user_id: 'test-user'}}),
     });
-    global.fetch = fetchMock as any;
+    globalThis.fetch = fetchMock as any;
     const result = await signInWithEmail({account: 'child@example.com', password: '12345678'}, options);
     expect(result.data?.user_id).toBe('test-user');
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
@@ -68,7 +68,7 @@ describe('recovered account API calls', () => {
       ok: true,
       text: async () => JSON.stringify({errcode: 0, data: {user_id: 'new-user'}}),
     });
-    global.fetch = fetchMock as any;
+    globalThis.fetch = fetchMock as any;
     await signUpWithEmail({account: 'child@example.com', password: '12345678', name: 'Alex'}, options);
     expect(String(fetchMock.mock.calls[0][0])).toContain('/mobile/user/signup');
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
