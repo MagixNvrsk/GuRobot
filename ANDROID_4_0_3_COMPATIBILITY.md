@@ -50,6 +50,17 @@ Important limitations:
 - Google Play Services/Firebase components may be unavailable or incompatible on a device this old.
 - The original APK contains an embedded shared app token; this does not solve TLS, API, or server compatibility.
 
+## Native ABI inventory (decoded APK)
+
+The decoded original APK contains a full React Native/native stack for:
+
+- `armeabi-v7a` — includes `libreactnativejni.so`, `libjsc.so`, `libyoga.so`, `libfb.so`, `libfolly_json.so`, `libglog.so`, `libgnustl_shared.so`, `libimagepipeline.so`, `libprivatedata.so`, `librsjni.so`, and `libsound.so`.
+- `x86` — corresponding full native stack is present.
+
+The legacy `armeabi` directory contains only `libicu_common.so`, `libimagepipeline.so`, and `libsound.so`; it does **not** contain the React Native JNI/JSC/Yoga libraries. The `mips` directory is also partial. No `arm64-v8a` directory is present in this APK.
+
+Implication: a 32-bit ARMv7 device is the most plausible old-device test target. An ARMv5/ARMv6-only device is unlikely to run the original React Native runtime because the required native runtime libraries are absent for generic `armeabi`. The actual device ABI must be checked before interpreting an installation or launch failure.
+
 ## Decision
 
 Do not change the archived original APK or the modern reconstruction's minimum SDK in place. First create a reproducible, separately named patched test APK from the decoded original and test it on API 15. If it fails, fix only the concrete blocker demonstrated by logs. Maintain the modern app as a separate Android 7.0+ line unless the user explicitly requests a dedicated legacy rewrite.
