@@ -5,6 +5,8 @@ import {
   checkEmailAccount,
   signInWithEmail,
   signUpWithEmail,
+  requestEmailVerificationCode,
+  verifyEmailAccount,
 } from '../src/services/account';
 
 const options = {accessToken: 'runtime-test-token'};
@@ -76,5 +78,45 @@ describe('recovered account API calls', () => {
       password: '12345678',
       name: 'Alex',
     });
+  });
+});
+
+describe('recovered email verification API calls', () => {
+  const originalFetch = globalThis.fetch;
+
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+    jest.restoreAllMocks();
+  });
+
+  test('requests the code using the original email field', async () => {
+    const fetchMock = jest.fn().mockResolvedValue({
+      ok: true,
+      text: async () => JSON.stringify({errcode: 0, data: '12345'}),
+    });
+    globalThis.fetch = fetchMock as any;
+    const result = await requestEmailVerificationCode('child@example.com', options);
+    expect(result.data).toBe('12345');
+    expect(String(fetchMock.mock.calls[0][0])).toContain('/mobile/user/email/code');
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({email: 'child@example.com'});
+  });
+
+  test('confirms the code using the original email and numeric code fields', async () => {
+    const fetchMock = jest.fn().mockResolvedValue({
+      ok: true,
+      text: async () => JSON.stringify({errcode: 0, data: {}}),
+    });
+    globalThis.fetch = fetchMock as any;
+    await verifyEmailAccount('child@example.com', '01234', options);
+    expect(String(fetchMock.mock.calls[0][0])).toContain('/mobile/user/email/auth');
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      email: 'child@example.com',
+      code: 1234,
+    });
+  });
+
+  test('rejects verification codes that are not five digits', async () => {
+    await expect(verifyEmailAccount('child@example.com', '1234', options))
+      .rejects.toThrow('INVALID_EMAIL_VERIFICATION_CODE');
   });
 });
