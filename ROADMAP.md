@@ -107,3 +107,10 @@ A feature is complete only when:
 4. It handles permission denial, timeout, malformed response, offline state, and retry paths.
 5. TypeScript validation and Android debug build pass.
 6. Hardware-dependent behavior is marked verified only after a real robot test.
+
+
+## 8. Acoustic codec and sound provisioning — evidence-driven roadmap
+
+The detailed technical findings, ABI-specific arithmetic notes, staged implementation plan, golden-PCM requirements, integration gates, and Build #83 artifact metadata are maintained in [`recovered/reports/ACOUSTIC_CODEC_ROADMAP.md`](recovered/reports/ACOUSTIC_CODEC_ROADMAP.md).
+
+Current gate: ARM instruction-faithful emulation and native golden PCM comparison are not complete. The x86 reciprocal path is ABI-specific and must not be copied into ARM. Acoustic provisioning remains disabled until sample-exact validation and controlled physical-robot testing.
