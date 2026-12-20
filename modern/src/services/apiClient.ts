@@ -1,10 +1,10 @@
 /**
  * HTTPS-only client for the recovered GuRobot API.
- *
- * The original APK puts access_token, version and regionCode in the URL query
- * string. The modern app must receive a rotated/server-issued token at runtime;
- * the exposed legacy APK token is intentionally not embedded here.
+ * The original APK embeds one shared app-level access_token. It is not issued
+ * by user login and is not a per-user session credential. Keep user identity
+ * (user_id) separate from this app credential.
  */
+import {LEGACY_APP_ACCESS_TOKEN} from '../config/legacyAppCredentials';
 const API_ORIGIN = 'https://api.en.gurobot.cn';
 const API_VERSION = 'v1';
 const DEFAULT_APP_VERSION = '1.1.0';
@@ -12,8 +12,8 @@ const DEFAULT_REGION_CODE = 'en-US';
 const DEFAULT_TIMEOUT_MS = 15000;
 
 export type ApiRequestOptions = {
-  /** Runtime credential supplied by the app's authenticated session. */
-  accessToken: string;
+  /** Optional app-level token override; defaults to the legacy APK app token. */
+  accessToken?: string;
   appVersion?: string;
   regionCode?: string;
   queryParams?: Record<string, string>;
@@ -46,16 +46,13 @@ export async function postApi<TResponse, TBody extends object>(
   body: TBody,
   options: ApiRequestOptions,
 ): Promise<TResponse> {
-  if (!options.accessToken.trim()) {
-    throw new Error('A runtime GuRobot access token is required');
-  }
   if (!path.startsWith('/') || path.startsWith('//')) {
     throw new Error('API path must be an absolute path within the configured API origin');
   }
 
   const query = new URLSearchParams({
     ...(options.queryParams || {}),
-    access_token: options.accessToken,
+    access_token: options.accessToken?.trim() || LEGACY_APP_ACCESS_TOKEN,
     version: options.appVersion ?? DEFAULT_APP_VERSION,
     regionCode: options.regionCode ?? DEFAULT_REGION_CODE,
   });
