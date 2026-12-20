@@ -67,3 +67,42 @@ The phrase about waiting for network content may be a normal content-loading pro
 The FCC-hosted guide identifies the model as **V829** and shows the Voice and Hotspot flows on pages 5–6 of the PDF (PDF page index/printed content around the Wi-Fi setup section). It is strong model-specific documentation, but the observed two-button gesture and Chinese spoken phrase have not yet been matched conclusively to the guide's network button or setup announcement.
 
 No successful acoustic provisioning of the user's physical unit has yet been demonstrated. This document records the guide's instructions and a test plan, not a claim that pairing has already succeeded.
+
+
+## New physical-device observation (2026-12-20)
+
+The user confirms that when they press the **left and right buttons together**, the phone does not react or play any sound. The reconstructed app currently has no Voice configuration flow.
+
+This means the user's current gesture has not yet demonstrated that the documented acoustic provisioning sequence has started. The V829 guide does **not** instruct the user to press left+right together: its diagram circles a single Wi-Fi/network-configuration button on the right side of the triangular control panel. The prescribed action is to hold that Wi-Fi button for about 2 seconds and wait for the spoken announcement “configuration mode is turned on”. Only after that does the user press Continue in the app, which plays the provisioning audio. See the guide's Wi-Fi setup section (PDF page 5; source lines 41–50):
+https://fcc.report/FCC-ID/2ARW6-V829/4140348.pdf
+
+### Corrected next hardware test
+
+- Do not assume left+right is the documented Wi-Fi setup gesture.
+- Identify the Wi-Fi-marked button on the user's physical panel by matching its icon/position to the V829 diagram.
+- With the robot powered on, hold that single Wi-Fi button for approximately 2 seconds.
+- Listen for the explicit configuration-mode announcement, then stop and report the exact phrase/LED behavior.
+- Only after the app's Voice flow is implemented should Continue play the encoded setup audio.
+- Do not keep testing undocumented multi-button combinations; they may invoke another function.
+
+### Reconstructed-app implementation requirement: Voice Wi-Fi setup
+
+The app currently lacks the documented Voice setup flow. Implement it as a distinct end-to-end path:
+
+1. Wi-Fi selection screen: enumerate available 2.4 GHz networks, allow password entry, and explain that 5 GHz is unsupported by the V829 guide.
+2. Method selection: **Voice (recommended)** and **Hotspot**; do not conflate the two.
+3. Voice instructions screen: robot power-on, hold the Wi-Fi button, wait for spoken setup-mode confirmation, raise phone media volume, position phone speaker close to robot.
+4. Continue action: generate and play the correct provisioning audio payload using the recovered/original protocol. The button must not be a placeholder or play generic speech.
+5. Playback lifecycle: audio focus, media volume guidance, stop/cancel, retry, playback completion, and clear user feedback. Avoid sending Wi-Fi credentials to logs or analytics.
+6. Connection wait: observe the app/backend/device status for up to the documented interval, show progress and actionable timeout/retry guidance.
+7. Success: display the device UUID/serial returned by the protocol and continue to the documented bind step only when required.
+8. Hotspot path: separately guide the user to join `GuRobot_xxx` and return to the app.
+9. Tests: verify payload generation against original app behavior or known-good fixtures; test playback on Android hardware and successful provisioning on the physical robot before declaring support.
+
+Security: never log Wi-Fi passwords, raw provisioning payloads, device UUIDs, account tokens, or SSIDs in diagnostic exports. Mask or omit them.
+
+### Sticker code XG-SZA26/08 — unresolved
+
+The user reports the marking `XG-SZA26/08` on a sticker on the robot. Exact-string public web searches did not find a reliable match. It is **not currently identified** as the V829 model number, FCC ID, serial number, Wi-Fi SSID, or binding code. Do not infer its meaning from the syntax alone.
+
+Next evidence needed: a clear photo of the entire sticker, including nearby Chinese/English labels, barcodes/QR codes, logos, and any separate model/FCC/CE/serial markings. The code may be a factory, batch, supplier, hardware revision, or internal part marking; these remain possibilities, not findings. Keep any QR payload, serial, UUID, MAC address, and account identifiers private when sharing the image.
