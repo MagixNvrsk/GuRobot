@@ -248,3 +248,38 @@ This record layout is inferred from exact .rodata format strings and the corresp
 
 
 The encoder also emits a two-block fixed-frequency lead-in before the credential symbols. In mode 1 this uses freq_point[1] = 2213 Hz twice (about 128 ms total at 64 ms per block), then switches to the 16-tone mode-1 data bank. This likely serves synchronization, but the receiver-side meaning and any relationship to sync_word=0x0F0F remain unverified. Details: [ACOUSTIC_CODEC_FINDINGS.md](recovered/reports/ACOUSTIC_CODEC_FINDINGS.md).
+
+
+## Original JavaScript SoundBind playback and state machine (recovered 2026-12-20)
+
+The formatted original bundle at `recovered/javascript/index.android.bundle` contains the complete `SoundBind` screen logic (module containing `YxgTools.initSound`). This confirms the app-side sequence more precisely than the native JNI wrapper alone:
+
+1. On mount, call `YxgUdpManager.createUDPServer(12476, callback)`.
+2. Subscribe to `YxgReceiveUdpData`.
+3. Initial UI state is `{ audioUrl: "", uuid: "", action: 0 }`.
+4. The user taps Continue. `playSoundAudio()` obtains the selected SSID/password from navigation parameters and calls `YxgTools.initSound(ssid, password, callback)`.
+5. If the callback returns an empty path, show the original make-audio failure toast. Otherwise store the returned WAV path and load it using the original React Native sound player.
+6. Set playback volume to 1. Once loaded, call `continuePlay()`.
+7. `continuePlay()` invokes `sound.play()` five times in sequence. The first completion sets `action: 1`; after the fifth playback the sound object is released.
+8. While `action === 1`, a UDP event containing JSON with a `uuid` field is accepted. The app releases playback and changes state to `{uuid, action: 2}`.
+9. The next UI action calls `bindDeviceByUuid(userInfo.user_id, uuid, callback)`. On success, the app updates the stored user UUID, emits the MQTT reset event, navigates to the top screen, and persists the UUID using `YxgTools.setDeviceUuid`.
+10. On unmount, release sound playback, remove the UDP event listener and close the UDP server.
+
+### Consequences for the reconstruction
+
+- The acoustic screen must start UDP listening **before** the first playback.
+- The sound is replayed five times, not merely once.
+- UDP UUID acceptance is gated by the playback state (`action === 1`); packets arriving before playback or after leaving that state are ignored.
+- Receiving a valid UUID stops/releases the sound and advances to an explicit bind step. Discovery itself does not bind the device.
+- The bind action uses the currently authenticated `user_id` and the received UUID. Do not silently auto-bind on UDP receipt.
+- Preserve the original user-facing failure cases: WAV generation failed, sound load/play failed, no UUID received, and bind failed.
+- The original sound file is generated to the legacy external-storage path returned by `FileManager.getApkDownExternalStoragePath()`. The modern app should use app-private cache/storage and should not log the path if it could reveal user data.
+- The original playback volume is set to 1.0; modern implementation should provide a clear volume warning and respect Android audio focus/output routing.
+
+### Verified source locations
+
+- `recovered/javascript/index.android.bundle`: SoundBind component, including `componentDidMount`, `addUUID`, `playSoundAudio`, `initSound`, `continuePlay`, `bindDevice`, and `componentWillUnmount`.
+- `recovered/jadx/sources/com/gurobot/tool/YxgToolsModule.java`: JNI WAV generation wrapper.
+- `recovered/jadx/sources/com/gurobot/AudioSound.java`: native `initSound(ssid, password, outputPath)` declaration.
+
+These are original-APK facts. The exact acoustic PCM encoder still requires instruction-faithful reconstruction and physical validation before enabling transmission to the GU101 board.
