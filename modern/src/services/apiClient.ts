@@ -53,9 +53,6 @@ export async function postApi<TResponse, TBody extends object>(
     throw new Error('API path must be an absolute path within the configured API origin');
   }
 
-  // Recovered from the original APK URL builder:
-  // ?access_token=...&version=1.0.1&regionCode=<device region>
-  // Never hard-code the APK's exposed static token in the modern app.
   const query = new URLSearchParams({
     ...(options.queryParams || {}),
     access_token: options.accessToken,
@@ -95,7 +92,6 @@ export async function postApi<TResponse, TBody extends object>(
   }
 }
 
-/** Recovered endpoint identifiers. Mutating methods require explicit confirmation. */
 export const API_PATHS = {
   accountSignIn: '/mobile/user/signin',
   accountSignUp: '/mobile/user/signup',
