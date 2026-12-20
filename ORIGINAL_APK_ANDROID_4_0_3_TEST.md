@@ -10,7 +10,8 @@ This branch isolates a minimal compatibility experiment for the original
 
 - Source APK: repository-root `GuRobot_1.0.1_APKPure.apk`.
 - Recovered Apktool project: `recovered/apktool/`.
-- Only intended manifest metadata change: `minSdkVersion 16 → 15`.
+- Manifest metadata change in the temporary build: `minSdkVersion 16 → 15`.
+- The recovered resource tree contains one JPEG image stored with a `.png` filename. The build script converts that image to a valid PNG in its temporary copy only, because Apktool cannot rebuild the mislabeled file; the checked-in source tree and original APK remain untouched.
 - `targetSdkVersion 26` remains unchanged.
 - The checked-in decoded project and original APK are never edited by the build
   script; the workflow copies the decoded project into a temporary directory.
@@ -66,8 +67,9 @@ CPU ABI: the original APK has a complete native React Native stack for
 
 - [x] Created an isolated experiment branch from `android-modernization`.
 - [x] Confirmed original APK and decoded Apktool project are present in repo.
-- [x] Added a reproducible build script that changes only minSdk metadata.
+- [x] Added a reproducible isolated API-15 build script.
 - [x] Added CI packaging and APK metadata/signature verification.
+- [x] Identified and handled the mislabeled JPEG resource in the temporary build copy.
 - [ ] CI build completed successfully.
 - [ ] APK installed on Huawei MediaPad 7 Lite.
 - [ ] First launch verified.
