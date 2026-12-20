@@ -147,3 +147,21 @@ This is useful evidence that the sticker may point to a WeChat-based vendor/supp
 2. If it opens a WeChat mini-program or official account, record its exact displayed name and any manufacturer/model information.
 3. Do not share private QR payloads, device serials, UUIDs, MAC addresses, Wi-Fi credentials, or account tokens.
 4. Keep `XG-SZA26/08` as an unresolved sticker marking until the surrounding label and QR destination provide corroborating evidence.
+
+
+## Packaging QR / Youku instruction-video link (2026-12-20)
+
+The user supplied a second printed link, found on the robot's box:
+`http://i.youku.com/i/UMTIzMDIwNjg0ODQ=`
+
+This is a legacy Youku user/channel-style URL (`i.youku.com/i/...`), not an individual video URL. The page could not be opened with the available web retrieval service, and exact-string searches did not return a reliable profile identity. The account owner, channel title, and videos therefore remain unverified.
+
+This is potentially valuable model-identification evidence: the box points to a Youku account that may host Chinese setup/tutorial videos from the manufacturer or seller. It does not alone establish the robot model or manufacturer.
+
+### Recommended manual inspection
+1. Open the link in a browser that supports Youku, or in the Youku app.
+2. Record the profile/channel display name, avatar/logo, profile description, and titles of videos related to setup, Wi-Fi, binding, or the robot.
+3. If videos are visible, share screenshots of the channel and relevant video titles, or upload the video/subtitles for translation and protocol analysis.
+4. Do not log into a third-party page or install an APK offered by an unknown account solely on the basis of this link.
+
+Keep the account identity and any discovered model name as unconfirmed until supported by the channel content or another product marking.
