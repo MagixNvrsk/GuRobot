@@ -75,7 +75,7 @@ public final class FixtureActivity extends Activity {
 
         new Thread(new Runnable() {
             @Override public void run() {
-                final String result;
+                String result;
                 try {
                     File directory = getExternalFilesDir(null);
                     if (directory == null) {
