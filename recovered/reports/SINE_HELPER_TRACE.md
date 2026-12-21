@@ -1,6 +1,6 @@
 # Native sine helper trace — GU101 acoustic encoder
 
-Status: instruction evidence recorded; the arithmetic port is not yet certified.
+Status: Thumb sequence transcribed and ported instruction-for-instruction; native golden-PCM comparison remains outstanding.
 
 Source: `recovered/reports/SOUND_LIBRARY_DISASSEMBLY.md`, Thumb listing for the original `armeabi/libsound.so`, helper entry at `0x3790`.
 
@@ -69,3 +69,53 @@ Do not use the reconstructed math to generate credentials or expose pairing in t
 4. The generated signal is tested against the physical GU101 and its UUID response is observed.
 
 This trace is evidence documentation only; it does not claim that the encoder is complete.
+
+
+## Full arithmetic trace: 0x37e4–0x3876
+
+The focused ARMv7 artifact provides the complete Thumb encodings and literal pool. The constant words are:
+
+| Address | Signed value | Use |
+|---|---:|---|
+| 0x387c | 0x32440 | full angle period |
+| 0x3880 | -0x19220 | half-turn subtraction |
+| 0x3884 | 0x19220 | half-turn comparison |
+| 0x3888 | -32768 | output minimum |
+| 0x388c | 32767 | output maximum |
+| 0x3890 | 0xc911 | positive fold threshold |
+| 0x3894 | -0xc910 | negative fold threshold |
+| 0x3898 | -0x19220 | quadrant reflection |
+| 0x389c | -5460 | cubic coefficient |
+
+The quintic coefficient is materialized as `0x111 = 273` by `movs r2,#0xff; adds r2,#0x12`.
+
+The multiply veneer at 0x6594 reaches the ARM helper at 0x4a0c. Its decoded body is:
+
+```asm
+4a0c: push {r4, r5, lr}
+4a10: umull r4, r5, r2, r0
+4a14: mul   r2, r1, r2
+4a18: mla   r1, r3, r0, r2
+4a1c: mov   r0, r4
+4a20: add   r1, r1, r5
+4a24: pop   {r4, r5, pc}
+```
+
+This is the low 64 bits of a 64×64-bit product: `low = low32(a)*low32(b)`; `high = high32(low product) + high32(a)*low32(b) + low32(a)*high32(b)`, modulo 2^32. It does not retain the high×high term.
+
+The Thumb body now has an executable register-level interpretation:
+
+1. 0x37e4–0x37f4 form the signed 64-bit representation of `x * 2^17`, preserving the carry from `LSLS #17`.
+2. 0x37f6–0x3802 multiply that value by signed `x`; the high word plus the incoming carry becomes the square intermediate.
+3. 0x3804–0x3814 multiply `x * 2^17` by the signed square intermediate; the high word plus the carry from `ASRS #31` becomes the cube intermediate.
+4. 0x3816–0x3828 multiply square by cube, then construct the shifted Q15 fifth-power intermediate, including the carry from `LSLS #17`.
+5. 0x382a–0x383e multiply by +273 and round with +0x4000 before the arithmetic Q15 shift.
+6. 0x3840–0x3856 multiply the cube intermediate by -5460 and apply the same rounding/shift.
+7. 0x3858–0x3866 add the original folded angle and both polynomial terms, then apply the saved quadrant sign.
+8. 0x3868–0x3876 clamp to signed 16-bit bounds.
+
+The production-side TypeScript translation is `modern/src/services/acousticSinePolynomial.ts`. It uses BigInt only to reproduce the native low-64-bit multiply and explicitly models the ARM carry flag at each `ADCS` boundary. It does not call floating-point `Math.sin()`.
+
+## Validation boundary
+
+The implementation is instruction-faithful to the available Thumb listing and decoded multiply helper. Unit vectors test the port deterministically, but they are **not** a substitute for native equivalence. The original JNI fixture has not yet supplied a golden WAV, so PCM sample-for-sample equivalence and recognition by the physical GU101 remain unverified. Keep the credential encoder and pairing UI gated until that comparison is completed.
