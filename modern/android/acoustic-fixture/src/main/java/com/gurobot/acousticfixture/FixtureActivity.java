@@ -144,9 +144,10 @@ public final class FixtureActivity extends Activity {
                         ": " + (error.getMessage() == null ? "без описания" : error.getMessage());
                 }
 
+                final String uiResult = result;
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
-                        output.setText(result);
+                        output.setText(uiResult);
                         generateButton.setEnabled(true);
                     }
                 });
