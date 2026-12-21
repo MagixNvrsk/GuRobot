@@ -22,3 +22,13 @@
 - Added `recovered/reports/SINE_HELPER_TRACE.md` with the original Thumb instruction prefix at `0x3790`, corrected helper boundary, known multiply/divide veneers, surrounding PCM structure, and explicit validation gates.
 - The listing confirms that the helper's polynomial is built from a sequence of 64-bit multiplies with carry propagation and Q15 rounding. The coefficient literal loads and intermediate signed register-pair interpretation are not yet fully transcribed; no guessed sine implementation was added.
 - This is a reverse-engineering/documentation change only. Acoustic credential generation remains disabled pending golden-WAV sample-by-sample comparison.
+
+
+### Native sine helper ported instruction-for-instruction — 2026-12-21
+
+- Transcribed the complete Thumb body at 0x3790–0x387a, including the literal pool and the ARM multiply helper reached through 0x6594.
+- Added `modern/src/services/acousticSinePolynomial.ts`: a register-level TypeScript port using 32-bit wrapping, BigInt low-64 multiplication, explicit ARM carry propagation, Q15 rounding, quadrant sign and signed-16 saturation.
+- Added deterministic unit vectors in `modern/__tests__/acousticSinePolynomial.test.ts`.
+- This is a static instruction-faithful port; no native golden WAV has yet been produced. Do not describe it as sample-verified or enable credential generation/pairing until it matches original native PCM sample-for-sample and is tested with the physical GU101.
+- Main modernization build #119 succeeded for commit `21538ca5e59340093fb0388b13d8355c47fed414`. These sine-port changes are subsequent and require their own CI run.
+- Android 4.0.3 experiment remains paused and untouched.
