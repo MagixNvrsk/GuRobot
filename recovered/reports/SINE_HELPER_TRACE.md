@@ -49,7 +49,7 @@ The function starts at `0x3790`. Address `0x3706` is a call site / sample-loop l
 ...
 ```
 
-The listing continues with a sequence of 64-bit multiplies, carry propagation, Q15 rounding-bias additions, sign application and signed-16-bit saturation through `0x3878`. The two coefficient literals and every intermediate register pair still need a full operand-by-operand transcription before a bit-exact TypeScript implementation is justified.
+The complete listing and literal pool are transcribed below. The production-side port now models the multiply helper, intermediate word pairs, carry propagation, Q15 rounding, quadrant sign and signed-16-bit saturation instruction by instruction.
 
 ## Confirmed surrounding PCM structure
 
@@ -63,12 +63,11 @@ The listing continues with a sequence of 64-bit multiplies, carry propagation, Q
 
 Do not use the reconstructed math to generate credentials or expose pairing in the app until:
 
-1. The entire `0x3790–0x387A` helper is transcribed, including signed register-pair meanings and 32/64-bit overflow behavior.
-2. The original JNI fixture produces a golden WAV using dummy strings on compatible ARMv7 hardware.
-3. The TypeScript implementation matches every PCM sample of the native WAV for multiple deterministic inputs.
-4. The generated signal is tested against the physical GU101 and its UUID response is observed.
+1. The original JNI fixture produces a golden WAV using dummy strings on compatible ARMv7 hardware.
+2. The TypeScript implementation matches every PCM sample of the native WAV for multiple deterministic inputs.
+3. The generated signal is tested against the physical GU101 and its UUID response is observed.
 
-This trace is evidence documentation only; it does not claim that the encoder is complete.
+The arithmetic port is instruction-faithful to the recovered listing, but native PCM equivalence and physical-device recognition are still unverified.
 
 
 ## Full arithmetic trace: 0x37e4–0x3876
