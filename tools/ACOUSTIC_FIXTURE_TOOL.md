@@ -69,3 +69,44 @@ successful fixture run on a compatible ARMv7 device proves that the original
 JNI method executed and wrote a WAV. The WAV must still be inspected and
 compared sample-for-sample against the modern encoder. A physical GU101
 acceptance test remains a separate requirement.
+
+
+## Reference WAV workflow (Huawei MediaPad 7 Lite)
+
+The previously downloaded **fixture APK #12** is the legacy diagnostic build
+with `minSdk 15` and `armeabi-v7a`. It is the intended build for the RK2918
+tablet running Android 4.0.3. Do not install fixture builds #13/#14: those
+were rebuilt with `minSdk 24` and cannot install on Android 4.0.3.
+
+After generating the WAV, copy it from the exact path displayed by the app.
+For the #12 package, first inspect the installed package path rather than
+assuming a storage location:
+
+```bat
+adb shell pm list packages | findstr gurobot
+adb shell pm path com.gurobot.acousticfixture
+adb shell run-as com.gurobot.acousticfixture pwd
+```
+
+If the file is in the app's external-files directory, pull the path displayed
+by the app. The expected conventional path is:
+
+```bat
+adb pull /sdcard/Android/data/com.gurobot.acousticfixture/files/gurobot-native-fixture.wav .
+```
+
+The original native encoder uses fixed dummy Wi-Fi values embedded in the
+fixture. Never substitute real credentials. The WAV is a reference signal
+only; do not play it toward the robot as a provisioning attempt.
+
+## PCM comparison
+
+Once a candidate WAV from the modern implementation exists, compare it with:
+
+```bash
+python3 tools/compare_acoustic_pcm.py gurobot-native-fixture.wav modern-candidate.wav --json pcm-comparison.json
+```
+
+Exit code 0 means exact PCM and WAV-format equality. Exit code 1 means the
+files differ and the JSON report contains the first mismatch and block-level
+error metrics. Exit code 2 means the input WAV could not be parsed safely.
