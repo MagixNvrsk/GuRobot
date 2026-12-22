@@ -29,13 +29,11 @@ automatically and is not sent to the robot.
 
 ## Android compatibility
 
-The diagnostic app now uses Java (not Kotlin), declares `minSdkVersion 15`
-(Android 4.0.3), and packages only the original ARMv7 codec and its C++ runtime.
-This makes it installable in principle on the Huawei MediaPad 7 Lite, provided
-its CPU supports ARMv7 and the legacy native library's runtime dependencies
-are available on that firmware. Installation compatibility does not prove
-that the native JNI call itself will run on API 15; that must be tested on
-the tablet.
+The diagnostic app now uses Java (not Kotlin), declares `minSdkVersion 24` (Android 7.0) and `targetSdkVersion 36`, and packages
+only the original ARMv7 codec and its C++ runtime. It is intended for modern
+Android devices and is not designed for Android 4.0.3. The original JNI library
+still requires a compatible 32-bit ARM userspace; an ARM64-only device without
+32-bit app support cannot run this fixture.
 
 This APK is independent of the modern React Native app's minSdk 24 and does
 not add the old native library to the production APK.
@@ -48,7 +46,7 @@ From `modern/android`:
 ./gradlew :acoustic-fixture:assembleDebug
 ```
 
-The APK targets ARMv7 only.
+The APK targets Android 7.0+ (API 24+) and packages ARMv7 native libraries only.
 
 ## Output
 
