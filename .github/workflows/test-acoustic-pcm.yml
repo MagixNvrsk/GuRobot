@@ -1,0 +1,24 @@
+name: Test GuRobot acoustic PCM comparator
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - android-modernization
+    paths:
+      - "tools/compare_acoustic_pcm.py"
+      - "tools/tests/test_compare_acoustic_pcm.py"
+      - ".github/workflows/test-acoustic-pcm.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: android-modernization
+      - name: Run PCM comparator unit tests
+        run: python3 -m unittest discover -s tools/tests -p 'test_*.py' -v
