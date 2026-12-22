@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Script version: 1.4 - include the acoustic encoder pipeline.
+# Script version: 1.5 - dump native lookup tables and complete encoder paths.
 
 OUT="recovered/reports/SOUND_LIBRARY_DISASSEMBLY.md"
 mkdir -p "$(dirname "$OUT")"
@@ -21,9 +21,9 @@ mkdir -p "$(dirname "$OUT")"
 
     echo "## ABI: $abi"
     echo
-    echo "### ELF header and relevant symbols"
+    echo "### ELF header, section layout, and relevant symbols"
     echo '~~~text'
-    llvm-readelf --file-header --symbols "$lib" | grep -E 'Class:|Data:|Machine:|Java_com_gurobot_AudioSound_initSound|init_sound|str2pcm|encodessid|encoder_|pcmToWav|combine_pcm|checkSum8|sync_word|freq_point|freq_lag|freq_delta|freq_cutoff|filter_type' || true
+    llvm-readelf --file-header --section-headers --symbols "$lib" | grep -E 'Class:|Data:|Machine:|Java_com_gurobot_AudioSound_initSound|init_sound|str2pcm|encodessid|encoder_|pcmToWav|combine_pcm|checkSum8|sync_word|freq_point|freq_lag|freq_delta|freq_cutoff|filter_type' || true
     echo '~~~'
     echo
     echo "### Selected disassembly"
@@ -63,9 +63,32 @@ mkdir -p "$(dirname "$OUT")"
     strings -a -t x "$lib" | grep -Ei 'ssid|pass|sound|encode|pcm|wav|freq|sync|checksum|error|success' | head -120 || true
     echo '~~~'
     echo
-    echo "### Read-only data section (format strings and lookup constants)"
+    echo "### Writable data and read-only data (global protocol tables)"
+    echo
     echo '~~~text'
+    # The exported sync_word/freq_* objects are in the data segment on the
+    # supplied binary. Dump both sections so their exact bytes are preserved.
+    llvm-objdump -s --section=.data "$lib" 2>/dev/null || true
     llvm-objdump -s --section=.rodata "$lib" 2>/dev/null || true
+    echo '~~~'
+    echo
+    echo "### Encoder internals and RS/FFT helpers (address-based fallback)"
+    echo
+    echo '~~~asm'
+    case "$abi" in
+      armeabi)
+        llvm-objdump "$target" -d --demangle --no-show-raw-insn \
+          --start-address=0x3288 --stop-address=0x36e0 "$lib" || true
+        llvm-objdump "$target" -d --demangle --no-show-raw-insn \
+          --start-address=0x1370 --stop-address=0x1a00 "$lib" || true
+        ;;
+      armeabi-v7a)
+        llvm-objdump "$target" -d --demangle --no-show-raw-insn \
+          --start-address=0x3288 --stop-address=0x36e0 "$lib" || true
+        llvm-objdump "$target" -d --demangle --no-show-raw-insn \
+          --start-address=0x1370 --stop-address=0x1a00 "$lib" || true
+        ;;
+    esac
     echo '~~~'
     echo
   done
