@@ -5,7 +5,7 @@ import unittest
 import wave
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "compare_acoustic_pcm.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "compare_acoustic_pcm.py"
 SPEC = importlib.util.spec_from_file_location("compare_acoustic_pcm", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
